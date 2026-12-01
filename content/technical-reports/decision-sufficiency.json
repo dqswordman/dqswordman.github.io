@@ -1,22 +1,22 @@
 {
   "article": {
-    "version": "1.1.1",
+    "version": "1.1.2",
     "published": "2026-11-11",
-    "updated": "2026-11-22",
+    "updated": "2026-12-01",
     "manuscriptDate": "2026-11-11",
     "updateNote": {
-      "en": "This edition separates the cost of checking a proposed context from its effects on reference-answer likelihood and on the generated answer.",
-      "zh": "本版分别说明补测候选段落组合的成本、对参考答案似然的影响，以及实际生成答案的变化。"
+      "en": "This edition names the comparison and its unit at the point where each result is interpreted. Figure captions identify how the paired observations were formed.",
+      "zh": "本版在解读结果处说明比较对象和计量单位，图注交代哪些观测构成配对。"
     }
   },
   "locales": {
     "en": {
-      "title": "When is one more measurement worth making in RAG evidence selection?",
-      "summary": "A selector can return the best passage it has measured or propose a combination from the same scores. Across 180 held-out questions, checking a new combination when needed costs 9.61 scoring calls on average, up from nine. Mean normalized regret falls from 0.213 to 0.162. The change in generated-answer F1 against the best measured nine-call choice is +0.006, with a paired 95% interval of −0.003 to +0.015."
+      "title": "One extra measurement in RAG passage selection",
+      "summary": "With eight candidate passages, a selector can return its best measured context or spend one additional scoring call on an unmeasured combination. Across 180 held-out questions, the second policy averaged 9.61 calls and reduced the normalized gap to the best feasible combination from 0.213 to 0.162. The answer generator gained 0.006 token F1 over the nine-call baseline (paired 95% interval −0.003 to +0.015)."
     },
     "zh": {
-      "title": "选择 RAG 证据时，值得为一个新组合多测一次吗？",
-      "summary": "选择器可以直接采用得分最高的已测段落，也可以用同一批分数推算新的组合。在 180 道留出问题上，仅在组合尚未测过时补测一次，平均评分调用由 9 次增至 9.61 次，与最优可选组合之间的平均归一化差距由 0.213 降到 0.162。相对九次测量中的最优选择，生成答案的 F1 差值为 +0.006，配对 95% 区间为 −0.003 至 +0.015。"
+      "title": "RAG 选段中的一次额外测量",
+      "summary": "面对八个候选段落，选择器可以直接采用得分最高的已测上下文，也可以为尚未测过的组合再花一次评分调用。在 180 道留出题上，后一种策略平均调用 9.61 次，与最优可行组合的归一化差距从 0.213 降至 0.162。相对九次调用的基线，生成答案的词元 F1 增加 0.006，配对 95% 区间为 −0.003 至 +0.015。"
     }
   },
   "artifact": {
@@ -56,8 +56,8 @@
     {
       "id": "overview",
       "title": {
-        "en": "Which passage should answer the King Arthur question?",
-        "zh": "回答亚瑟王的问题，该用哪段证据？"
+        "en": "The King Arthur question",
+        "zh": "亚瑟王问题中的选段"
       },
       "paragraphs": {
         "en": [
@@ -116,8 +116,8 @@
     {
       "id": "method",
       "title": {
-        "en": "Use the prediction to choose what to measure",
-        "zh": "用预测决定下一次该测什么"
+        "en": "A proposal from single-passage scores",
+        "zh": "怎样从单段分数提出组合"
       },
       "paragraphs": {
         "en": [
@@ -137,16 +137,18 @@
     {
       "id": "results",
       "title": {
-        "en": "What improves when a new proposal is checked?",
-        "zh": "补测新组合，改善的是哪项指标？"
+        "en": "Regret and generated-answer accuracy",
+        "zh": "选段与最优的差距，以及实际答案的准确性"
       },
       "paragraphs": {
         "en": [
+          "The initial nine calls score the empty context and each of eight single passages using the reference answer. BO9 returns the best of those measurements. P1 estimates how passages will combine and can recommend an unmeasured set. Checking that recommendation gives the selector a measured basis for keeping it or returning to the initial best.",
           "The primary comparison holds each question, eight-passage pool and generator fixed, with at most three passages in the selected context. There are 1,440 matched settings across 180 held-out questions, two pool constructions and four generators. At nine calls, the best measured context averages 0.213 normalized regret and the additive choice averages 0.272. The additive choice wins on measured utility in 324 settings, loses in 552 and ties in 564.",
           "Measuring a new proposal costs one extra call in 876 settings. Keeping the highest measured context then gives mean regret 0.162 at 9.61 calls. The paired difference versus P1 is −0.109 with a 95% interval of [−0.138, −0.085]. Versus BO9 it is −0.051 [−0.078, −0.031].",
           "Compared with the unchecked additive proposal, the checked choice gains 0.038 in greedy-decoded answer F1 (paired 95% interval 0.020 to 0.056). Against the best context already measured in nine calls, the gain is 0.006 (−0.003 to 0.015). That interval allows a small loss as well as a gain. The corresponding exact-match interval also crosses zero. The clearer improvement in this comparison is in the utility used to pick passages."
         ],
         "zh": [
+          "最初九次调用用参考答案分别给空上下文和八个单段打分。BO9 直接采用其中的最高分。P1 用这些观测估计段落组合的得分，因此可能推荐尚未测过的组合。补测让选择器有实测依据决定保留新组合，还是回到原来的最优选择。",
           "主比较固定每个问题、八段候选池和生成模型，最终上下文至多选三段。180 道留出问题、两种候选池和四个生成模型构成 1,440 个配对设置。在同样九次测量下，已测最优的平均归一化遗憾值为 0.213，加性策略为 0.272。按实测效用比较，加性策略有 324 次更好、552 次更差、564 次相同。",
           "有 876 个设置需要对新候选补测一次。之后从已测上下文中选最优，平均遗憾值为 0.162，平均目标测量次数为 9.61。相对 P1，配对差为 −0.109，95% 区间为 [−0.138, −0.085]。相对 BO9，配对差为 −0.051 [−0.078, −0.031]。",
           "相对未经核验的加性预测，补测使贪心解码答案的 F1 提高 0.038，配对 95% 区间为 0.020 至 0.056。若对照改为九次调用中得分最高的已测上下文，F1 提高 0.006，区间为 −0.003 至 0.015，同时容许小幅下降和上升。完全匹配率的对应区间也跨零。在这个更强的对照下，证据更明确的是选段效用得到改善。"
@@ -163,11 +165,11 @@
             "zh": "BO9、P1、P1 加一次核验的平均归一化遗憾值分别为 0.213、0.272、0.162。"
           },
           "caption": {
-            "en": "Mean normalized regret across 1,440 matched settings, lower is better. Each question contributes two eight-passage pools and four generators. The checked policy uses 9.61 calls on average, compared with nine for the other two.",
-            "zh": "1,440 个配对设置的平均归一化遗憾值，越低越好。每道题有两种八段候选池和四个生成器。补测策略平均调用 9.61 次，另两种各用 9 次。"
+            "en": "Mean normalized regret on 180 questions, with two retrieval pools and four generators per question. Lower values place the chosen context closer to the best feasible set. BO9 and P1 use nine calls. Checking a new proposal raises mean cost to 9.61.",
+            "zh": "平均归一化遗憾值来自 180 道题，每题有两种候选池和四个生成器。值越低，所选上下文越接近最优可行组合。BO9 与 P1 各用九次调用，补测新组合的策略平均用 9.61 次。"
           },
           "source": "https://github.com/dqswordman/rag-decision-sufficiency/blob/v1.0.0/reference/results/selection_overall.csv",
-          "afterParagraph": 1
+          "afterParagraph": 2
         },
         {
           "type": "table",
@@ -237,7 +239,7 @@
             ]
           ],
           "source": "https://github.com/dqswordman/rag-decision-sufficiency/blob/v1.0.0/reference/tables/table_primary.tex",
-          "afterParagraph": 2
+          "afterParagraph": 3
         },
         {
           "type": "figure",
@@ -249,11 +251,11 @@
             "zh": "归一化遗憾值与词元 F1 的配对差。一次核验相对 BO9 的词元 F1 区间跨零。"
           },
           "caption": {
-            "en": "Dots are mean differences and lines show the paired 95% question-cluster bootstrap intervals. Each row subtracts the second policy from the first. BO-pairs keeps the best measured context after pair probes. The panels use separate horizontal scales.",
-            "zh": "圆点表示配对均值差，线段表示按问题聚类的 95% Bootstrap 区间。每行是前一策略减后一策略。BO-pairs 表示补测候选对后保留已测最优。两图横轴刻度独立。"
+            "en": "Each point subtracts the second named policy from the first. Lines are paired 95% intervals resampled by question. Zero marks equal mean performance under the metric on that axis. The regret and answer panels use different scales.",
+            "zh": "每个点用前一种策略减后一种，线段是以问题为单位重采样的配对 95% 区间。零点表示该轴指标的平均表现相同。遗憾值与答案指标采用各自的刻度。"
           },
           "source": "https://github.com/dqswordman/rag-decision-sufficiency/blob/v1.0.0/reference/tables/table_paired.tex",
-          "afterParagraph": 3
+          "afterParagraph": 4
         },
         {
           "type": "table",
@@ -319,15 +321,15 @@
             ]
           ],
           "source": "https://github.com/dqswordman/rag-decision-sufficiency/blob/v1.0.0/reference/tables/table_paired.tex",
-          "afterParagraph": 3
+          "afterParagraph": 4
         }
       ]
     },
     {
       "id": "worked-examples",
       "title": {
-        "en": "A case where the proposed combination survives",
-        "zh": "哪种情况下补测会保留新组合？"
+        "en": "When the proposed combination survives",
+        "zh": "补测后被保留的三段组合"
       },
       "paragraphs": {
         "en": [
@@ -465,8 +467,8 @@
     {
       "id": "pair-budget",
       "title": {
-        "en": "What do additional pair measurements buy at the same cost?",
-        "zh": "同样多测几对段落，怎样使用这些分数更合算？"
+        "en": "Pair measurements at a matched cost",
+        "zh": "相同成本下的双段测量"
       },
       "paragraphs": {
         "en": [
@@ -580,8 +582,8 @@
     {
       "id": "geometry",
       "title": {
-        "en": "Which interactions can change the selected evidence?",
-        "zh": "哪些段落交互足以改变选择？"
+        "en": "Passage interactions and the selected set",
+        "zh": "段落间的相互作用与最终选择"
       },
       "paragraphs": {
         "en": [
@@ -649,8 +651,8 @@
     {
       "id": "pool-width",
       "title": {
-        "en": "What carries over to a twelve-passage pool?",
-        "zh": "候选增至十二段后，补测还有用吗？"
+        "en": "Extending the candidate pool",
+        "zh": "扩大候选池后的结果"
       },
       "paragraphs": {
         "en": [
@@ -736,8 +738,8 @@
     {
       "id": "evaluation",
       "title": {
-        "en": "What does a scoring call measure, and when is it available?",
-        "zh": "一次评分调用测的是什么，何时能获得这个分数？"
+        "en": "Offline scoring and the held-out questions",
+        "zh": "离线评分条件与留出问题"
       },
       "paragraphs": {
         "en": [
@@ -755,8 +757,8 @@
     {
       "id": "reproduce",
       "title": {
-        "en": "Reproduce one decision, then the aggregate comparisons",
-        "zh": "先回放一次选段，再核对总体比较"
+        "en": "Replay one decision and the published comparisons",
+        "zh": "回放一次选段并核对总体比较"
       },
       "paragraphs": {
         "en": [

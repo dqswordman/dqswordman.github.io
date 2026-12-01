@@ -1,35 +1,62 @@
 [
   {
+    "id": "pair-id",
+    "title": "Auditing Evidence Edits and Retrieval Decisions in Multi-Hop Question Answering with Pair-ID",
+    "authors": [
+      "Wenzhang Du"
+    ],
+    "venue": "Author preprint",
+    "year": 2026,
+    "postedDate": "2026-12-01",
+    "group": "preprint",
+    "status": "preprint",
+    "topics": [
+      "evaluation"
+    ],
+    "publicationUrl": "https://github.com/dqswordman/pair-id/releases/download/v1.0.0/pair-id.pdf",
+    "codeUrl": "https://github.com/dqswordman/pair-id"
+  },
+  {
     "id": "program-structure-certificates",
     "title": "When Is Program Structure Required? Certificate-Grounded Calibration of Program-Induction Difficulty",
-    "authors": ["Wenzhang Du"],
+    "authors": [
+      "Wenzhang Du"
+    ],
     "venue": "arXiv",
     "year": 2026,
     "preprintId": "2611.24975",
     "postedDate": "2026-11-17",
     "group": "preprint",
     "status": "preprint",
-    "topics": ["evaluation"],
+    "topics": [
+      "evaluation"
+    ],
     "publicationUrl": "https://arxiv.org/abs/2611.24975",
     "codeUrl": "https://github.com/dqswordman/program-structure-certificates"
   },
   {
     "id": "decision-sufficiency",
     "title": "Complex Utility, Simple Calibration: Decision Sufficiency in RAG Evidence Selection",
-    "authors": ["Wenzhang Du"],
+    "authors": [
+      "Wenzhang Du"
+    ],
     "venue": "WSDM",
     "venueRank": "B",
     "year": 2027,
     "acceptedDate": "2026-11-03",
     "group": "major",
     "status": "accepted",
-    "topics": ["evaluation"],
+    "topics": [
+      "evaluation"
+    ],
     "codeUrl": "https://github.com/dqswordman/rag-decision-sufficiency"
   },
   {
     "id": "pairsafe",
     "title": "PAIRSAFE: Proxy-Resistant Paired Safety Evaluation for Refusal Boundaries",
-    "authors": ["Wenzhang Du"],
+    "authors": [
+      "Wenzhang Du"
+    ],
     "affiliation": "Independent Researcher",
     "venue": "AACL-IJCNLP",
     "year": 2026,
@@ -39,128 +66,197 @@
     "publicationUrl": "https://aclanthology.org/2026.aacl-long.124/",
     "pages": "2720–2731",
     "codeUrl": "https://github.com/dqswordman/pairsafe",
-    "topics": ["evaluation"]
+    "topics": [
+      "evaluation"
+    ]
   },
   {
     "id": "arc-ctrl",
     "title": "ARC-CTRL: Audit-Guided Closed-Loop Trust Control for Surrogate-Assisted Evolutionary Hyperparameter Optimization",
-    "authors": ["Wenzhang Du"],
+    "authors": [
+      "Wenzhang Du"
+    ],
     "venue": "WCCI (CEC)",
     "year": 2026,
     "acceptedDate": "2026-03-16",
     "group": "major",
-    "topics": ["evaluation"]
+    "topics": [
+      "evaluation"
+    ],
+    "arenaEligible": false
   },
   {
     "id": "optimistic-feasible-search",
     "title": "Optimistic Feasible Search for Closed-Loop Fair Threshold Decision-Making",
-    "authors": ["Wenzhang Du"],
+    "authors": [
+      "Wenzhang Du"
+    ],
     "venue": "WCCI (IJCNN)",
     "year": 2026,
     "acceptedDate": "2026-03-20",
     "group": "major",
-    "topics": ["evaluation"]
+    "topics": [
+      "evaluation"
+    ]
   },
   {
     "id": "paired-bootstrap",
     "title": "When +1% Is Not Enough: A Paired Bootstrap Protocol for Evaluating Small Improvements",
-    "authors": ["Wenzhang Du"],
+    "authors": [
+      "Wenzhang Du"
+    ],
     "venue": "PAKDD",
     "year": 2026,
     "acceptedDate": "2026-02-07",
     "group": "major",
-    "topics": ["evaluation"]
+    "topics": [
+      "evaluation"
+    ]
   },
   {
     "id": "contract-governed-training",
     "title": "Contract-Governed Training for Earth Observation: Observed Service Agreement Graphs and Coverage-Accuracy Trade-offs",
-    "authors": ["Wenzhang Du"],
+    "authors": [
+      "Wenzhang Du"
+    ],
     "venue": "IGARSS",
     "year": 2026,
     "acceptedDate": "2026-03-19",
     "group": "major",
-    "topics": ["earth"]
+    "topics": [
+      "earth"
+    ]
   },
   {
     "id": "autocompress",
     "title": "AutoCompress: Mixed-Precision Quantization-Aware NAS under Strict Memory Budgets",
-    "authors": ["Wenzhang Du", "Suphongsa Khetkeeree"],
+    "authors": [
+      "Wenzhang Du",
+      "Suphongsa Khetkeeree"
+    ],
     "venue": "iEECON",
     "year": 2026,
     "acceptedDate": "2026-01-09",
     "group": "ei",
-    "topics": ["efficient"]
+    "topics": [
+      "efficient"
+    ]
   },
   {
     "id": "ibsr",
     "title": "IBSR: Variational Information Bottleneck for Efficient Multispectral Image Super-Resolution",
-    "authors": ["Wenzhang Du", "Suphongsa Khetkeeree"],
+    "authors": [
+      "Wenzhang Du",
+      "Suphongsa Khetkeeree"
+    ],
     "venue": "iEECON",
     "year": 2026,
     "acceptedDate": "2026-01-09",
     "acceptedDateBasis": "same-conference",
     "group": "ei",
-    "topics": ["earth", "efficient"]
+    "topics": [
+      "earth",
+      "efficient"
+    ]
   },
   {
     "id": "structure-aware-loss",
     "title": "Structure-Aware Loss Functions for Remote-Sensing Super-Resolution",
-    "authors": ["Suphongsa Khetkeeree", "Wenzhang Du"],
+    "authors": [
+      "Suphongsa Khetkeeree",
+      "Wenzhang Du"
+    ],
     "venue": "iEECON",
     "year": 2026,
     "acceptedDate": "2026-01-09",
     "acceptedDateBasis": "same-conference",
     "group": "ei",
-    "topics": ["earth"]
+    "topics": [
+      "earth"
+    ]
   },
   {
     "id": "cloud-education",
     "title": "Architecture and Application of Cloud Computing in Education with Case Study Insights",
-    "authors": ["Suchada Sitjongsataporn", "Wenzhang Du", "P. Nurarak"],
+    "authors": [
+      "Suchada Sitjongsataporn",
+      "Wenzhang Du",
+      "P. Nurarak"
+    ],
     "venue": "iSTEM-Ed",
     "year": 2025,
     "acceptedDate": "2025-05-23",
     "group": "ei",
-    "topics": ["applied"]
+    "topics": [
+      "applied"
+    ]
   },
   {
     "id": "adaptive-gru",
     "title": "Adaptive Feature Optimization with Dynamic GRU for EEG Emotion Classification",
-    "authors": ["Wenzhang Du", "Suchada Sitjongsataporn", "Pipat Sakarin"],
+    "authors": [
+      "Wenzhang Du",
+      "Suchada Sitjongsataporn",
+      "Pipat Sakarin"
+    ],
     "venue": "ECTI-CON",
     "year": 2025,
     "acceptedDate": "2025-04-10",
     "group": "ei",
-    "topics": ["applied", "efficient"]
+    "topics": [
+      "applied",
+      "efficient"
+    ]
   },
   {
     "id": "lightweight-gru",
     "title": "Light-Weight Gated Recurrent Unit for Electroencephalogram Emotion Classification",
-    "authors": ["Suchada Sitjongsataporn", "Wenzhang Du", "Pipat Sakarin"],
+    "authors": [
+      "Suchada Sitjongsataporn",
+      "Wenzhang Du",
+      "Pipat Sakarin"
+    ],
     "venue": "iEECON",
     "year": 2025,
     "acceptedDate": "2024-12-22",
     "group": "ei",
-    "topics": ["applied", "efficient"]
+    "topics": [
+      "applied",
+      "efficient"
+    ]
   },
   {
     "id": "edgefirenet",
     "title": "EdgeFireNet: A Lightweight Anchor-Free Fire Detection Network for Edge Devices",
-    "authors": ["Wenzhang Du", "Suphongsa Khetkeeree", "Suchada Sitjongsataporn"],
+    "authors": [
+      "Wenzhang Du",
+      "Suphongsa Khetkeeree",
+      "Suchada Sitjongsataporn"
+    ],
     "venue": "ICGIP",
     "year": 2025,
     "acceptedDate": "2025-08-26",
     "group": "ei",
-    "topics": ["applied", "efficient"]
+    "topics": [
+      "applied",
+      "efficient"
+    ]
   },
   {
     "id": "projection-gru",
     "title": "Improving EEG Emotion Recognition with Projection Layer and Output-Gated GRU Network",
-    "authors": ["Wenzhang Du", "Suchada Sitjongsataporn", "Pipat Sakarin"],
+    "authors": [
+      "Wenzhang Du",
+      "Suchada Sitjongsataporn",
+      "Pipat Sakarin"
+    ],
     "venue": "ICPEI",
     "year": 2025,
     "acceptedDate": "2025-08-08",
     "group": "ei",
-    "topics": ["applied", "efficient"]
+    "topics": [
+      "applied",
+      "efficient"
+    ]
   }
 ]

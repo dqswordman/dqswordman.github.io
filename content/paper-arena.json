@@ -1,36 +1,195 @@
 {
   "version": "1.0.0",
   "rubricDate": "2026-11-26",
-  "snapshotDate": "2026-11-21",
+  "snapshotDate": "2026-12-01",
   "tiers": [
-    {"tier": 1, "range": [9, 10], "meaning": {"zh": "建立了重要的新认识，或提供了此前缺少的研究能力。证据有力，覆盖了核心主张成立的关键条件，足以改变同行理解或处理这一问题的方式。", "en": "The work offers an important new insight or gives researchers a capability they previously lacked. Strong evidence covers the key conditions under which the central claim holds. The contribution is substantial enough to change how researchers understand or approach the problem."}},
-    {"tier": 2, "range": [8, 8.5], "meaning": {"zh": "相较已有工作取得了明确而重要的进展。核心结论有充分证据支撑，对可能改变结论的主要疑问给出了有说服力的回答。", "en": "The work makes a clear and important advance over prior research. Ample evidence supports the central conclusion, and the paper gives convincing answers to the main questions that could change it."}},
-    {"tier": 3, "range": [7, 7.5], "meaning": {"zh": "解决了一个界定清楚的研究问题，形成了完整、值得传播的贡献。现有证据支持论文在所述条件下的结论，适用边界清楚。", "en": "The work solves a well-defined research problem and makes a complete contribution worth sharing. The available evidence supports the conclusions under the stated conditions, and the limits of their applicability are clear."}},
-    {"tier": 4, "range": [5, 6.5], "meaning": {"zh": "已有可辨认的贡献，但关键比较、验证或论证仍有缺口。这些缺口会影响读者判断主要结论是否成立，或能推广到哪些情形。", "en": "The work makes an identifiable contribution, but gaps remain in key comparisons, validation or reasoning. These gaps affect readers’ ability to judge whether the main conclusions hold or under what conditions they generalize."}},
-    {"tier": 5, "range": null, "meaning": {"zh": "主要价值在于可复用的数据、代码、实验记录或实践经验。现有材料适合整理成技术报告或开放资源，供同行查阅和使用。", "en": "The main value lies in reusable data, code, experimental records or practical experience. The material is suitable for a technical report or an open resource that other researchers can consult and use."}},
-    {"tier": 6, "range": null, "meaning": {"zh": "现有材料尚未形成清晰的独立贡献，可供他人复用的成果也较有限，适合作为研究过程记录归档。", "en": "A clear independent contribution has yet to emerge, and the material offers limited results that others can reuse. It is suitable for archiving as a record of the research process."}}
+    {
+      "tier": 1,
+      "range": [
+        9,
+        10
+      ],
+      "meaning": {
+        "zh": "建立了重要的新认识，或提供了此前缺少的研究能力。证据有力，覆盖了核心主张成立的关键条件，足以改变同行理解或处理这一问题的方式。",
+        "en": "The work offers an important new insight or gives researchers a capability they previously lacked. Strong evidence covers the key conditions under which the central claim holds. The contribution is substantial enough to change how researchers understand or approach the problem."
+      }
+    },
+    {
+      "tier": 2,
+      "range": [
+        8,
+        8.5
+      ],
+      "meaning": {
+        "zh": "相较已有工作取得了明确而重要的进展。核心结论有充分证据支撑，对可能改变结论的主要疑问给出了有说服力的回答。",
+        "en": "The work makes a clear and important advance over prior research. Ample evidence supports the central conclusion, and the paper gives convincing answers to the main questions that could change it."
+      }
+    },
+    {
+      "tier": 3,
+      "range": [
+        7,
+        7.5
+      ],
+      "meaning": {
+        "zh": "解决了一个界定清楚的研究问题，形成了完整、值得传播的贡献。现有证据支持论文在所述条件下的结论，适用边界清楚。",
+        "en": "The work solves a well-defined research problem and makes a complete contribution worth sharing. The available evidence supports the conclusions under the stated conditions, and the limits of their applicability are clear."
+      }
+    },
+    {
+      "tier": 4,
+      "range": [
+        5,
+        6.5
+      ],
+      "meaning": {
+        "zh": "已有可辨认的贡献，但关键比较、验证或论证仍有缺口。这些缺口会影响读者判断主要结论是否成立，或能推广到哪些情形。",
+        "en": "The work makes an identifiable contribution, but gaps remain in key comparisons, validation or reasoning. These gaps affect readers’ ability to judge whether the main conclusions hold or under what conditions they generalize."
+      }
+    },
+    {
+      "tier": 5,
+      "range": null,
+      "meaning": {
+        "zh": "主要价值在于可复用的数据、代码、实验记录或实践经验。现有材料适合整理成技术报告或开放资源，供同行查阅和使用。",
+        "en": "The main value lies in reusable data, code, experimental records or practical experience. The material is suitable for a technical report or an open resource that other researchers can consult and use."
+      }
+    },
+    {
+      "tier": 6,
+      "range": null,
+      "meaning": {
+        "zh": "现有材料尚未形成清晰的独立贡献，可供他人复用的成果也较有限，适合作为研究过程记录归档。",
+        "en": "A clear independent contribution has yet to emerge, and the material offers limited results that others can reuse. It is suitable for archiving as a record of the research process."
+      }
+    }
   ],
   "reviews": [
-    {"id": "tbd-01", "rank": 1, "score": 8.5, "tier": 2},
-    {"id": "tbd-02", "rank": 2, "score": 8.5, "tier": 2},
-    {"id": "tbd-03", "rank": 3, "score": 8.5, "tier": 2},
-    {"id": "tbd-04", "rank": 4, "score": 8.5, "tier": 2},
-    {"id": "tbd-05", "rank": 5, "score": 8.0, "tier": 2},
-    {"id": "program-structure-certificates", "rank": 6, "score": 8.0, "tier": 2},
-    {"id": "decision-sufficiency", "rank": 7, "score": 8.0, "tier": 2},
-    {"id": "tbd-08", "rank": 8, "score": 8.0, "tier": 2},
-    {"id": "tbd-09", "rank": 9, "score": 8.0, "tier": 2},
-    {"id": "tbd-10", "rank": 10, "score": 8.0, "tier": 2},
-    {"id": "tbd-11", "rank": 11, "score": 7.5, "tier": 3},
-    {"id": "tbd-12", "rank": 12, "score": 7.5, "tier": 3},
-    {"id": "tbd-13", "rank": 13, "score": 7.5, "tier": 3},
-    {"id": "tbd-14", "rank": 14, "score": 7.5, "tier": 3},
-    {"id": "tbd-15", "rank": 15, "score": 7.5, "tier": 3},
-    {"id": "tbd-16", "rank": 16, "score": 7.0, "tier": 3},
-    {"id": "tbd-17", "rank": 17, "score": 7.0, "tier": 3},
-    {"id": "pairsafe", "rank": 18, "score": 6.5, "tier": 4},
-    {"id": "contract-governed-training", "rank": 19, "score": 6.0, "tier": 4},
-    {"id": "optimistic-feasible-search", "rank": 20, "score": 5.5, "tier": 4},
-    {"id": "paired-bootstrap", "rank": 21, "score": null, "tier": 5}
+    {
+      "id": "tbd-01",
+      "rank": 1,
+      "score": 8.5,
+      "tier": 2
+    },
+    {
+      "id": "tbd-02",
+      "rank": 2,
+      "score": 8.5,
+      "tier": 2
+    },
+    {
+      "id": "tbd-03",
+      "rank": 3,
+      "score": 8.5,
+      "tier": 2
+    },
+    {
+      "id": "tbd-04",
+      "rank": 4,
+      "score": 8.5,
+      "tier": 2
+    },
+    {
+      "id": "pair-id",
+      "rank": 5,
+      "score": 8.5,
+      "tier": 2
+    },
+    {
+      "id": "tbd-06",
+      "rank": 6,
+      "score": 8.0,
+      "tier": 2
+    },
+    {
+      "id": "program-structure-certificates",
+      "rank": 7,
+      "score": 8.0,
+      "tier": 2
+    },
+    {
+      "id": "decision-sufficiency",
+      "rank": 8,
+      "score": 8.0,
+      "tier": 2
+    },
+    {
+      "id": "tbd-09",
+      "rank": 9,
+      "score": 8.0,
+      "tier": 2
+    },
+    {
+      "id": "tbd-10",
+      "rank": 10,
+      "score": 8.0,
+      "tier": 2
+    },
+    {
+      "id": "tbd-11",
+      "rank": 11,
+      "score": 8.0,
+      "tier": 2
+    },
+    {
+      "id": "tbd-12",
+      "rank": 12,
+      "score": 7.5,
+      "tier": 3
+    },
+    {
+      "id": "tbd-13",
+      "rank": 13,
+      "score": 7.5,
+      "tier": 3
+    },
+    {
+      "id": "tbd-14",
+      "rank": 14,
+      "score": 7.5,
+      "tier": 3
+    },
+    {
+      "id": "tbd-15",
+      "rank": 15,
+      "score": 7.5,
+      "tier": 3
+    },
+    {
+      "id": "tbd-16",
+      "rank": 16,
+      "score": 7.5,
+      "tier": 3
+    },
+    {
+      "id": "tbd-17",
+      "rank": 17,
+      "score": 7.0,
+      "tier": 3
+    },
+    {
+      "id": "pairsafe",
+      "rank": 18,
+      "score": 6.5,
+      "tier": 4
+    },
+    {
+      "id": "contract-governed-training",
+      "rank": 19,
+      "score": 6.0,
+      "tier": 4
+    },
+    {
+      "id": "optimistic-feasible-search",
+      "rank": 20,
+      "score": 5.5,
+      "tier": 4
+    },
+    {
+      "id": "paired-bootstrap",
+      "rank": 21,
+      "score": null,
+      "tier": 5
+    }
   ]
 }

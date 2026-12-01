@@ -208,11 +208,15 @@ export function validateContent(profile, publications, projects = []) {
     if (paper.scholarUrl) safeHttps(paper.scholarUrl);
     if (paper.status && !['accepted', 'published', 'preprint'].includes(paper.status))
       throw new Error(`Invalid publication status: ${paper.id}`);
-    if ((paper.group === 'preprint' || paper.status === 'preprint') &&
-        (paper.group !== 'preprint' || paper.status !== 'preprint' || paper.acceptedDate ||
-         !/^\d{4}\.\d{4,5}$/.test(paper.preprintId) || !validDate(paper.postedDate) ||
-         paper.postedDate.length !== 10 || paper.publicationUrl !== `https://arxiv.org/abs/${paper.preprintId}`))
-      throw new Error(`Invalid preprint record: ${paper.id}`);
+    if (paper.group === 'preprint' || paper.status === 'preprint') {
+      const authorEdition = paper.venue === 'Author preprint' && !paper.preprintId &&
+        paper.publicationUrl?.startsWith(`${paper.codeUrl}/releases/download/`);
+      const arxivEdition = paper.venue === 'arXiv' && /^\d{4}\.\d{4,5}$/.test(paper.preprintId) &&
+        paper.publicationUrl === `https://arxiv.org/abs/${paper.preprintId}`;
+      if (paper.group !== 'preprint' || paper.status !== 'preprint' || paper.acceptedDate ||
+          !validDate(paper.postedDate) || paper.postedDate.length !== 10 || !(authorEdition || arxivEdition))
+        throw new Error(`Invalid preprint record: ${paper.id}`);
+    }
     if (paper.affiliation && typeof paper.affiliation !== 'string')
       throw new Error(`Invalid affiliation: ${paper.id}`);
     if (paper.acceptedDate && (!/^\d{4}-\d{2}-\d{2}$/.test(paper.acceptedDate) || !validDate(paper.acceptedDate)))
@@ -375,7 +379,9 @@ export function paperUrl(paper) {
 }
 
 export function citation(paper) {
-  if (paper.status === 'preprint')
-    return `${paper.authors.join(', ')}. ${paper.title}. arXiv:${paper.preprintId} (${paper.year}). ${paper.publicationUrl}`;
+  if (paper.status === 'preprint') {
+    const edition = paper.preprintId ? `arXiv:${paper.preprintId} (${paper.year})` : `Author preprint (${paper.postedDate})`;
+    return `${paper.authors.join(', ')}. ${paper.title}. ${edition}. ${paper.publicationUrl}`;
+  }
   return `${paper.authors.join(', ')}. ${paper.title}. ${venueLabel(paper)}${paper.pages ? `, pp. ${paper.pages}` : ''}.${paper.status === 'accepted' ? ' Accepted; forthcoming.' : ''}`;
 }

@@ -1,21 +1,21 @@
 {
   "article": {
-    "version": "1.0.2",
+    "version": "1.0.3",
     "published": "2026-11-21",
-    "updated": "2026-11-22",
+    "updated": "2026-12-01",
     "updateNote": {
-      "en": "This edition defines joint accuracy at the worked example and distinguishes attachment effects from differences in training exposure.",
-      "zh": "本版用库存例子解释联合正确率，并区分测试附件的影响与训练文本量的差异。"
+      "en": "This edition names the comparison and its unit at the point where each result is interpreted. Figure captions identify how the paired observations were formed.",
+      "zh": "本版在解读结果处说明比较对象和计量单位，图注交代哪些观测构成配对。"
     }
   },
   "locales": {
     "en": {
-      "title": "When does keeping the document during practice help?",
-      "summary": "Two adapters practised the same questions and answers, one with the documents and one without. On 32 paired inventory worlds, the document-trained adapter led by 19.25 percentage points with an unrelated synthetic record attached at test time. With a length-matched WikiText excerpt it trailed by 7.92 points. The order also reversed on 16 newly trained worlds."
+      "title": "Document replay under a change of test attachment",
+      "summary": "Two adapters practised the same inventory questions and answers. One saw the documents during practice. On 32 paired test worlds it led closed-book practice by 19.25 percentage points with an unrelated synthetic attachment, then trailed by 7.92 points with length-matched WikiText. Training new adapters on 16 fresh worlds reproduced both directions."
     },
     "zh": {
-      "title": "复习问答时保留文档，什么时候有用？",
-      "summary": "两个适配器复习同样的问题和答案，其中一个同时阅读文档，另一个闭卷。在 32 个配对库存世界上，测试时附上无关的合成核验记录，带文档训练的一组在联合正确率上领先 19.25 个百分点。换成长度匹配的 WikiText 节选，它落后 7.92 个百分点。在 16 个新世界上重新训练后，也观察到了这一翻转。"
+      "title": "测试附件变化时的文档回放效果",
+      "summary": "两个适配器练习同一批库存问答，其中一个在练习时可以读文档。在 32 个配对测试世界上，附加无关合成记录时，读文档的一方领先 19.25 个百分点。改用长度匹配的 WikiText 后，它落后 7.92 个百分点。在 16 个新世界重新训练适配器，两个方向都再次出现。"
     }
   },
   "keywords": [
@@ -54,8 +54,8 @@
     {
       "id": "worked-example",
       "title": {
-        "en": "What the inventory reported and what the audit permits",
-        "zh": "原记录写了什么，核验后又能填什么？"
+        "en": "One disputed inventory assignment",
+        "zh": "一条有争议的库存记录"
       },
       "paragraphs": {
         "en": [
@@ -86,8 +86,8 @@
     {
       "id": "design",
       "title": {
-        "en": "Keep the practice answers fixed and vary the test attachment",
-        "zh": "固定复习答案，再替换测试附件"
+        "en": "Identical practice questions, different access to documents",
+        "zh": "练习题相同，能否读文档不同"
       },
       "paragraphs": {
         "en": [
@@ -104,18 +104,34 @@
     {
       "id": "results",
       "title": {
-        "en": "Changing the test attachment reverses which specialist leads",
-        "zh": "只换测试附件，两种专门化训练的领先顺序便翻转"
+        "en": "The attachment reverses the measured advantage",
+        "zh": "更换测试附件后，两种方法的领先关系反转"
       },
       "paragraphs": {
         "en": [
-          "With synthetic attachments, document replay beats closed-book replay by 19.25 percentage points on the original 32 worlds. With WikiText it trails by 7.92 points (paired 95% interval for document minus closed-book replay, −12.53 to −3.55). On 16 fresh worlds both directions recur. On the original worlds a third adapter that continued mixed practice leads even the stronger specialist on each attachment type."
+          "Joint accuracy credits a fact only when all three multiple-choice answers agree with the recorded, audited and verified states. On 32 original worlds, document minus closed-book replay was +19.25 points with unrelated synthetic attachments (95% interval +13.38 to +25.20) and −7.92 with WikiText (−12.53 to −3.55). Newly trained adapters on 16 fresh worlds gave +17.16 and −6.89 points, respectively."
         ],
         "zh": [
-          "在最初 32 个世界上，附合成材料时，带文档复习领先闭卷复习 19.25 个百分点。附 WikiText 时它落后 7.92 个百分点，按“带文档减闭卷”计算的配对 95% 区间为 −12.53 至 −3.55。在 16 个新世界上，两种附件下的差值方向都得到复现。回到最初的世界，继续混合练习的第三种适配器在两类附件上都超过了各自表现更好的专门化分支。"
+          "一条事实的三道选择题都正确，才能计入联合准确率，分别考查记录写了什么、审查如何判定、哪些内容可以进入已验证目录。在原始 32 个世界中，文档回放减闭卷回放的差值，在无关合成附件下为 +19.25 个百分点（95% 区间 +13.38 至 +25.20），换成 WikiText 后为 −7.92（−12.53 至 −3.55）。在 16 个新世界重新训练得到的差值分别为 +17.16 和 −6.89。"
         ]
       },
       "blocks": [
+        {
+          "type": "figure",
+          "file": "assets/reports/document-replay-evidence-qa/paired-comparison.png",
+          "width": 1428,
+          "height": 702,
+          "alt": {
+            "en": "Document replay leads with synthetic attachments and trails with WikiText in the original and newly trained worlds.",
+            "zh": "原始与新训练的世界中，合成附件下文档回放领先，WikiText 附件下则落后。"
+          },
+          "caption": {
+            "en": "Each point is the paired difference in joint accuracy, document-trained minus closed-book, in percentage points. Intervals resample worlds. The 16-world replication trained new adapters. WikiText was length-matched to the synthetic attachment.",
+            "zh": "点为文档回放减闭卷回放的联合准确率配对差，单位为百分点。区间以世界为抽样单位。16 个世界的复核重新训练了适配器。WikiText 附件与合成附件匹配长度。"
+          },
+          "afterParagraph": 1,
+          "source": "https://github.com/dqswordman/document-replay-evidence-qa/blob/v1.0.1/reference/paper_comparisons.csv"
+        },
         {
           "type": "table",
           "caption": {
@@ -167,8 +183,8 @@
     {
       "id": "same-facts",
       "title": {
-        "en": "How much can presentation alone explain?",
-        "zh": "只改写法，能解释多少差异？"
+        "en": "Presentation effects with the donor facts fixed",
+        "zh": "固定所附事实，比较呈现方式"
       },
       "paragraphs": {
         "en": [
@@ -185,8 +201,8 @@
     {
       "id": "reproduction",
       "title": {
-        "en": "Rebuild joint accuracy from individual choices",
-        "zh": "从逐题选择复算联合正确率"
+        "en": "Rebuild joint accuracy from the saved choices",
+        "zh": "用归档选择重建联合准确率"
       },
       "paragraphs": {
         "en": [

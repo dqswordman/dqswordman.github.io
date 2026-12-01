@@ -1,0 +1,386 @@
+{
+  "article": {
+    "version": "1.0.0",
+    "published": "2026-12-01",
+    "updated": "2026-12-01",
+    "manuscriptDate": "2026-12-01"
+  },
+  "locales": {
+    "en": {
+      "title": "Pair-ID separates passage edits, retrieval choices and answer verification",
+      "summary": "On 1,024 held-out questions, briefly hiding a passage led two retrieval selectors to choose different actions in 45.4% of question–seed pairs. With the same five actions and the same rule for returning an answer, the exact-match difference was +0.33 percentage points (95% interval −0.55 to +1.21). On the very same targeted choices, passing the answer through a verifier reduced exact match from 53.58% to 45.48%."
+    },
+    "zh": {
+      "title": "Pair-ID 如何区分证据编辑、检索选择与答案验证",
+      "summary": "在 1,024 道留出题上，先临时遮住一段材料再作判断，与直接诊断原文相比，两种策略在 45.4% 的题目与种子组合上选择了不同的检索动作。双方从相同的五个动作中选择，直接返回所选动作的答案时，完全匹配率相差 +0.33 个百分点（95% 区间 −0.55 至 +1.21）。固定前一种策略的选择，再让验证器决定返回哪条答案，完全匹配率从 53.58% 降到 45.48%。"
+    }
+  },
+  "keywords": [
+    "Pair-ID",
+    "HotpotQA",
+    "2WikiMultiHopQA",
+    "evidence interventions",
+    "retrieval",
+    "多跳问答",
+    "证据编辑"
+  ],
+  "artifact": {
+    "version": "v1.0.0",
+    "url": "https://github.com/dqswordman/pair-id/releases/tag/v1.0.0",
+    "space": "https://huggingface.co/spaces/DQSWORDMAN/pair-id",
+    "guide": "https://github.com/dqswordman/pair-id/blob/main/docs/reproduction.md",
+    "description": {
+      "en": "Replay four answers to the same question, inspect which of five retrieval actions each selector chose, and recover the paired estimates from the saved decisions.",
+      "zh": "回放同一道题的四种回答，查看两种策略各自选了哪个检索动作，再从已保存的选择复算配对估计。"
+    }
+  },
+  "metrics": [
+    {
+      "value": "1,024",
+      "label": {
+        "en": "held-out questions, equally split across two datasets",
+        "zh": "留出题，两个数据集各半"
+      }
+    },
+    {
+      "value": "1,394 / 3,072",
+      "label": {
+        "en": "question–seed pairs with different actions",
+        "zh": "动作不同的题目与种子组合"
+      }
+    },
+    {
+      "value": "+0.33 pp",
+      "label": {
+        "en": "targeted minus intact feedback, direct return",
+        "zh": "直接返回时定向反馈减完整诊断，百分点"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "worked-example",
+      "title": {
+        "en": "Four readings of one question",
+        "zh": "同一道题的四种读法"
+      },
+      "paragraphs": {
+        "en": [
+          "Where does the creator of Call for Help work? Given the original passages, Qwen answered LockerGnome. Adding the missing annotated support on its own left that answer in place. Removing selected candidates yielded TechTV. Doing both produced TWiT.tv, the reference answer. The four readings hold the question and reader fixed.",
+          "This question is the first joint-only repair in the archived sample-hash order. Its role is to show an interaction. The frequency of repairs comes from all eligible failures. Choosing an action at retrieval time is tested on a separate set where the selectors have no answer key."
+        ],
+        "zh": [
+          "《Call for Help》的创办者在哪里工作？读原始段落时，Qwen 回答 LockerGnome。单独补入缺失的标注支持段落，答案照旧。单独删除选定的候选段落，答案变成 TechTV。两项编辑同时做，才得到参考答案 TWiT.tv。四次阅读使用同一道题和同一个模型。",
+          "这个例子是在归档样本按哈希排序后，第一道仅靠联合编辑才能修复的题。它展示两项编辑怎样相互作用。修复频率需要在全部符合条件的失败题上统计；实际检索时如何选动作，则在另一组对选择器隐藏参考答案的题上检验。"
+        ]
+      },
+      "blocks": [
+        {
+          "type": "figure",
+          "file": "assets/reports/pair-id/paired_edits.png",
+          "width": 2100,
+          "height": 717,
+          "alt": {
+            "en": "A four-cell answer matrix and two paired accuracy intervals.",
+            "zh": "四格答案矩阵与两项配对准确率差值及其区间。"
+          },
+          "caption": {
+            "en": "Left, only the joint edit yields TWiT.tv. Right, the upper estimate compares feedback under an identical return rule. The lower estimate compares whole policies that also return answers differently. Both intervals weight the two datasets equally.",
+            "zh": "左图中，只有联合编辑得到 TWiT.tv。右图上方在同一返回规则下比较反馈，下方比较的是返回规则也有差别的两套完整策略。两项区间均对两个数据集等权。"
+          },
+          "source": "https://github.com/dqswordman/pair-id/blob/v1.0.0/figures/paired_edits.svg",
+          "afterParagraph": 1
+        }
+      ]
+    },
+    {
+      "id": "evidence-edits",
+      "title": {
+        "en": "What the edit repair rates count",
+        "zh": "两种编辑的修复率如何计算"
+      },
+      "paragraphs": {
+        "en": [
+          "Start with questions the original reader answered incorrectly and replay that starting state. Of 1,200 sampled failures, 1,190 were still wrong on replay. Adding annotated support was possible on 600 of them and repaired 197. Candidate removal was evaluated on all 1,190 and repaired 162. The two rates describe different eligible populations.",
+          "A filtered candidate can contain an unannotated bridge to the answer. The deletion operation records which candidate was removed. It does not supply a human judgment of whether all the information in that passage was dispensable."
+        ],
+        "zh": [
+          "先选出原读者答错的题，再回放起始状态。抽到的 1,200 道失败题中，有 1,190 道在回放时仍答错。其中 600 道可以补入缺失的标注支持段落，补入后答对了 197 道。删除候选段落则在全部 1,190 道上测试，答对了 162 道。两个比例各有自己的适用人群。",
+          "通过删除规则的段落也可能包含未标注的推理线索。记录能说明实际删了哪一段。由于没有人工核查每个候选段落，我们无法据此判断其中所有信息是否都可省略。"
+        ]
+      },
+      "blocks": [
+        {
+          "type": "table",
+          "key": "edits",
+          "caption": {
+            "en": "Repairs among eligible initial failures",
+            "zh": "初始失败题中经编辑后答对的题数"
+          },
+          "columns": [
+            {
+              "en": "Edit",
+              "zh": "编辑"
+            },
+            {
+              "en": "Repaired",
+              "zh": "修复"
+            },
+            {
+              "en": "Eligible",
+              "zh": "适用题数"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "en": "Add annotated support",
+                "zh": "补入标注支持段落"
+              },
+              "197",
+              "600"
+            ],
+            [
+              {
+                "en": "Remove candidates",
+                "zh": "删除候选段落"
+              },
+              "162",
+              "1,190"
+            ]
+          ],
+          "source": "https://github.com/dqswordman/pair-id/blob/v1.0.0/data/historical_edits.csv",
+          "afterParagraph": 1
+        },
+        {
+          "type": "figure",
+          "file": "assets/reports/pair-id/edit_effects.png",
+          "width": 1684,
+          "height": 535,
+          "alt": {
+            "en": "Exact-match changes after annotation-guided or feasible edits on 512 closed-corpus questions.",
+            "zh": "512 道封闭语料库问题上，标注指导编辑与可实施编辑相对于原答案的完全匹配率变化。"
+          },
+          "caption": {
+            "en": "A separate 512-question closed-corpus panel compares each edit with the same reader’s unedited answer. Annotation-guided and feasible edits start from identical retrieval but can affect different passages. Bars show dataset-stratified, whole-group 95% intervals.",
+            "zh": "这幅图使用另一组 512 道封闭语料库问题。各编辑都与同一读者的未编辑答案比较。标注指导编辑与检索时可实施的编辑使用相同起始段落，实际操作的段落可能不同。线段为在数据集内按整组抽样得到的 95% 区间。"
+          },
+          "source": "https://github.com/dqswordman/pair-id/blob/v1.0.0/figures/edit_effects.svg",
+          "afterParagraph": 2
+        }
+      ]
+    },
+    {
+      "id": "protocol",
+      "title": {
+        "en": "Two feedback policies share five terminal actions",
+        "zh": "两种反馈策略共用五个终端动作"
+      },
+      "paragraphs": {
+        "en": [
+          "For each held-out question, both selectors start with the same five BM25 passages. One briefly hides a targeted passage and observes the reader’s response. The other asks the reader to diagnose the intact evidence. Both then start the terminal action from the original state and choose from the same menu: stop, adjust the local set, search more widely with the original question, search for a missing link, or search for evidence that challenges the current answer.",
+          "The test contains 512 HotpotQA and 512 2WikiMultiHopQA questions. Three fitting seeds give three paired choices per question. The analysis first averages over seeds. Its 10,000 bootstrap draws resample whole question groups within each dataset (464 and 407 groups respectively), then weight the two datasets equally."
+        ],
+        "zh": [
+          "对每道留出题，两种策略先看到相同的五个 BM25 段落。一种策略临时遮住选定段落，观察读者怎样回答，另一种让读者诊断完整证据。随后双方都回到原始状态，从同一组动作中选择：停止、局部调整段落、用原问题扩大检索、检索缺失线索，或检索可质疑当前答案的证据。",
+          "测试集包含 512 道 HotpotQA 与 512 道 2WikiMultiHopQA。三个拟合种子为每道题产生三对动作选择。分析先在题内平均，再分别以题组为单位进行 10,000 次自助抽样，两个数据集各有 464 和 407 个题组，最后对两个数据集等权汇总。"
+        ]
+      },
+      "blocks": [
+        {
+          "type": "figure",
+          "file": "assets/reports/pair-id/reset_probe.png",
+          "width": 2100,
+          "height": 750,
+          "alt": {
+            "en": "The same magazine question starts from five passages; a temporary change gives feedback before the original context is restored.",
+            "zh": "同一道杂志问题从五段证据出发，临时变动用于获取反馈，然后恢复原上下文。"
+          },
+          "caption": {
+            "en": "The HotpotQA magazine example was selected by sample hash. The selectors chose different actions, a local adjustment and a search for a missing link, but both returned Contempo Magazine.",
+            "zh": "这道 HotpotQA 杂志题按样本哈希选出。两种策略分别选择了局部调整和检索缺失线索，最终都回答 Contempo Magazine。"
+          },
+          "source": "https://github.com/dqswordman/pair-id/blob/v1.0.0/figures/reset_probe.svg",
+          "afterParagraph": 1
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "title": {
+        "en": "Action choice and exact match answer different questions",
+        "zh": "分别衡量动作选择与最终正确率"
+      },
+      "paragraphs": {
+        "en": [
+          "With direct return, targeted deletion scored 53.58% exact match and intact diagnosis scored 53.26%. They selected different actions in 1,394 of 3,072 question–seed pairs. On question-level average exact match, targeted deletion did better on 58 questions, worse on 54 and tied on 912. The paired interval for the mean difference spans zero. The protocol did not set an equivalence margin.",
+          "The prespecified whole-policy comparison changed both the action policy and the return rule. The targeted selector with a verifier trailed fixed search with direct return by 8.72 points. To isolate the return rule, the authors then compared the same targeted choices with and without the verifier on the already-scored test. That post-hoc contrast was −8.11 points. It uses the same questions as the main test."
+        ],
+        "zh": [
+          "直接返回动作答案时，定向删除与完整证据诊断的完全匹配率分别为 53.58% 和 53.26%。在 3,072 个题目与种子组合中，两者有 1,394 次选择了不同动作。先在每道题内对种子取平均，定向删除在 58 道题上更好、54 道上更差，另有 912 道相同。平均差值的配对区间跨零，实验也没有预先设定等效界值。",
+          "预先指定的完整策略比较同时改变动作策略与答案返回规则。定向选择加验证器比固定检索直接返回低 8.72 个百分点。为单独检验返回规则，作者在同一批已经评分的测试题上固定定向策略的选择，比较是否交给验证器。这个事后比较的差值为 −8.11 个百分点。"
+        ]
+      },
+      "blocks": [
+        {
+          "type": "table",
+          "key": "comparisons",
+          "caption": {
+            "en": "Mean paired difference in exact match, percentage points (95% interval)",
+            "zh": "完全匹配率的配对平均差，单位为百分点（95% 区间）"
+          },
+          "columns": [
+            {
+              "en": "Comparison",
+              "zh": "比较"
+            },
+            {
+              "en": "Difference",
+              "zh": "差值"
+            },
+            {
+              "en": "95% interval",
+              "zh": "95% 区间"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "en": "Targeted minus intact, direct answers",
+                "zh": "定向减完整，两者均直接返回"
+              },
+              "+0.33",
+              "−0.55 to +1.21"
+            ],
+            [
+              {
+                "en": "Targeted with verifier minus fixed direct search",
+                "zh": "定向加验证器减固定检索直接返回"
+              },
+              "−8.72",
+              "−10.94 to −6.46"
+            ],
+            [
+              {
+                "en": "Verifier minus direct, same targeted choices (post hoc)",
+                "zh": "固定定向选择，验证器减直接返回（事后）"
+              },
+              "−8.11",
+              "−9.96 to −6.24"
+            ]
+          ],
+          "source": "https://github.com/dqswordman/pair-id/blob/v1.0.0/data/paired_recalculation.csv",
+          "afterParagraph": 2
+        }
+      ]
+    },
+    {
+      "id": "return-cost",
+      "title": {
+        "en": "A decision has both an answer and a cost",
+        "zh": "同时核对交出的答案和计算成本"
+      },
+      "paragraphs": {
+        "en": [
+          "For the same targeted choices, direct return achieved 53.58% exact match and the verifier returned a correct answer on 45.48%. The archived accounting gives 0.796 and 0.798 GPU-seconds per question respectively. Fixed challenge search achieved 54.20% at 0.537 GPU-seconds. These are measurements on the reported hardware and batching scheme."
+        ],
+        "zh": [
+          "固定定向策略选出的动作，直接返回的完全匹配率为 53.58%，交给验证器后为 45.48%。归档中两者每题 GPU 时间分别为 0.796 秒与 0.798 秒。固定的质疑式检索为 54.20%，每题 0.537 秒。这些成本对应论文使用的硬件与批处理设置。"
+        ]
+      },
+      "blocks": [
+        {
+          "type": "figure",
+          "file": "assets/reports/pair-id/return_cost.png",
+          "width": 1690,
+          "height": 591,
+          "alt": {
+            "en": "Each policy is plotted with its measured return accuracy and cost.",
+            "zh": "各策略返回答案的实测准确率与成本。"
+          },
+          "caption": {
+            "en": "Read accuracy alongside recorded GPU time. Direct return and verification can be compared on the same selected actions. Comparing either with fixed search changes more than one part of the system.",
+            "zh": "同时查看正确率与归档的 GPU 时间。直接返回与验证器可以在相同的已选动作上比较，改用固定检索则同时更换了多个环节。"
+          },
+          "source": "https://github.com/dqswordman/pair-id/blob/v1.0.0/figures/return_cost.svg",
+          "afterParagraph": 1
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": {
+        "en": "Where these results apply",
+        "zh": "这些结果适用于哪些条件"
+      },
+      "paragraphs": {
+        "en": [
+          "The acquisition study uses two related English benchmarks, one reader, one planner and a fixed action menu. Both closed corpora include benchmark training and development passages. Retrieval over a changing corpus, truly absent evidence or longer free-form answers may give different results. The historical repair cohort and the held-out acquisition test answer separate questions."
+        ],
+        "zh": [
+          "检索决策实验覆盖两个相关的英语基准，使用一个读者、一个规划器和固定的动作菜单。两个封闭语料库都收录了基准训练集与开发集的段落。在持续更新的语料库、证据真正缺失或答案更长的任务中，结果可能不同。历史失败题用来测编辑能修复什么，留出的检索题用来测系统能否在作答前选择动作。"
+        ]
+      },
+      "blocks": []
+    },
+    {
+      "id": "reproduce",
+      "title": {
+        "en": "Replay an edit, then verify the paired estimates",
+        "zh": "先回放一个案例，再核算配对估计"
+      },
+      "paragraphs": {
+        "en": [
+          "Run the first command in the release directory with Python 3.10 or later to print the four archived answers. The second command uses NumPy to reproduce the repair counts, the three-seed action comparison, the verifier comparison and their group-bootstrap intervals. The guide identifies which files store measurements and which statistics are recomputed."
+        ],
+        "zh": [
+          "在解压目录中用 Python 3.10 或更新版本运行第一条命令，可打印四种编辑下的原始回答。第二条命令用 NumPy 复算修复数、三个种子的动作比较、验证器比较及其分组自助区间。复现指南逐项列出哪些文件保存测量值、哪些统计量由程序重新计算。"
+        ]
+      },
+      "blocks": [
+        {
+          "type": "code",
+          "code": "python reproduce.py --case\npython reproduce.py",
+          "afterParagraph": 1
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "Current author manuscript, 13 pages",
+        "zh": "本次作者修订稿，13 页"
+      },
+      "url": "https://github.com/dqswordman/pair-id/releases/download/v1.0.0/pair-id.pdf"
+    },
+    {
+      "label": {
+        "en": "Paired comparisons and intervals",
+        "zh": "配对比较与区间"
+      },
+      "url": "https://github.com/dqswordman/pair-id/blob/v1.0.0/data/paired_recalculation.csv"
+    },
+    {
+      "label": {
+        "en": "Three-seed action choices",
+        "zh": "三个种子的逐题动作"
+      },
+      "url": "https://github.com/dqswordman/pair-id/blob/v1.0.0/data/primary_choices.csv"
+    },
+    {
+      "label": {
+        "en": "CPU reproduction and source files",
+        "zh": "CPU 复现与源文件"
+      },
+      "url": "https://github.com/dqswordman/pair-id/blob/main/docs/reproduction.md"
+    },
+    {
+      "label": {
+        "en": "arXiv record for the earlier preprint",
+        "zh": "早期预印本的 arXiv 版本记录"
+      },
+      "url": "https://arxiv.org/abs/2608.08944v1"
+    }
+  ]
+}

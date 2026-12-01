@@ -7,8 +7,8 @@
       "zh": "何时需要更复杂的程序结构？"
     },
     "summary": {
-      "en": "Replace one demonstration and check exhaustively whether any single replacement rule still fits. The resulting task pairs test what a model can solve on the prompt and what its program does on new strings.",
-      "zh": "只更换一个展示样例，再穷举检查是否还有单条替换规则能解释题面。用这样配成的两道题，可以分别检验模型能否完成题面，以及它写的程序在新字符串上会做什么。"
+      "en": "Change one example, then enumerate every legal one-rule program. With five shared examples across 120 families, Qwen3-8B solved 67 control tasks and 12 certified two-rule tasks.",
+      "zh": "只改一个示例，再穷举所有合法的单规则程序。在共享五个示例的 120 个家族中，Qwen3-8B 解出了 67 道对照题、12 道经证明需要双规则的题。"
     },
     "scope": {
       "en": "The minimum is certified within a bounded string-replacement language. On new strings that activate both reference rules, agreement with the reference program is 1.93–5.78% across the tested settings.",
@@ -29,8 +29,8 @@
       "zh": "RAG 证据选择"
     },
     "summary": {
-      "en": "A retrieval system can return the best passage it has scored or propose a combination. On 180 held-out questions, one additional check when needed reduces the average gap to the best feasible set.",
-      "zh": "检索系统可以直接采用已测最优段落，也可以提出新的段落组合。在 180 道留出题上，只在需要时补测一次，缩小了所选组合与最优可行组合之间的平均差距。"
+      "en": "With eight candidate passages, when is it worth measuring a new combination? On 180 held-out questions the selector averaged 9.61 scoring calls and narrowed the gap to the best feasible set.",
+      "zh": "每题有八个候选段落，什么时候值得再测一个组合？在 180 道留出题上，选择器平均调用评分器 9.61 次，缩小了与最优可行组合的差距。"
     },
     "scope": {
       "en": "The score uses a reference answer and is available in offline evaluation. Compared with the best context measured in nine calls, the generated-answer F1 change is +0.006 (paired 95% interval −0.003 to +0.015).",
@@ -44,6 +44,30 @@
     ]
   },
   {
+    "id": "pair-id",
+    "publicationId": "pair-id",
+    "title": {
+      "en": "Pair-ID evidence and retrieval audit",
+      "zh": "Pair-ID 多跳问答证据与检索审计"
+    },
+    "summary": {
+      "en": "A retrieval system can change the passages, change its search action or change which answer it returns. Pair-ID replays all three decisions and measures what each contributes on the same questions.",
+      "zh": "检索系统可以编辑段落、改变下一步检索动作，也可以改变最后交出的答案。Pair-ID 把这些决定分别回放，在同一批题上核算每一步带来的变化。"
+    },
+    "scope": {
+      "en": "The 13-page author revision is dated 1 December 2026. Its retrieval comparison covers 1,024 HotpotQA and 2WikiMultiHopQA questions, with the same five terminal actions for each selector. It separates the prespecified comparison from a post-hoc test of answer verification.",
+      "zh": "本页对应 2026 年 12 月 1 日的 13 页作者修订稿。检索比较覆盖 1,024 道 HotpotQA 与 2WikiMultiHopQA 题，两种策略拥有相同的五个终端动作。论文分别给出预先指定的比较和事后检验答案验证器的结果。"
+    },
+    "reports": [
+      {
+        "id": "pair-id",
+        "type": "paper-companion"
+      }
+    ],
+    "manuscriptPdf": "assets/reports/pair-id/manuscript.pdf",
+    "citationUrl": "https://github.com/dqswordman/pair-id/blob/main/citation.bib"
+  },
+  {
     "id": "pairsafe",
     "publicationId": "pairsafe",
     "title": {
@@ -51,8 +75,8 @@
       "zh": "PAIRSAFE"
     },
     "summary": {
-      "en": "For each safe prompt, ask two questions. Does its unsafe partner receive a higher refusal score? Can a single threshold also make the right decision for both? Qwen meets the first criterion in 148 of 150 pairs and the second in 132 on held-out pairs.",
-      "zh": "给每条安全提示匹配一条不安全提示。后一条的拒答分数更高吗？同一个阈值能把两条都判对吗？Qwen 在 150 对中排对 148 对，用留出阈值两侧都判对的有 132 对。"
+      "en": "The unsafe prompt can receive a higher refusal score even when both prompts are refused. Across 150 Qwen pairs, 148 had the correct order and held-out thresholds separated 132 correctly.",
+      "zh": "即使两条提示都会被拒答，不安全提示仍可能得分更高。Qwen 在 150 对提示中排对了 148 对，用留出阈值同时判对两侧的有 132 对。"
     },
     "scope": {
       "en": "The release reconstructs threshold decisions from saved scores. Generated-answer labels come from an automatic rule for Qwen only. The paper is the source for the final nested metadata audit.",
@@ -100,8 +124,8 @@
       "zh": "从证据评分到 RAG 回答：预算、搜索与呈现"
     },
     "summary": {
-      "en": "With the same six passages available, is it more useful to search harder or to allow a shorter context? Across 539 questions, shorter contexts account for 4.79 of Mistral’s 5.91 token-F1 points of improvement.",
-      "zh": "给定同样六段候选，更仔细地搜索组合和允许少选几段，哪一种更有用？在 539 道问题上，Mistral 的答案词元 F1 共提高 5.91 分，其中 4.79 分来自允许少选。"
+      "en": "On 539 multi-hop questions, holding the passage count at three isolates the effect of changing search. Allowing a shorter context adds a second comparison. A separate experiment reverses the same passages.",
+      "zh": "在 539 道多跳问题上，先把段落数固定为三，单独测量更换搜索方法的效果，再放宽段落数量。另一组实验把同一批段落倒序，观察答案怎样变化。"
     },
     "scope": {
       "en": "Selections use the reference answer’s likelihood. The order comparison tests one reversal per selected set on 30 matched short-answer questions.",
@@ -129,8 +153,8 @@
       "zh": "超越两两重叠：组合文本嵌入的共享值观测"
     },
     "summary": {
-      "en": "Two plans each observe 23 directory versions. For BGE and E5 on records written as individual facts, observing swaps that share one city gives a closer reconstruction than observing swaps that overlap in a cycle.",
-      "zh": "两种方案都只观察名录的 23 个版本。在单句事实文本上，对 BGE 和 E5，观察共享同一城市的交换，比观察环状相交的交换更能还原未见版本的嵌入。"
+      "en": "Which versions of a directory help reconstruct the rest? Both plans observe 23 versions. On 2,048 atomic-text worlds, choosing edits with a common city reduced reconstruction error for BGE and E5.",
+      "zh": "一个目录有 64 个版本，两种方案都只能观测 23 个。在 2,048 个用独立事实描述的合成世界里，选择共享同一城市的编辑降低了 BGE 和 E5 的重建误差。"
     },
     "scope": {
       "en": "The primary comparison pairs 2,048 synthetic worlds. A 512-world Qwen check uses a preselected subset. Finding a fact in the directory is evaluated separately from identifying the directory itself.",
@@ -158,8 +182,8 @@
       "zh": "文档回放何时有助于证据状态问答？"
     },
     "summary": {
-      "en": "Two adapters practise the same answers, one with documents and one closed book. On 32 paired worlds, their ranking reverses when an unrelated synthetic attachment is replaced with a WikiText excerpt of matched length.",
-      "zh": "两个适配器复习同样的答案，一个带文档，一个闭卷。在 32 个配对世界上，只把测试时的无关合成附件换成等长的 WikiText 节选，两者的领先顺序就翻转了。"
+      "en": "Both adapters practise identical questions and answers. Which one leads on evidence-state questions depends on the attachment used at test time. The original 32-world comparison and a 16-world refit show the same reversal.",
+      "zh": "两种适配器练习相同的问答。哪一种在证据状态判断上领先，取决于测试时附上的文本。原先的 32 个世界与重新训练后测试的 16 个世界都出现了同方向的反转。"
     },
     "scope": {
       "en": "The tasks use synthetic inventories and one 1.7B model. Continued mixed practice matches the specialists on updates and supervised answers. Training token counts differ.",

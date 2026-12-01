@@ -3,7 +3,7 @@ const isoDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) &&
 const translated = copy => ['en','zh'].every(lang => typeof copy?.[lang] === 'string' && copy[lang].trim());
 const isAnonymousWork = id => /^tbd-\d+$/.test(id);
 // Unmatched reviews keep their original rank. A public match supplies the catalog classification.
-const inReviewScope = work => work?.paper?.group !== 'ei' && work?.project?.collection !== 'open-research';
+const inReviewScope = work => work?.paper?.arenaEligible !== false && work?.paper?.group !== 'ei' && work?.project?.collection !== 'open-research';
 
 export function resolveArena(spec, publications, projects) {
   if (!/^\d+\.\d+\.\d+$/.test(spec.version) || !isoDate(spec.rubricDate) || !isoDate(spec.snapshotDate))

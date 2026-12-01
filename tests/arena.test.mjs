@@ -11,6 +11,14 @@ const content = await loadContent(projectRoot);
 const spec = JSON.parse(await readFile(new URL('content/paper-arena.json', projectRoot),'utf8'));
 const assets = { css: 'site.css', js: 'site.js', arenaCss: 'arena.css', arenaJs: 'arena.js' };
 
+test('the current Pair-ID revision has one score and ARC-CTRL keeps its project without a leaderboard entry', () => {
+  assert.ok(content.projects.some(p => p.id === 'arc-ctrl'));
+  assert.ok(!content.arena.byId.has('arc-ctrl'));
+  assert.equal(content.arena.rows.filter(r => r.work?.id === 'pair-id').length, 1);
+  const { rank, score, tier } = content.arena.byId.get('pair-id');
+  assert.deepEqual([rank, score, tier], [5, 8.5, 2]);
+});
+
 test('both arenas and home badges resolve to the same scores including qualitative and pending works', () => {
   for (const locale of ['en','zh']) {
     const basePath = '/profile', route = researchIndexPath('paper-arena',locale,basePath);

@@ -209,7 +209,7 @@ test('new dated papers require a bilingual technical report and a GitHub reposit
 
 test('publication groups contain every paper once and presentation classifications stay out of venue records', () => {
   const groups = Object.fromEntries(['preprint', 'major', 'ei'].map(g => [g, publications.filter(p => p.group === g)]));
-  assert.equal(groups.preprint.length, 1);
+  assert.deepEqual(groups.preprint.map(p => p.id).sort(), ['pair-id', 'program-structure-certificates']);
   assert.equal(groups.major.length, 6);
   assert.equal(groups.ei.length, 8);
   for (const p of publications) {

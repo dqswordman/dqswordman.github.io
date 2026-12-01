@@ -6,9 +6,11 @@
   "github": "https://github.com/dqswordman",
   "huggingFace": "https://huggingface.co/DQSWORDMAN",
   "scholar": "https://scholar.google.com/citations?user=8nLydvUAAAAJ&hl=en",
-  "updated": "2026-11",
+  "updated": "2026-12",
   "acceptanceTimeZone": "America/Tijuana",
-  "visitorStats": { "enabled": true },
+  "visitorStats": {
+    "enabled": true
+  },
   "copyrightStart": 2025,
   "education": {
     "start": "2022-06",
@@ -19,12 +21,24 @@
   "internshipStart": "2025-07",
   "researchTransition": {
     "month": "2026-04",
-    "label": { "en": "Late April 2026", "zh": "2026年4月底" }
+    "label": {
+      "en": "Late April 2026",
+      "zh": "2026年4月底"
+    }
   },
-  "featured": ["decision-sufficiency", "program-structure-certificates"],
+  "featured": [
+    "decision-sufficiency",
+    "program-structure-certificates"
+  ],
   "poem": {
-    "title": { "en": "Liupan Mountain", "zh": "清平乐·六盘山" },
-    "author": { "en": "Mao Zedong", "zh": "毛泽东" },
+    "title": {
+      "en": "Liupan Mountain",
+      "zh": "清平乐·六盘山"
+    },
+    "author": {
+      "en": "Mao Zedong",
+      "zh": "毛泽东"
+    },
     "source": "https://www.neixiang.gov.cn/wsdx/xx/2015-02-12/875.html",
     "lines": [
       "天高云淡，望断南飞雁。",
@@ -35,11 +49,24 @@
   },
   "news": [
     {
+      "id": "pair-id-author-release",
+      "date": "2026-12-01",
+      "kind": "update",
+      "publication": "pair-id",
+      "title": {
+        "en": "Pair-ID author revision, paired decisions and CPU replay",
+        "zh": "Pair-ID 作者修订稿、逐题检索决策与 CPU 复现已公开"
+      }
+    },
+    {
       "id": "program-structure-public-release",
       "date": "2026-11-20",
       "kind": "update",
       "publication": "program-structure-certificates",
-      "title": { "en": "Program structure certificates · preprint, code and interactive replay", "zh": "程序结构证书预印本、开源代码与交互复现已公开" }
+      "title": {
+        "en": "Program structure certificates · preprint, code and interactive replay",
+        "zh": "程序结构证书预印本、开源代码与交互复现已公开"
+      }
     },
     {
       "id": "pairsafe-release",
@@ -54,19 +81,22 @@
   ],
   "locales": {
     "en": {
-      "description": "Wenzhang Du studies how language models use retrieved evidence and how reliably evaluations measure their behavior.",
+      "description": "Wenzhang Du studies retrieval and language-model evaluation by comparing answers to the same question under controlled changes in evidence, feedback and decision rules.",
       "identity": "Independent Researcher",
       "role": "Data mining, RAG & trustworthy machine learning",
       "location": "Daqing, China",
       "heroEyebrow": "INDEPENDENT RESEARCHER",
-      "heroStatement": ["What evidence changes an answer?", "I test one change at a time."],
-      "heroIntro": "I work on retrieval and model evaluation. I compare answers to the same question as I vary a passage, an example or a scoring rule.",
+      "heroStatement": [
+        "What evidence changes an answer?",
+        "I test one change at a time."
+      ],
+      "heroIntro": "I study how language models use evidence. I keep the question fixed and change what the model reads, the examples it learns from or the rule that selects its final answer.",
       "degree": "B.Eng. in Computer Engineering and Artificial Intelligence",
       "graduate": "Graduated",
       "internshipRole": "Research Intern",
       "internshipTeam": "Earth and Space Center",
       "present": "Present",
-      "aboutLead": "Two systems can earn the same score for different reasons. I use paired tests to find out which decisions produced that score.",
+      "aboutLead": "I use paired experiments to trace a change in a score back to a decision. In retrieval, that can mean following one question from the initial passage set to the answer a verifier returns.",
       "aboutParagraphs": [
         "I have a B.Eng. in Computer Engineering and Artificial Intelligence. My work on language-model evaluation draws on earlier research in model auditing, efficient deep learning, computer vision and remote sensing."
       ],
@@ -75,24 +105,37 @@
           "id": "data-mining",
           "title": "Data mining & RAG",
           "description": "With the question fixed, I vary which passages enter the context, how many are allowed and the order the generator reads them in.",
-          "tags": ["Information retrieval", "Ranking", "Evidence use"],
+          "tags": [
+            "Information retrieval",
+            "Ranking",
+            "Evidence use"
+          ],
           "icon": "search"
         },
         {
           "id": "trustworthy-ml",
           "title": "Trustworthy machine learning",
           "description": "I build paired tests that distinguish ranking from deciding, and fitting the examples from generalizing to new inputs. I report how much uncertainty remains in each comparison.",
-          "tags": ["Model evaluation", "Robustness", "Uncertainty"],
+          "tags": [
+            "Model evaluation",
+            "Robustness",
+            "Uncertainty"
+          ],
           "icon": "chart"
         }
       ],
       "recentResearch": [
-        "My WSDM study began with a practical choice in retrieval-augmented generation. When a model proposes several passages, is it worth spending one more scoring call to check them together? I compared that extra call with returning the best context already measured, then checked whether the generated answer also improved.",
-        "I use the same approach to ask what an evaluation actually tests. In program induction, changing one demonstration can rule out every single-rule solution. In refusal evaluation, a model can rank a safe and an unsafe prompt correctly yet apply the wrong decision to one of them. Each comparison makes a different failure visible."
+        "In my WSDM study, a passage selection can move closer to the best available set even when the gain in answer F1 remains uncertain. Pair-ID follows the next decision. Holding five possible actions fixed makes it possible to compare the feedback used to choose one and the rule used to return its answer.",
+        "I also study how to interpret a successful test. In program induction, one changed demonstration can eliminate every one-rule solution. In refusal evaluation, a model can order a safe and an unsafe prompt correctly and still make the wrong decision on one of them."
       ],
-      "publicationIntro": "Conference papers and preprints. Search by title, author or venue, or narrow the list by year and topic.",
+      "publicationIntro": "Search conference papers and preprints by title, author or venue. Each reviewed work links to its entry in the Paper Arena.",
       "awards": [
-        { "date": "2025", "title": "Best Paper Award", "detail": "ICPEI 2025", "kind": "award" },
+        {
+          "date": "2025",
+          "title": "Best Paper Award",
+          "detail": "ICPEI 2025",
+          "kind": "award"
+        },
         {
           "date": "2025-11-28",
           "title": "Project Day Recognition",
@@ -127,19 +170,22 @@
       "contactIntro": "I welcome questions about the experiments, their limitations and ways to reuse the released materials."
     },
     "zh": {
-      "description": "Wenzhang Du，独立研究者，研究语言模型如何使用检索到的证据，以及如何可靠地评估模型行为。",
+      "description": "Wenzhang Du 的科研主页。研究关注信息检索与语言模型评估，通过改变证据、反馈或决策规则，比较模型对同一道题给出的答案。",
       "identity": "独立研究者",
       "role": "数据挖掘、检索增强生成与可信机器学习",
       "location": "中国 · 大庆",
       "heroEyebrow": "独立研究者 · 个人学术主页",
-      "heroStatement": ["哪些证据会改变模型的回答？", "我一次改变一个条件，追查原因。"],
-      "heroIntro": "我研究检索和模型评估。我会固定问题，只改一段证据、一个示例或一条评分规则，再比较答案怎样变化。",
+      "heroStatement": [
+        "哪些证据会改变模型的回答？",
+        "我一次改变一个条件，追查原因。"
+      ],
+      "heroIntro": "我研究语言模型怎样使用证据。固定问题后，我改变模型读到的段落、可供学习的示例，或决定最终答案的规则。",
       "degree": "计算机工程与人工智能学士学位",
       "graduate": "已毕业",
       "internshipRole": "研究实习生",
       "internshipTeam": "地球与空间中心",
       "present": "至今",
-      "aboutLead": "两个系统得到同样的分数，背后的原因可能很不一样。我用配对实验追查，是哪些具体决定产生了这个结果。",
+      "aboutLead": "我用配对实验追问一个分数为何改变。在检索研究里，我会跟踪同一道题，从最初读到的段落一直看到验证器最终交出哪条答案。",
       "aboutParagraphs": [
         "我拥有计算机工程与人工智能学士学位。此前在模型审计、高效深度学习、计算机视觉和遥感方面的研究，也影响了我今天评估语言模型的方式。"
       ],
@@ -148,24 +194,37 @@
           "id": "data-mining",
           "title": "数据挖掘与 RAG",
           "description": "我固定问题，分别改变模型能读几段证据、读到哪些段落，以及先读哪一段。",
-          "tags": ["信息检索", "排序", "证据使用"],
+          "tags": [
+            "信息检索",
+            "排序",
+            "证据使用"
+          ],
           "icon": "search"
         },
         {
           "id": "trustworthy-ml",
           "title": "可信机器学习",
           "description": "我用配对测试区分排对顺序与作对决定，也区分通过已给样例与推广到新输入，并估计每项比较的不确定性。",
-          "tags": ["模型评估", "鲁棒性", "不确定性"],
+          "tags": [
+            "模型评估",
+            "鲁棒性",
+            "不确定性"
+          ],
           "icon": "chart"
         }
       ],
       "recentResearch": [
-        "我的 WSDM 研究从检索增强生成中的一个决定开始。模型提出一组段落后，值不值得再花一次评分调用，把它们放在一起测？我用已有测量中得分最高的上下文作对照，然后检查生成的答案是否也有改善。",
-        "我也用类似的比较追问，一项评估究竟测到了什么。在程序归纳中，更换一个示例就可能排除全部单规则解。在拒答评估中，即使把安全与不安全提示排对了，模型也可能对其中一条作出错误决定。两种实验各自揭示一种容易被总分掩盖的失败。"
+        "在 WSDM 工作中，选中的段落组合可以更接近最优，答案 F1 的收益却仍有不确定性。Pair-ID 继续追问检索动作如何决定。固定五种可选动作后，就能分别考察选动作时用的反馈和最终交回答案时用的规则。",
+        "我也关心怎样解释一次测试成功。在程序归纳中，换一个示例就能排除所有单规则解。在拒答评估中，模型即使正确排列一对安全与不安全提示，仍可能对其中一条作出错误决定。"
       ],
-      "publicationIntro": "这里收录会议论文与预印本，可按题名、作者或会议搜索，也可按年份与主题筛选。",
+      "publicationIntro": "可按题名、作者或会议查找论文与预印本。已参评的作品附有竞技场入口，可查看本期分数与顺位。",
       "awards": [
-        { "date": "2025", "title": "最佳论文奖", "detail": "ICPEI 2025", "kind": "award" },
+        {
+          "date": "2025",
+          "title": "最佳论文奖",
+          "detail": "ICPEI 2025",
+          "kind": "award"
+        },
         {
           "date": "2025-11-28",
           "title": "Project Day 荣誉奖",
