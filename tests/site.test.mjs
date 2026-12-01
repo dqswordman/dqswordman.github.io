@@ -509,3 +509,14 @@ test('preview supports project subdirectories with correct prefix and directory 
   assert.equal((await get('/research-other/')).status, 404);
   assert.equal((await get('/zh/')).status, 404);
 });
+
+test('the author-hosted Pair-ID project exposes one manuscript action and its BibTeX in both languages', async () => {
+  for (const prefix of ['', 'zh/']) {
+    const url = new URL(`dist/${prefix}research/pair-id/index.html`, projectRoot);
+    const html = await readFile(url, 'utf8');
+    const pdf = 'https://github.com/dqswordman/pair-id/releases/download/v1.0.0/pair-id.pdf';
+    assert.equal(html.split(`href="${pdf}"`).length - 1, 1);
+    assert.ok(html.includes('href="https://github.com/dqswordman/pair-id/blob/main/citation.bib"'));
+    assert.ok(!html.includes('href="/assets/reports/pair-id/manuscript.pdf"'));
+  }
+});

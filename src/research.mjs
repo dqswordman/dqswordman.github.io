@@ -162,6 +162,10 @@ export function selectedResearch(projects, featured, t, locale, basePath, arena)
 }
 
 
+function bibtexLink(item) {
+  return item.citationUrl ? `<a class="text-link" href="${h(item.citationUrl)}" ${external}>BibTeX ${icon('external')}</a>` : '';
+}
+
 function pdfLink(item, t, basePath) {
   return item.manuscriptPdf ? `<a class="text-link" href="${h(basePath + '/' + item.manuscriptPdf)}">${h(t.paperPdf)}${icon('arrow')}</a>` : '';
 }
@@ -210,6 +214,7 @@ export function renderProjects(projects, featured, t, locale, home, basePath) {
 
 export function renderProject(project, t, locale, home, basePath) {
   const paper = project.publication;
+  const authorManuscript = project.manuscriptPdf && paper?.status === 'preprint' && !paper.preprintId;
   const evidence = project.reports.find(doc => doc.technicalReport.metrics?.length);
   const resultSection = evidence?.technicalReport.sections?.find(section => section.id === 'results');
   const evidenceUrl = evidence && technicalReportPath(evidence.id, locale, basePath) + (resultSection ? '#results' : '');
@@ -229,8 +234,9 @@ export function renderProject(project, t, locale, home, basePath) {
     <p class="research-deck">${h(project.summary[locale])}</p><p class="project-byline">${h(project.authors.join(', '))}</p>
     <div class="research-actions">${project.reports.map(doc => `<a class="button button-dark" href="${h(technicalReportPath(doc.id, locale, basePath))}">${h(t.readReport)}${icon('arrow')}</a>`).join('')}
     ${project.codeUrl ? `<a class="text-link" href="${h(project.codeUrl)}" ${external}>GitHub${icon('external')}</a>` : ''}
-    ${pdfLink(project,t,basePath)}
-    ${paper ? `<a class="text-link" href="${h(paper.publicationUrl ?? home + '#paper-' + paper.id)}" ${paper.publicationUrl ? external : ''}>${h(paper.publicationUrl ? (paper.status === 'preprint' ? t.preprint : t.publishedPaper) : t.publicationEntry)}${icon(paper.publicationUrl ? 'external' : 'arrow')}</a>` : ''}</div></div></header>
+    ${authorManuscript ? '' : pdfLink(project,t,basePath)}
+    ${paper ? `<a class="text-link" href="${h(paper.publicationUrl ?? home + '#paper-' + paper.id)}" ${paper.publicationUrl ? external : ''}>${h(paper.publicationUrl ? (authorManuscript ? t.paperPdf : paper.status === 'preprint' ? t.preprint : t.publishedPaper) : t.publicationEntry)}${icon(paper.publicationUrl ? 'external' : 'arrow')}</a>` : ''}
+    ${bibtexLink(project)}</div></div></header>
     <div class="container project-body">
       ${evidence ? `<section><h2>${h(t.keyResults)}</h2><dl class="project-metrics">${evidence.technicalReport.metrics.map(m =>
         `<div><dt>${h(m.label[locale])}</dt><dd>${h(m.value)}</dd></div>`).join('')}</dl><a class="text-link" href="${h(evidenceUrl)}">${h(t.resultsPreview)}${icon('arrow')}</a></section>` : ''}
@@ -349,7 +355,7 @@ export function renderReport(paper, t, locale, home, basePath) {
             <h2 id="heading-sources">${h(t.reportSources)}</h2>
             ${renderBlock({ type: 'links', items: sources }, t, locale, basePath)}
             ${paper.anonymousManuscript ? `<p>${h(locale === 'zh' ? '本报告署名与公开引用一致。PDF 保留了原稿的匿名排版。' : 'This report uses the public author attribution. The PDF preserves the anonymous manuscript title page.')}</p>` : ''}
-            ${paper.citationUrl ? `<a class="text-link" href="${h(paper.citationUrl)}" ${external}>BibTeX ${icon('external')}</a>` : ''}
+            ${bibtexLink(paper)}
             ${article?.updateNote ? `<p class="report-update"><strong>${h(t.updateNote)} ${h(article.version)}</strong> · ${h(article.updateNote[locale])}</p>` : ''}
           </section>` : ''}
         </div>
