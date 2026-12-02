@@ -194,7 +194,12 @@ test('the featured result links to its localized source section and uses the rep
 
 test('new dated papers require a bilingual technical report and a GitHub repository', () => {
   const wsdm = publications.find((paper) => paper.id === 'decision-sufficiency');
-  const future = { ...wsdm, id: 'next-paper', acceptedDate: '2026-11-04' };
+  const technicalReport = structuredClone(wsdm.technicalReport);
+  technicalReport.article.downloads = {
+    en: 'assets/reports/next-paper/report.en.pdf',
+    zh: 'assets/reports/next-paper/report.zh.pdf',
+  };
+  const future = { ...wsdm, id: 'next-paper', acceptedDate: '2026-11-04', technicalReport };
   assert.doesNotThrow(() => validateContent(profile, [...publications, future]));
   for (const key of ['codeUrl', 'technicalReport'])
     assert.throws(
@@ -514,7 +519,7 @@ test('the author-hosted Pair-ID project exposes one manuscript action and its Bi
   for (const prefix of ['', 'zh/']) {
     const url = new URL(`dist/${prefix}research/pair-id/index.html`, projectRoot);
     const html = await readFile(url, 'utf8');
-    const pdf = 'https://github.com/dqswordman/pair-id/releases/download/v1.0.0/pair-id.pdf';
+    const pdf = 'https://github.com/dqswordman/pair-id/releases/download/v1.1.0/pair-id.pdf';
     assert.equal(html.split(`href="${pdf}"`).length - 1, 1);
     assert.ok(html.includes('href="https://github.com/dqswordman/pair-id/blob/main/citation.bib"'));
     assert.ok(!html.includes('href="/assets/reports/pair-id/manuscript.pdf"'));

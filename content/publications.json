@@ -1,7 +1,7 @@
 [
   {
     "id": "pair-id",
-    "title": "Auditing Evidence Edits and Retrieval Decisions in Multi-Hop Question Answering with Pair-ID",
+    "title": "Forensic Paired Auditing of Multi-Hop Retrieval with Pair-ID",
     "authors": [
       "Wenzhang Du"
     ],
@@ -13,7 +13,7 @@
     "topics": [
       "evaluation"
     ],
-    "publicationUrl": "https://github.com/dqswordman/pair-id/releases/download/v1.0.0/pair-id.pdf",
+    "publicationUrl": "https://github.com/dqswordman/pair-id/releases/download/v1.1.0/pair-id.pdf",
     "codeUrl": "https://github.com/dqswordman/pair-id"
   },
   {

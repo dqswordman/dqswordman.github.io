@@ -88,6 +88,9 @@ function validReportBlock(block) {
 function validateReport(report, id) {
   for (const locale of supportedLocales) {
     const copy = report.locales?.[locale];
+    const downloads = report.article?.downloads;
+    if (downloads && downloads[locale] !== `assets/reports/${id}/report.${locale}.pdf`)
+      throw new Error(`Invalid ${locale} report PDF: ${id}`);
     const legacySectionsValid = Array.isArray(copy?.sections) && copy.sections.length > 0 &&
       copy.sections.every((section) => hasText(section?.title) && textList(section.paragraphs));
     if (!hasText(copy?.summary) || (copy.title !== undefined && !hasText(copy.title)) ||

@@ -333,8 +333,9 @@ export function renderReport(paper, t, locale, home, basePath) {
             ${article.manuscriptDate ? `<span>${h(t.authorFinal)} <time datetime="${h(article.manuscriptDate)}">${h(article.manuscriptDate)}</time></span>` : ''}
           </p>` : ''}
           <div class="research-actions">
-            ${pdfLink(paper,t,basePath)}
-            ${paper.publicationUrl ? `<a class="text-link" href="${h(paper.publicationUrl)}" ${external}>${h(paper.status === 'preprint' ? t.preprint : t.publishedPaper)} ${icon('external')}</a>` : ''}
+            ${article?.downloads?.[locale] ? actionLink(locale === 'zh' ? '中文技术报告 PDF' : 'Technical report PDF', basePath + '/' + article.downloads[locale]) : ''}
+            ${paper.status === 'preprint' && !paper.preprintId && paper.publicationUrl ? '' : pdfLink(paper,t,basePath)}
+            ${paper.publicationUrl ? `<a class="text-link" href="${h(paper.publicationUrl)}" ${external}>${h(paper.status === 'preprint' && !paper.preprintId ? t.paperPdf : paper.status === 'preprint' ? t.preprint : t.publishedPaper)} ${icon('external')}</a>` : ''}
             ${paper.codeUrl ? `<a class="button button-dark" href="${h(paper.codeUrl)}" ${external}>${icon('code')}GitHub ${icon('external')}</a>` : ''}
             ${spaceBadge(artifact, t)}
             ${artifact ? `<a class="text-link" href="${h(artifact.url)}" ${external}>${h(t.release)} ${h(artifact.version)}${icon('external')}</a>` : ''}

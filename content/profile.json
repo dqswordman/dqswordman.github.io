@@ -28,7 +28,8 @@
   },
   "featured": [
     "decision-sufficiency",
-    "program-structure-certificates"
+    "program-structure-certificates",
+    "pair-id"
   ],
   "poem": {
     "title": {
@@ -54,8 +55,8 @@
       "kind": "update",
       "publication": "pair-id",
       "title": {
-        "en": "Pair-ID author revision, paired decisions and CPU replay",
-        "zh": "Pair-ID 作者修订稿、逐题检索决策与 CPU 复现已公开"
+        "en": "Forensic Paired Auditing of Multi-Hop Retrieval with Pair-ID · manuscript, Chinese report and verifier outcomes",
+        "zh": "Pair-ID 多跳检索系统的法医式配对审计：英文论文、中文报告及验证器改判记录已公开"
       }
     },
     {
@@ -90,13 +91,13 @@
         "What evidence changes an answer?",
         "I test one change at a time."
       ],
-      "heroIntro": "I study how language models use evidence. I keep the question fixed and change what the model reads, the examples it learns from or the rule that selects its final answer.",
+      "heroIntro": "I study how language models use evidence. I compare answers to the same question before and after a change in passages, examples or the rule that returns the answer.",
       "degree": "B.Eng. in Computer Engineering and Artificial Intelligence",
       "graduate": "Graduated",
       "internshipRole": "Research Intern",
       "internshipTeam": "Earth and Space Center",
       "present": "Present",
-      "aboutLead": "I use paired experiments to trace a change in a score back to a decision. In retrieval, that can mean following one question from the initial passage set to the answer a verifier returns.",
+      "aboutLead": "A final score tells us how often a system succeeds. I record the decisions before that score, so I can test which change affected the answer.",
       "aboutParagraphs": [
         "I have a B.Eng. in Computer Engineering and Artificial Intelligence. My work on language-model evaluation draws on earlier research in model auditing, efficient deep learning, computer vision and remote sensing."
       ],
@@ -125,8 +126,8 @@
         }
       ],
       "recentResearch": [
-        "In my WSDM study, a passage selection can move closer to the best available set even when the gain in answer F1 remains uncertain. Pair-ID follows the next decision. Holding five possible actions fixed makes it possible to compare the feedback used to choose one and the rule used to return its answer.",
-        "I also study how to interpret a successful test. In program induction, one changed demonstration can eliminate every one-rule solution. In refusal evaluation, a model can order a safe and an unsafe prompt correctly and still make the wrong decision on one of them."
+        "In my WSDM study, one more passage-set score reduced mean selection regret on 180 questions, while the answer-F1 interval against the nine-call baseline included zero. Pair-ID traced a different loss. On the same chosen retrieval actions, a verifier spoiled 323 correct answers and repaired 74 in a post-hoc comparison.",
+        "In program induction, changing one demonstration can rule out every legal one-rule solution. On 120 matched families with five shared examples, Qwen solved fewer displayed tasks but passed the hidden distinguishing pair more often."
       ],
       "publicationIntro": "Search conference papers and preprints by title, author or venue. Each reviewed work links to its entry in the Paper Arena.",
       "awards": [
@@ -179,13 +180,13 @@
         "哪些证据会改变模型的回答？",
         "我一次改变一个条件，追查原因。"
       ],
-      "heroIntro": "我研究语言模型怎样使用证据。固定问题后，我改变模型读到的段落、可供学习的示例，或决定最终答案的规则。",
+      "heroIntro": "我研究语言模型怎样使用证据。我保留同一道题，在更换段落、示例或答案返回规则前后，比较模型各自交出了什么答案。",
       "degree": "计算机工程与人工智能学士学位",
       "graduate": "已毕业",
       "internshipRole": "研究实习生",
       "internshipTeam": "地球与空间中心",
       "present": "至今",
-      "aboutLead": "我用配对实验追问一个分数为何改变。在检索研究里，我会跟踪同一道题，从最初读到的段落一直看到验证器最终交出哪条答案。",
+      "aboutLead": "总分说明一个系统答对了多少。我把得分之前的选择也记录下来，逐步检验哪项改变影响了答案。",
       "aboutParagraphs": [
         "我拥有计算机工程与人工智能学士学位。此前在模型审计、高效深度学习、计算机视觉和遥感方面的研究，也影响了我今天评估语言模型的方式。"
       ],
@@ -214,8 +215,8 @@
         }
       ],
       "recentResearch": [
-        "在 WSDM 工作中，选中的段落组合可以更接近最优，答案 F1 的收益却仍有不确定性。Pair-ID 继续追问检索动作如何决定。固定五种可选动作后，就能分别考察选动作时用的反馈和最终交回答案时用的规则。",
-        "我也关心怎样解释一次测试成功。在程序归纳中，换一个示例就能排除所有单规则解。在拒答评估中，模型即使正确排列一对安全与不安全提示，仍可能对其中一条作出错误决定。"
+        "在 WSDM 研究中，按需多测一个段落组合，降低了 180 道题上的平均选段遗憾值。与九次调用基线相比，实际回答 F1 差值的区间仍跨零。Pair-ID 追踪到另一种损失。评分后锁定所选检索动作，验证器把 323 次正确答案改错，纠正了 74 次错误。",
+        "在程序归纳研究中，仅改变一个示例，就能排除全部合法单规则解。共享五个示例的 120 个家族中，Qwen 解出的题面更少，通过隐藏区分样例的比例却更高。"
       ],
       "publicationIntro": "可按题名、作者或会议查找论文与预印本。已参评的作品附有竞技场入口，可查看本期分数与顺位。",
       "awards": [

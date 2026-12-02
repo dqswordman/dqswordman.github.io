@@ -40,7 +40,7 @@ test('reports carry their venue classification, public dates and version in both
     assert.ok(html.includes(`id="group-${tier}"`));
   }
   for (const sort of ['directory', 'published', 'updated']) assert.ok(html.includes(`<option value="${sort}">`));
-  assert.deepEqual(content.profile.featured, ['decision-sufficiency','program-structure-certificates']);
+  assert.deepEqual(content.profile.featured, ['decision-sufficiency','program-structure-certificates','pair-id']);
   for (const id of ['decision-sufficiency', 'pairsafe', 'program-structure-certificates']) {
     const doc = content.projects.find(p => p.id === id).reports[0];
     assert.ok(html.includes('data-published="' + doc.technicalReport.article.published + '"'));
@@ -135,9 +135,9 @@ test('a selected standalone report can have no conference, manuscript date or co
   await assert.rejects(resolveProjects([{...descriptor,reports:[{id:'first-note',type:'paper-companion'}]}], [], async () => body), /linked publication/);
 });
 
-test('the open collection keeps its papers separate from the two selected works and links the original PDFs', () => {
+test('the open collection keeps its papers separate from the selected works and links the original PDFs', () => {
   const batch = content.projects.filter(p => p.collection === 'open-research');
-  assert.deepEqual([...content.profile.featured].sort(), ['decision-sufficiency', 'program-structure-certificates']);
+  assert.deepEqual([...content.profile.featured].sort(), ['decision-sufficiency', 'pair-id', 'program-structure-certificates']);
   for (const id of ['rag-evidence-selection-paths', 'shared-value-embeddings', 'document-replay-evidence-qa'])
     assert.ok(batch.some(p => p.id === id));
   for (const locale of ['en','zh']) {

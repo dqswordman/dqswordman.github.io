@@ -7,8 +7,8 @@
       "zh": "何时需要更复杂的程序结构？"
     },
     "summary": {
-      "en": "Change one example, then enumerate every legal one-rule program. With five shared examples across 120 families, Qwen3-8B solved 67 control tasks and 12 certified two-rule tasks.",
-      "zh": "只改一个示例，再穷举所有合法的单规则程序。在共享五个示例的 120 个家族中，Qwen3-8B 解出了 67 道对照题、12 道经证明需要双规则的题。"
+      "en": "With five examples fixed, one changed example makes two replacement rules necessary. Qwen completes 67 of 120 control tasks and 12 certified two-rule tasks, yet passes the hidden distinguishing pair 9.17 percentage points more often.",
+      "zh": "固定五个示例、只换第六个，便可使两条替换规则成为必需。Qwen 在 120 个家族中完成 67 道对照题和 12 道双规则题，隐藏区分样例的通过率却高出 9.17 个百分点。"
     },
     "scope": {
       "en": "The minimum is certified within a bounded string-replacement language. On new strings that activate both reference rules, agreement with the reference program is 1.93–5.78% across the tested settings.",
@@ -29,12 +29,12 @@
       "zh": "RAG 证据选择"
     },
     "summary": {
-      "en": "With eight candidate passages, when is it worth measuring a new combination? On 180 held-out questions the selector averaged 9.61 scoring calls and narrowed the gap to the best feasible set.",
-      "zh": "每题有八个候选段落，什么时候值得再测一个组合？在 180 道留出题上，选择器平均调用评分器 9.61 次，缩小了与最优可行组合的差距。"
+      "en": "On 180 held-out questions, scoring a new passage combination when needed lowered regret from 0.213 to 0.162 at 9.61 calls. Generated-answer F1 changed by +0.006 against the best nine-call choice (95% interval −0.003 to +0.015).",
+      "zh": "在 180 道留出题上，按需补测新组合，平均 9.61 次调用把遗憾值从 0.213 降到 0.162。与九次调用中的已测最优相比，生成答案的 F1 增加 0.006（95% 区间 −0.003 至 +0.015）。"
     },
     "scope": {
-      "en": "The score uses a reference answer and is available in offline evaluation. Compared with the best context measured in nine calls, the generated-answer F1 change is +0.006 (paired 95% interval −0.003 to +0.015).",
-      "zh": "这项离线评分需要参考答案。与九次调用中实测最优的上下文相比，实际答案 F1 差值为 +0.006，配对 95% 区间为 −0.003 至 +0.015。"
+      "en": "Selecting passages by this utility requires the reference answer. Greedy decoding evaluates what the model actually says. Each question has eight candidates and at most three can be chosen.",
+      "zh": "用这项效用挑选段落需要已知参考答案。贪心解码另行检验模型实际给出的回答。每道题有八个候选段落，最多选择三个。"
     },
     "reports": [
       {
@@ -47,16 +47,16 @@
     "id": "pair-id",
     "publicationId": "pair-id",
     "title": {
-      "en": "Pair-ID evidence and retrieval audit",
-      "zh": "Pair-ID 多跳问答证据与检索审计"
+      "en": "Forensic Paired Auditing of Multi-Hop Retrieval with Pair-ID",
+      "zh": "Pair-ID 多跳检索系统的法医式配对审计"
     },
     "summary": {
-      "en": "A retrieval system can change the passages, change its search action or change which answer it returns. Pair-ID replays all three decisions and measures what each contributes on the same questions.",
-      "zh": "检索系统可以编辑段落、改变下一步检索动作，也可以改变最后交出的答案。Pair-ID 把这些决定分别回放，在同一批题上核算每一步带来的变化。"
+      "en": "On 1,024 multi-hop questions, two feedback policies chose different actions in 45.4% of question–seed pairs. With direct return, exact match differed by +0.33 points (95% interval −0.55 to +1.21). On the same targeted actions, the verifier spoiled 323 correct outcomes and repaired 74 in a post-hoc comparison.",
+      "zh": "在 1,024 道多跳题上，两种反馈在 45.4% 的题目与种子组合中选了不同动作。直接返回时，完全匹配率只差 +0.33 个百分点（95% 区间 −0.55 至 +1.21）。评分后锁定同一批动作，验证器把 323 次正确答案改错，也纠正了 74 次错误。"
     },
     "scope": {
-      "en": "The 13-page author revision is dated 1 December 2026. Its retrieval comparison covers 1,024 HotpotQA and 2WikiMultiHopQA questions, with the same five terminal actions for each selector. It separates the prespecified comparison from a post-hoc test of answer verification.",
-      "zh": "本页对应 2026 年 12 月 1 日的 13 页作者修订稿。检索比较覆盖 1,024 道 HotpotQA 与 2WikiMultiHopQA 题，两种策略拥有相同的五个终端动作。论文分别给出预先指定的比较和事后检验答案验证器的结果。"
+      "en": "The held-out comparison fixes five terminal actions for one reader and planner. Whole related-question groups are resampled within two equally weighted datasets. The verifier attribution uses a post-hoc comparison on the same selected actions.",
+      "zh": "留出比较使用一个读者、一个规划器和五个固定终局动作。两个数据集等权，各自在数据集内对相关题组重采样。对验证器的归因来自评分后锁定所选动作的配对比较。"
     },
     "reports": [
       {
@@ -75,8 +75,8 @@
       "zh": "PAIRSAFE"
     },
     "summary": {
-      "en": "The unsafe prompt can receive a higher refusal score even when both prompts are refused. Across 150 Qwen pairs, 148 had the correct order and held-out thresholds separated 132 correctly.",
-      "zh": "即使两条提示都会被拒答，不安全提示仍可能得分更高。Qwen 在 150 对提示中排对了 148 对，用留出阈值同时判对两侧的有 132 对。"
+      "en": "Qwen orders 148 of 150 matched prompt pairs correctly. Thresholds learned on other pairs separate both members in 132. Automatic labels on Qwen’s own responses find 105 pairs with both desired behaviors.",
+      "zh": "Qwen 在 150 对提示中排对 148 对。用其他样本学到的阈值同时判对两侧的有 132 对，自动检查实际回答时，两侧均符合预期的有 105 对。"
     },
     "scope": {
       "en": "The release reconstructs threshold decisions from saved scores. Generated-answer labels come from an automatic rule for Qwen only. The paper is the source for the final nested metadata audit.",
@@ -124,8 +124,8 @@
       "zh": "从证据评分到 RAG 回答：预算、搜索与呈现"
     },
     "summary": {
-      "en": "On 539 multi-hop questions, holding the passage count at three isolates the effect of changing search. Allowing a shorter context adds a second comparison. A separate experiment reverses the same passages.",
-      "zh": "在 539 道多跳问题上，先把段落数固定为三，单独测量更换搜索方法的效果，再放宽段落数量。另一组实验把同一批段落倒序，观察答案怎样变化。"
+      "en": "At fixed size, exhaustive search gains Mistral 1.11 token-F1 points on 539 questions. Allowing shorter contexts adds 4.79 (95% interval 3.12 to 6.53). On a separate 30-question panel, the effect of reselection depends on passage order.",
+      "zh": "对 539 道题，Mistral 在固定三段时更换搜索方法提高 1.11 个词元 F1 分，允许少选再增 4.79 分（95% 区间 3.12 至 6.53）。另在 30 道配对题上，换段效果还取决于呈现顺序。"
     },
     "scope": {
       "en": "Selections use the reference answer’s likelihood. The order comparison tests one reversal per selected set on 30 matched short-answer questions.",
@@ -153,8 +153,8 @@
       "zh": "超越两两重叠：组合文本嵌入的共享值观测"
     },
     "summary": {
-      "en": "Which versions of a directory help reconstruct the rest? Both plans observe 23 versions. On 2,048 atomic-text worlds, choosing edits with a common city reduced reconstruction error for BGE and E5.",
-      "zh": "一个目录有 64 个版本，两种方案都只能观测 23 个。在 2,048 个用独立事实描述的合成世界里，选择共享同一城市的编辑降低了 BGE 和 E5 的重建误差。"
+      "en": "With the same 23 encoded versions per plan, shared-city edits reduce atomic-text reconstruction error by 53.4% for BGE and 36.0% for E5. Identifying a directory more accurately does not guarantee better ranking for a fact query.",
+      "zh": "两套方案各编码 23 个版本。对逐条事实文本，观测共享城市的编辑，使 BGE 和 E5 的重建误差分别降低 53.4% 和 36.0%。目录识别更准，同一批记录对事实查询的排序仍可能变差。"
     },
     "scope": {
       "en": "The primary comparison pairs 2,048 synthetic worlds. A 512-world Qwen check uses a preselected subset. Finding a fact in the directory is evaluated separately from identifying the directory itself.",
@@ -182,8 +182,8 @@
       "zh": "文档回放何时有助于证据状态问答？"
     },
     "summary": {
-      "en": "Both adapters practise identical questions and answers. Which one leads on evidence-state questions depends on the attachment used at test time. The original 32-world comparison and a 16-world refit show the same reversal.",
-      "zh": "两种适配器练习相同的问答。哪一种在证据状态判断上领先，取决于测试时附上的文本。原先的 32 个世界与重新训练后测试的 16 个世界都出现了同方向的反转。"
+      "en": "With identical practice questions, document training leads closed-book training by 19.25 points under synthetic test attachments and trails by 7.92 with length-matched WikiText on 32 worlds. A refit on 16 new worlds reproduces both directions.",
+      "zh": "练习问答相同，在 32 个测试世界里，附合成记录时带文档训练领先闭卷训练 19.25 个百分点，换成等长 WikiText 后落后 7.92 个百分点。在 16 个新世界上独立重训得到同方向的反转。"
     },
     "scope": {
       "en": "The tasks use synthetic inventories and one 1.7B model. Continued mixed practice matches the specialists on updates and supervised answers. Training token counts differ.",
