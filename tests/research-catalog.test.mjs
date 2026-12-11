@@ -110,7 +110,8 @@ test('a selected standalone report can have no conference, manuscript date or co
     sections: [{ id: 'result', title: both('Result'), paragraphs: { en: ['A null finding.'], zh: ['零效应结果。'] } }] };
   const catalogue = await resolveProjects([descriptor], [], async () => body);
   const doc = catalogue.projects[0].reports[0];
-  const profile = { ...content.profile, featured: [descriptor.id] };
+  const profile = { ...content.profile, featured: [descriptor.id], researchPhases: content.profile.researchPhases.map(
+    ({outcomes, ...phase}) => outcomes ? {...phase, outcomes: [{projectId: descriptor.id, label: descriptor.title}]} : phase) };
   validateContent(profile, content.publications, catalogue.projects);
   const page = renderPage({ profile, ...catalogue, assets, report: doc });
   assert.equal(jsonLd(page)['@type'], 'Report');

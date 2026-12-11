@@ -11,7 +11,7 @@ export const arenaCopy = {
     rank: '顺位', work: '论文', date: '作品日期', accepted: '录用', posted: '预印本上线',
     reference: '同届会议参考日期', released: '报告发布', datePending: '日期待公开', points: '分',
     showing: '显示 {n} / {total} 条', empty: '没有符合这些条件的条目。', reset: '重置筛选',
-    guide: '同分条目沿用原评阅顺序。TBD 表示题名尚未公开对应，可能是在审或已完成待投的稿件。标有 under view 的论文已进入评审范围，评分待补。',
+    guide: '同分条目保留原评阅顺序。未公开题名统一显示为 TBD，只列顺位、分数与档位。标有 under view 的公开论文仍待评分。',
     dateNote: '时间排序采用每篇论文注明的日期，日期待公开的条目排在最后。',
     report: '研究稿件', meaning: '含义', reviewed: '已评阅', pending: '待评分',
     shortTier: n => '第 ' + n + ' 档', chartTier: n => n + ' 档', minimum: '最低分', exact: '具体分数', above: n => n + ' 分及以上',
@@ -25,7 +25,7 @@ export const arenaCopy = {
     rank: 'Rank', work: 'Paper', date: 'Work date', accepted: 'Accepted', posted: 'Preprint posted',
     reference: 'Conference reference date', released: 'Report released', datePending: 'Date pending', points: '',
     showing: 'Showing {n} of {total} entries', empty: 'No entries match these filters.', reset: 'Reset filters',
-    guide: 'Tied papers keep their order in the review record. TBD marks a title awaiting a public match and can include work under review or ready for submission. An entry marked “under view” is awaiting its arena rating.',
+    guide: 'Tied entries keep their original review order. An undisclosed title appears as TBD with only its rank, score and tier. A public paper marked “under view” is awaiting a rating.',
     dateNote: 'Date order uses the date shown for each paper. Entries with a pending date appear last.',
     report: 'Research manuscript', meaning: 'Interpretation', reviewed: 'Reviewed', pending: 'Awaiting a rating',
     shortTier: n => 'Tier ' + n, chartTier: n => 'T' + n, minimum: 'Minimum score', exact: 'Exact score', above: n => n + ' and above',
@@ -80,14 +80,15 @@ function boardRow(row, t, locale, basePath) {
   </tr>`;
 }
 
-export function renderArena(arena, locale, basePath) {
+export function renderArena(arena, locale, basePath, profile) {
   const t = arenaCopy[locale], home = basePath + (locale === 'zh' ? '/zh/' : '/');
   const publicCount = arena.rows.filter(row => row.work).length, total = arena.rows.length;
   const scores = [...new Set(arena.reviews.map(row => row.score).filter(n => n !== null))].sort((a,b) => b-a);
   return `<main id="main" class="paper-arena" tabindex="-1">
     <header class="arena-hero"><div class="container"><div class="arena-hero-top"><a class="text-link research-back" href="${h(home)}">${icon('arrow')}${t.home}</a><div class="arena-page-tools" data-page-tools></div></div>
       <div class="arena-hero-grid"><div><h1>${t.title}</h1><p>${t.description}</p>
-        <div class="arena-stamp"><span>${t.snapshot} <time datetime="${arena.snapshotDate}">${arena.snapshotDate}</time></span><a href="#rubric">${t.rubric} v${h(arena.version)} · <time datetime="${arena.rubricDate}">${arena.rubricDate}</time> ${icon('down')}</a></div></div>
+        <div class="arena-stamp"><span>${t.snapshot} <time datetime="${arena.snapshotDate}">${arena.snapshotDate}</time></span><a href="#rubric">${t.rubric} v${h(arena.version)} · <time datetime="${arena.rubricDate}">${arena.rubricDate}</time> ${icon('down')}</a></div>
+        <a class="arena-journey" href="${h(home)}#research-journey"><span>${h(profile.locales[locale].journeyTitle)}</span> ${[...profile.researchPhases].reverse().map(phase => h(phase.name)).join(' → ')} ${icon('arrow')}</a></div>
         ${histogram(arena,t,locale)}</div></div></header>
     <div class="container arena-content">
     <section id="leaderboard" aria-labelledby="board-title"><div class="arena-board-heading"><h2 id="board-title">${t.board}</h2>

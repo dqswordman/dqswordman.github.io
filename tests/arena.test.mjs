@@ -11,12 +11,47 @@ const content = await loadContent(projectRoot);
 const spec = JSON.parse(await readFile(new URL('content/paper-arena.json', projectRoot),'utf8'));
 const assets = { css: 'site.css', js: 'site.js', arenaCss: 'arena.css', arenaJs: 'arena.js' };
 
+test('the December review preserves the public matches, anonymous scores and six-tier distribution', () => {
+  assert.equal(spec.snapshotDate, '2026-12-10');
+  assert.equal(spec.rubricDate, '2026-11-26');
+  assert.equal(spec.reviews.length, 22);
+  const reviewed = content.arena.rows.filter(r => r.rank !== null);
+  assert.deepEqual(spec.tiers.map(b => reviewed.filter(r => r.tier === b.tier).length), [1,11,6,3,1,0]);
+  assert.deepEqual(reviewed.filter(r => r.work).map(r => r.rank), [6,8,9,19,20,21,22]);
+  assert.equal(reviewed[0].work, undefined);
+  assert.equal(reviewed[0].score, 9);
+});
+
+test('the bilingual journey stays independent of experience and exposes only released outcome links', () => {
+  for (const locale of ['en','zh']) {
+    const options = {...content, locale, basePath:'/preview', assets};
+    const html = renderPage(options);
+    const section = html.split('id="research-journey"')[1].split('</section>')[0];
+    const parts = section.split('class="journey-phase');
+    assert.equal(parts.length, 3);
+    assert.match(parts[1], /Project Primarch/);
+    assert.doesNotMatch(parts[1], /href=|journey-outcomes/);
+    assert.match(parts[2], /Project Terra/);
+    const prefix = '/preview/' + (locale === 'zh' ? 'zh/' : '');
+    assert.deepEqual([...parts[2].matchAll(/href="([^"]+)"/g)].map(m => m[1]),
+      content.profile.featured.map(id => prefix + 'research/' + id + '/'));
+    assert.ok(html.includes('href="#research-journey"'));
+    assert.ok(!section.includes('id="experience"') && !section.includes('id="education"'));
+    const board = renderPage({...options,index:'paper-arena'});
+    assert.ok(board.includes('href="' + prefix + '#research-journey"'));
+    for (const row of board.match(/<tr id="entry-tbd-[\s\S]*?<\/tr>/g) ?? []) {
+      assert.doesNotMatch(row, /href=|Primarch|Terra|<time /);
+      assert.match(row, /data-keywords="TBD"/);
+    }
+  }
+});
+
 test('the current Pair-ID revision has one score and ARC-CTRL keeps its project without a leaderboard entry', () => {
   assert.ok(content.projects.some(p => p.id === 'arc-ctrl'));
   assert.ok(!content.arena.byId.has('arc-ctrl'));
   assert.equal(content.arena.rows.filter(r => r.work?.id === 'pair-id').length, 1);
   const { rank, score, tier } = content.arena.byId.get('pair-id');
-  assert.deepEqual([rank, score, tier], [5, 8.5, 2]);
+  assert.deepEqual([rank, score, tier], [6, 8.5, 2]);
 });
 
 test('both arenas and home badges resolve to the same scores including qualitative and pending works', () => {
@@ -91,7 +126,7 @@ test('EI and open research records stay out of scores, pending rows and badges w
 test('arena rejects unknown works, duplicate identities, altered rank sequences and numerical qualitative ratings', () => {
   const row = {id:'tbd-10',rank:1,score:7.5,tier:3};
   const rejects = reviews => assert.throws(() => resolveArena({...spec, reviews},content.publications,content.projects),/arena/);
-  for (const changes of [{rank:3},{tier:2},{tier:5},{score:null},{id:'unknown-work'},{workId:'unknown-work'}]) rejects([{...row,...changes}]);
+  for (const changes of [{rank:3},{tier:2},{tier:5},{score:null},{id:'unknown-work'},{workId:'unknown-work'},{notes:'private'},{title:'draft'},{phase:'draft'}]) rejects([{...row,...changes}]);
   rejects([row,{...row,rank:2}]);
   const workId = content.publications[0].id;
   rejects([{...row, workId},{...row,rank:2,id:workId}]);

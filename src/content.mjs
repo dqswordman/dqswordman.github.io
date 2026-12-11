@@ -243,11 +243,30 @@ export function validateContent(profile, publications, projects = []) {
     if (!ids.has(id) && !projects.some(project => project.id === id))
       throw new Error(`Featured research does not exist: ${id}`);
   const newsIds = new Set();
+  const phases = profile.researchPhases;
+  const phaseIds = new Set();
+  const fullDate = value => validDate(value) && value.length === 10;
+  if (!Array.isArray(phases) || !phases.length || phases[0].end !== null)
+    throw new Error('Expected current research phase first');
+  for (const [i, phase] of phases.entries()) {
+    if (!validId(phase.id) || phaseIds.has(phase.id) || !hasText(phase.name) || !fullDate(phase.start) ||
+        (i > 0 && (!fullDate(phase.end) || phase.start >= phase.end || phase.end > phases[i-1].start)) ||
+        ![phase.label,phase.headline,phase.description].every(isBilingual) ||
+        !supportedLocales.every(locale => textList(phase.topics?.[locale])))
+      throw new Error('Invalid research phase');
+    if (phase.outcomes !== undefined && (!textList(phase.venues) || !Array.isArray(phase.outcomes) ||
+        !phase.outcomes.every(item => isBilingual(item.label) &&
+          (projects.length ? projects.some(project => project.id === item.projectId) : ids.has(item.projectId)))))
+      throw new Error('Research phase outcome needs a public project');
+    phaseIds.add(phase.id);
+  }
   if (!Array.isArray(profile.news)) throw new Error('News must be an array');
   for (const item of profile.news) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.id) || newsIds.has(item.id))
       throw new Error(`Invalid or duplicate news ID: ${item.id}`);
     newsIds.add(item.id);
+    if (item.phaseId !== undefined && !phaseIds.has(item.phaseId))
+      throw new Error('Unknown research phase in news');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(item.date) || !validDate(item.date)) throw new Error(`Invalid news date: ${item.id}`);
     if (!['award', 'update'].includes(item.kind))
       throw new Error(`Invalid news kind: ${item.id}`);

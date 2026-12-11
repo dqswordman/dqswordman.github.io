@@ -268,6 +268,26 @@ function dateLabel(value, locale) {
   }).format(date);
 }
 
+function researchJourney(profile, locale, basePath) {
+  const copy = profile.locales[locale];
+  const dateFormat = new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-US',
+    { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+  const time = date => `<time datetime="${h(date)}">${h(dateFormat.format(new Date(date)))}</time>`;
+  return `<section class="section container journey" id="research-journey" aria-labelledby="journey-title" data-section>
+    <header class="section-heading"><h2 id="journey-title">${h(copy.journeyTitle)}</h2><p>${h(copy.journeySubtitle)}</p></header>
+    <ol class="journey-list" role="list">${profile.researchPhases.map(phase => `
+      <li id="phase-${h(phase.id)}" class="journey-phase${phase.end ? '' : ' is-current'}">
+        <div class="journey-meta"><p class="eyebrow">${h(phase.label[locale])}${phase.end ? '' : `<span class="journey-current">${h(copy.currentLabel)}</span>`}</p>
+          <p class="journey-dates">${time(phase.start)} – ${phase.end ? time(phase.end) : h(copy.present)}</p></div>
+        <div class="journey-body"><h3>${h(phase.name)}</h3><p class="journey-headline">${h(phase.headline[locale])}</p>
+          <p class="journey-description">${h(phase.description[locale])}</p>
+          <ul class="journey-topics">${phase.topics[locale].map(topic => `<li>${h(topic)}</li>`).join('')}</ul>
+          ${phase.outcomes?.length ? `<div class="journey-outcomes"><h4>${h(copy.selectedOutcomes)}</h4>
+            <p>${phase.venues.map(h).join(' · ')}</p>
+            <ul>${phase.outcomes.map(item => `<li><a class="text-link" href="${h(projectPath(item.projectId, locale, basePath))}">${h(item.label[locale])}${icon('arrow')}</a></li>`).join('')}</ul></div>` : ''}
+        </div></li>`).join('')}</ol></section>`;
+}
+
 function header(profile, t, locale, basePath, { away, alternate, currentIndex, onReport }) {
   const home = `${basePath}/${locale === 'zh' ? 'zh/' : ''}`;
   const anchor = (id) => `${away ? home : ''}#${id}`;
@@ -302,7 +322,8 @@ function newsPanel(profile, publications, t, locale, basePath) {
         : t.newsKinds[item.kind];
       const report = paper?.technicalReport && item.kind === 'update' && technicalReportPath(paper.reportId ?? paper.id, locale, basePath);
       const link = report ? `<a href="${h(report)}">${h(title)} ${icon('arrow')}</a>` : paper
-        ? `<a href="#paper-${h(paper.id)}" data-paper-jump>${h(title)} ${icon('arrow')}</a>` : h(title);
+        ? `<a href="#paper-${h(paper.id)}" data-paper-jump>${h(title)} ${icon('arrow')}</a>`
+        : item.phaseId ? `<a href="#phase-${h(item.phaseId)}">${h(title)} ${icon('arrow')}</a>` : h(title);
       const basis = item.kind === 'acceptance' && paper?.acceptedDateBasis === 'same-conference' ? ` · ${h(t.sameConferenceDate)}` : '';
       return `<li class="news-item" data-news-item data-news-year="${h(item.date.slice(0, 4))}"><div class="news-date"><time datetime="${h(item.date)}">${h(item.date)}</time><span>${h(label)}${basis}</span></div><h3>${link}</h3>${item.text ? `<p class="news-detail">${h(item.text[locale])}</p>` : ''}</li>`;
     }).join('')}</ol>
@@ -363,6 +384,7 @@ export function renderPage({
   project,
 }) {
   const copy = profile.locales[locale];
+  const currentPhase = profile.researchPhases.find(phase => phase.end === null);
   const t = ui[locale];
   const home = `${basePath}/${locale === 'zh' ? 'zh/' : ''}`;
   const localizedPath = (language) => {
@@ -427,7 +449,7 @@ export function renderPage({
     ? `<main id="main" class="error-page container" tabindex="-1"><p class="eyebrow">404 / ${h(profile.name)}</p><h1>${h(t.notFound)}</h1><p>${h(t.notFoundText)}</p><a class="button button-dark" href="${home}">${h(t.returnHome)}${icon('arrow')}</a></main>`
     : project ? renderProject(project, t, locale, home, basePath)
     : report ? renderReport(report, t, locale, home, basePath)
-    : index === 'paper-arena' ? renderArena(arena, locale, basePath)
+    : index === 'paper-arena' ? renderArena(arena, locale, basePath, profile)
     : index === 'open-research' ? openReports(projects,t,locale,basePath,'page')
     : index === 'research' ? renderProjects(projects, profile.featured, t, locale, home, basePath)
     : index === 'technical-reports' ? renderReportIndex(projects.length ? documents : orderedPapers, profile.featured, t, locale, basePath)
@@ -438,8 +460,9 @@ export function renderPage({
         <div class="hero-copy">
           <p class="eyebrow hero-eyebrow">${h(copy.identity)}</p>
           <h1 id="hero-title">${h(profile.name)}</h1>
-          <p class="hero-role">${h(copy.role)}</p>
-          <p class="hero-statement">${h(copy.heroStatement[0])} <em>${h(copy.heroStatement[1])}</em></p>
+          <p class="hero-statement">${h(copy.heroStatement[0])}${locale === 'en' ? ' ' : ''}<em>${h(copy.heroStatement[1])}</em></p>
+          <p class="hero-intro">${h(copy.heroIntro)}</p>
+          <a class="hero-phase" href="#research-journey"><span>${h(copy.currentPhase)}</span><strong>${h(currentPhase.name)}</strong>${icon('down')}</a>
           <div class="hero-actions">
             <a class="button button-dark" href="${h(researchIndexPath('research', locale, basePath))}">${h(t.selectedResearch)}${icon('arrow')}</a>
             <a class="hero-route" id="technical-reports" data-research-index href="${h(researchIndexPath('technical-reports', locale, basePath))}">${h(t.reports)}${icon('arrow')}</a>
@@ -463,7 +486,7 @@ export function renderPage({
     <div class="container news-strip">${newsPanel(profile, publications, t, locale, basePath)}</div>
     <section class="section about-section container" id="about-me" aria-labelledby="about-title" data-section>
       <div class="section-heading"><h2 id="about-title">${h(t.about)}</h2></div>
-      <div class="about-body"><p class="body-lead">${h(copy.aboutLead)}</p><p>${h(copy.heroIntro)}</p>${copy.aboutParagraphs.map((p) => `<p>${h(p)}</p>`).join('')}</div>
+      <div class="about-body"><p class="body-lead">${h(copy.aboutLead)}</p>${copy.aboutParagraphs.map((p) => `<p>${h(p)}</p>`).join('')}</div>
       ${profilePoem(profile.poem, locale)}
       <div class="about-links"><button class="text-button print-button" type="button" data-print hidden>${icon('print')}${h(t.print)}</button></div>
     </section>
@@ -490,6 +513,7 @@ export function renderPage({
       }).join('')}</div>
       <div class="empty-state" data-empty-state hidden>${icon('search')}<h3>${h(t.noResults)}</h3><p>${h(t.noResultsHint)}</p><button class="button button-dark" type="button" data-reset-filters>${h(t.reset)}${icon('arrow')}</button></div>
     </section>
+    ${researchJourney(profile, locale, basePath)}
     <section class="experience-section" id="experience" aria-labelledby="experience-title" data-section>
       <div class="container section">
         <div class="section-heading"><h2 id="experience-title">${h(t.experience)}</h2></div>

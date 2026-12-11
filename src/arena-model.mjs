@@ -28,6 +28,8 @@ export function resolveArena(spec, publications, projects) {
   const matched = new Set(), entryIds = new Set();
   const reviews = [], rows = [];
   spec.reviews.forEach((review, i) => {
+    if (Object.keys(review).some(key => !['id','rank','score','tier','workId'].includes(key)))
+      throw new Error('Unexpected field in public arena review');
     const {id, workId, rank, score, tier} = review;
     const band = spec.tiers[tier - 1];
     if (!band || band.tier !== tier || rank !== i + 1 || entryIds.has(id) || typeof id !== 'string' ||

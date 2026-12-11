@@ -50,6 +50,20 @@
   },
   "news": [
     {
+      "id": "primarch-begins",
+      "date": "2026-12-01",
+      "kind": "update",
+      "phaseId": "primarch",
+      "title": {
+        "en": "Project Primarch begins",
+        "zh": "进入 Project Primarch 阶段"
+      },
+      "text": {
+        "en": "My research shifts from diagnosing system behavior toward designing algorithms and studying their guarantees.",
+        "zh": "研究重心从诊断系统行为，进一步转向设计算法与研究其理论保证。"
+      }
+    },
+    {
       "id": "pair-id-author-release",
       "date": "2026-12-01",
       "kind": "update",
@@ -82,22 +96,22 @@
   ],
   "locales": {
     "en": {
-      "description": "Wenzhang Du studies retrieval and language-model evaluation by comparing answers to the same question under controlled changes in evidence, feedback and decision rules.",
+      "description": "Wenzhang Du is an independent researcher working on machine learning and information retrieval through mathematical reasoning, rigorous evaluation and algorithm design.",
       "identity": "Independent Researcher",
-      "role": "Data mining, RAG & trustworthy machine learning",
+      "role": "Machine learning & information retrieval",
       "location": "Daqing, China",
       "heroEyebrow": "INDEPENDENT RESEARCHER",
       "heroStatement": [
-        "What evidence changes an answer?",
-        "I test one change at a time."
+        "Understand the problem.",
+        "Create a better method."
       ],
-      "heroIntro": "I study how language models use evidence. I compare answers to the same question before and after a change in passages, examples or the rule that returns the answer.",
+      "heroIntro": "I study machine learning and information retrieval through mathematical reasoning, rigorous evaluation, and algorithmic innovation.",
       "degree": "B.Eng. in Computer Engineering and Artificial Intelligence",
       "graduate": "Graduated",
       "internshipRole": "Research Intern",
       "internshipTeam": "Earth and Space Center",
       "present": "Present",
-      "aboutLead": "A final score tells us how often a system succeeds. I record the decisions before that score, so I can test which change affected the answer.",
+      "aboutLead": "Project Terra taught me to turn a surprising result into a controlled experiment. With Project Primarch, I use what those experiments reveal to design and test new methods.",
       "aboutParagraphs": [
         "I have a B.Eng. in Computer Engineering and Artificial Intelligence. My work on language-model evaluation draws on earlier research in model auditing, efficient deep learning, computer vision and remote sensing."
       ],
@@ -168,25 +182,30 @@
           "text": "Computer vision, remote sensing, model compression, quantization-aware learning, edge-aware ML"
         }
       ],
-      "contactIntro": "I welcome questions about the experiments, their limitations and ways to reuse the released materials."
+      "contactIntro": "I welcome questions about the experiments, their limitations and ways to reuse the released materials.",
+      "journeyTitle": "Research Journey",
+      "journeySubtitle": "From Scratch to Scientific Innovation",
+      "currentPhase": "Current research phase",
+      "currentLabel": "Current",
+      "selectedOutcomes": "Selected outcomes"
     },
     "zh": {
-      "description": "Wenzhang Du 的科研主页。研究关注信息检索与语言模型评估，通过改变证据、反馈或决策规则，比较模型对同一道题给出的答案。",
+      "description": "Wenzhang Du 的个人科研主页。通过数学推理、严谨评测与算法设计，研究机器学习和信息检索中的科学问题。",
       "identity": "独立研究者",
-      "role": "数据挖掘、检索增强生成与可信机器学习",
+      "role": "机器学习与信息检索",
       "location": "中国 · 大庆",
       "heroEyebrow": "独立研究者 · 个人学术主页",
       "heroStatement": [
-        "哪些证据会改变模型的回答？",
-        "我一次改变一个条件，追查原因。"
+        "理解问题，",
+        "创造更好的方法。"
       ],
-      "heroIntro": "我研究语言模型怎样使用证据。我保留同一道题，在更换段落、示例或答案返回规则前后，比较模型各自交出了什么答案。",
+      "heroIntro": "我通过数学推理、严谨评测与算法创新，研究机器学习和信息检索中的科学问题。",
       "degree": "计算机工程与人工智能学士学位",
       "graduate": "已毕业",
       "internshipRole": "研究实习生",
       "internshipTeam": "地球与空间中心",
       "present": "至今",
-      "aboutLead": "总分说明一个系统答对了多少。我把得分之前的选择也记录下来，逐步检验哪项改变影响了答案。",
+      "aboutLead": "在 Project Terra，我学会把出乎意料的结果变成可以检验的实验问题。进入 Project Primarch 后，我开始用实验揭示的规律设计新方法，再检验它们能解决哪些问题。",
       "aboutParagraphs": [
         "我拥有计算机工程与人工智能学士学位。此前在模型审计、高效深度学习、计算机视觉和遥感方面的研究，也影响了我今天评估语言模型的方式。"
       ],
@@ -257,7 +276,103 @@
           "text": "计算机视觉、遥感、模型压缩、量化感知学习、边缘设备机器学习"
         }
       ],
-      "contactIntro": "欢迎交流实验设计、结论的适用范围，以及怎样在其他研究中复用这些材料。"
+      "contactIntro": "欢迎交流实验设计、结论的适用范围，以及怎样在其他研究中复用这些材料。",
+      "journeyTitle": "科研历程",
+      "journeySubtitle": "从零起步，走向科学创新",
+      "currentPhase": "当前科研阶段",
+      "currentLabel": "当前",
+      "selectedOutcomes": "代表成果"
     }
-  }
+  },
+  "researchPhases": [
+    {
+      "id": "primarch",
+      "name": "Project Primarch",
+      "start": "2026-12-01",
+      "end": null,
+      "label": {
+        "en": "Phase II",
+        "zh": "第二阶段"
+      },
+      "headline": {
+        "en": "From Discovery to Innovation",
+        "zh": "从科学发现到方法创新"
+      },
+      "description": {
+        "en": "I start with a problem in machine learning or information retrieval and ask which mathematical structure an algorithm can use. My aim is to design methods with clear guarantees, then test where those guarantees hold and how the methods perform against strong baselines.",
+        "zh": "我从机器学习与信息检索的具体问题出发，研究哪些数学结构可以用来设计算法。我希望厘清新方法能够提供什么理论保证，再通过与强基线的对照实验，检验这些保证在实践中的适用范围。"
+      },
+      "topics": {
+        "en": [
+          "Mathematical reasoning",
+          "Algorithm design",
+          "Theoretical guarantees"
+        ],
+        "zh": [
+          "数学推理",
+          "算法设计",
+          "理论保证"
+        ]
+      }
+    },
+    {
+      "id": "terra",
+      "name": "Project Terra",
+      "start": "2024-12-01",
+      "end": "2026-12-01",
+      "label": {
+        "en": "Phase I",
+        "zh": "第一阶段"
+      },
+      "headline": {
+        "en": "From Scratch to Independent Research",
+        "zh": "从零起步到独立科研"
+      },
+      "description": {
+        "en": "I learned to conduct independent research by tracing where systems failed, changing one condition at a time and recording enough for others to repeat the experiment. These comparisons helped me question familiar assumptions about how models use evidence and generalize from examples.",
+        "zh": "我从追查系统在哪一步出错开始，学习独立做研究。每次只改变一个条件，记录足够的细节，让他人也能复现实验。通过这些比较，我重新审视模型如何使用证据、如何从示例中泛化，以及我们对这些行为的既有假设。"
+      },
+      "topics": {
+        "en": [
+          "Empirical discovery",
+          "Diagnostic evaluation",
+          "Reproducibility"
+        ],
+        "zh": [
+          "实证探索",
+          "诊断性评测",
+          "可复现性"
+        ]
+      },
+      "venues": [
+        "AACL",
+        "WSDM",
+        "WCCI",
+        "IGARSS"
+      ],
+      "outcomes": [
+        {
+          "projectId": "decision-sufficiency",
+          "label": {
+            "en": "Decision Sufficiency in RAG",
+            "zh": "RAG 中的决策充分性"
+          }
+        },
+        {
+          "projectId": "program-structure-certificates",
+          "label": {
+            "en": "Program Structure Certificates",
+            "zh": "程序结构证书"
+          }
+        },
+        {
+          "projectId": "pair-id",
+          "label": {
+            "en": "Pair-ID",
+            "zh": "Pair-ID"
+          }
+        }
+      ]
+    }
+  ]
 }

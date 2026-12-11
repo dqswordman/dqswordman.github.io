@@ -160,6 +160,10 @@ node scripts/brand-ico.mjs path/to/square-icon.png
 
 ## 论文竞技场
 
+首页的[科研历程](https://dqswordman.github.io/zh/#research-journey)独立于教育与研究经历。两种语言共用 `content/profile.json` 中的 `researchPhases`，按最近阶段在前排列。首屏与竞技场都链接到同一时间轴。阶段成果通过公开研究项目 ID 生成对应语言的链接。
+
+完整评阅表仅用于本地核对。匿名条目仅提交无语义的稳定 ID、原顺位、分数与档位。更新顺位时保留既有链接，不在源码、测试、HTML 或搜索数据里附入原稿题名、文件名、评语或阶段归属。
+
 论文竞技场从 `content/paper-arena.json` 读取评分标准、版本日期、评阅记录日期、原顺位与综合分。榜单、筛选统计和首页评分标记共用评审范围，按论文分组 `group: "ei"` 和项目栏目 `collection: "open-research"` 排除 EI 会议论文和开放研究报告。范围内待评分的论文显示 `under view`。第 5、6 档的 `score` 为 `null`。匿名 `tbd-…` 条目显示原顺位、评分和档位。确认题名时，用 `workId` 关联公开记录，由其分类决定是否展示。榜单支持 `scope`、`score`、`tier`、`q` 和 `sort` 查询参数。[论文竞技场](https://dqswordman.github.io/zh/paper-arena/)
 
 ## 开放研究报告

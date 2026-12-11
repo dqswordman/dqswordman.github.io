@@ -26,7 +26,7 @@ const source = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630
 <text x="64" y="257" font-family="Georgia, serif" font-size="82" letter-spacing="-4" fill="#f4f0e5">${h(profile.name)}<tspan fill="#d4b98c">.</tspan></text>
 <text x="64" y="324" font-family="Georgia, serif" font-size="30" fill="#f4f0e5">${premiseLines.map((line, i) => `<tspan x="64" dy="${i ? 42 : 0}">${h(line)}</tspan>`).join('')}</text>
 <text x="64" y="${closingY}" font-family="Georgia, serif" font-size="44" font-style="italic" fill="#d4b98c">${h(copy.heroStatement[1])}</text>
-<text x="64" y="${closingY + 66}" font-family="Arial, sans-serif" font-size="17" fill="#b7c9b8">AI safety · Rigorous evaluation · Empirical machine learning</text>
+<text x="64" y="${closingY + 66}" font-family="Arial, sans-serif" font-size="17" fill="#b7c9b8">${h(copy.role)} · ${h(profile.researchPhases[0].name)}</text>
 <text x="64" y="596" font-family="Arial, sans-serif" font-size="13" letter-spacing="1" fill="#b7c9b8">${h(new URL(profile.url).hostname)}</text>
 ${field}
 </svg>\n`;
