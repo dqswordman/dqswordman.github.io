@@ -5,7 +5,7 @@ const reset = form.querySelector('[type="reset"]');
 const empty = document.querySelector('[data-arena-empty]');
 const rubric = document.getElementById('rubric');
 const language = document.querySelector('[data-language]');
-const defaults = { scope: 'public', q: '', score: '', tier: '', sort: 'rank' };
+const defaults = { scope: 'public', q: '', phase: '', score: '', tier: '', sort: 'rank' };
 const fold = text => text.normalize('NFKC').toLowerCase().replace(/[–—]/g,'-');
 const rows = [...body.rows].map((element, index) => ({
   element, index, data: element.dataset, keywords: fold(element.dataset.keywords),
@@ -25,7 +25,8 @@ function display() {
   for (const {element,data,keywords} of rows) {
     const scoreMatches = minimum !== null ? Number(data.score) >= minimum : !state.score || data.score === state.score;
     element.hidden = (state.scope === 'public' && data.scope !== 'public') || !scoreMatches ||
-      Boolean(state.tier && state.tier !== data.tier) || !words.every(word => keywords.includes(word));
+      Boolean(state.tier && state.tier !== data.tier) || Boolean(state.phase && state.phase !== data.phase) ||
+      !words.every(word => keywords.includes(word));
     if (!element.hidden) count++;
   }
   const sorted = state.sort === 'rank' ? rows : [...rows].sort((a, b) => {
@@ -51,7 +52,7 @@ function restore() {
   const scope = params.get('scope');
   form.elements.scope.value = scope === 'all' || (!scope && destination?.dataset.scope === 'anonymous') ? 'all' : 'public';
   form.elements.q.value = (params.get('q') ?? '').slice(0,160);
-  for (const name of ['score','tier','sort']) {
+  for (const name of ['score','tier','phase','sort']) {
     const select = form.elements[name], value = params.get(name);
     select.value = [...select.options].some(option => option.value === value) ? value : defaults[name];
   }

@@ -5,7 +5,8 @@ const isAnonymousWork = id => /^tbd-\d+$/.test(id);
 // Unmatched reviews keep their original rank. A public match supplies the catalog classification.
 const inReviewScope = work => work?.paper?.arenaEligible !== false && work?.paper?.group !== 'ei' && work?.project?.collection !== 'open-research';
 
-export function resolveArena(spec, publications, projects) {
+export function resolveArena(spec, publications, projects, phases = []) {
+  const phaseById = new Map(phases.map(phase => [phase.id, phase]));
   if (!/^\d+\.\d+\.\d+$/.test(spec.version) || !isoDate(spec.rubricDate) || !isoDate(spec.snapshotDate))
     throw new Error('Invalid arena version or date');
   if (spec.tiers.length !== 6 || spec.tiers.some(({tier, range, meaning}, i) => tier !== i + 1 ||
@@ -28,8 +29,10 @@ export function resolveArena(spec, publications, projects) {
   const matched = new Set(), entryIds = new Set();
   const reviews = [], rows = [];
   spec.reviews.forEach((review, i) => {
-    if (Object.keys(review).some(key => !['id','rank','score','tier','workId'].includes(key)))
+    if (Object.keys(review).some(key => !['id','rank','score','tier','workId','phaseId'].includes(key)))
       throw new Error('Unexpected field in public arena review');
+    if (review.phaseId !== undefined && !phaseById.has(review.phaseId))
+      throw new Error('Unknown research phase in arena review');
     const {id, workId, rank, score, tier} = review;
     const band = spec.tiers[tier - 1];
     if (!band || band.tier !== tier || rank !== i + 1 || entryIds.has(id) || typeof id !== 'string' ||
@@ -43,7 +46,7 @@ export function resolveArena(spec, publications, projects) {
     entryIds.add(id);
     if (inReviewScope(work)) {
       reviews.push(review);
-      rows.push({ id, rank, score, tier, work });
+      rows.push({ id, rank, score, tier, work, phase: phaseById.get(review.phaseId) });
     }
   });
   const pending = [...works.values()].filter(work => inReviewScope(work) && !matched.has(work.id))

@@ -433,6 +433,7 @@ html[lang='en'] .hero-statement em { display: block; }
 .journey-outcomes > p { margin-top: 3px; font: 600 14px/1.65 var(--sans); }
 .journey-outcomes ul { margin-top: 4px; }
 .journey-outcomes a { font-size: 13px; padding-block: 3px; }
+.journey-arena { margin-top: 12px; font-size: 13px; padding-block: 4px; }
 @media (max-width: 700px) {
   .journey-phase { grid-template-columns: minmax(0,1fr); gap: 10px; }
   .journey-list { margin-top: 26px; }

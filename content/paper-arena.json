@@ -67,132 +67,154 @@
   "reviews": [
     {
       "id": "tbd-22",
+      "phaseId": "primarch",
       "rank": 1,
       "score": 9.0,
       "tier": 1
     },
     {
       "id": "tbd-01",
+      "phaseId": "terra",
       "rank": 2,
       "score": 8.5,
       "tier": 2
     },
     {
       "id": "tbd-02",
+      "phaseId": "terra",
       "rank": 3,
       "score": 8.5,
       "tier": 2
     },
     {
       "id": "tbd-03",
+      "phaseId": "terra",
       "rank": 4,
       "score": 8.5,
       "tier": 2
     },
     {
       "id": "tbd-04",
+      "phaseId": "terra",
       "rank": 5,
       "score": 8.5,
       "tier": 2
     },
     {
       "id": "pair-id",
+      "phaseId": "terra",
       "rank": 6,
       "score": 8.5,
       "tier": 2
     },
     {
       "id": "tbd-06",
+      "phaseId": "terra",
       "rank": 7,
       "score": 8.0,
       "tier": 2
     },
     {
       "id": "program-structure-certificates",
+      "phaseId": "terra",
       "rank": 8,
       "score": 8.0,
       "tier": 2
     },
     {
       "id": "decision-sufficiency",
+      "phaseId": "terra",
       "rank": 9,
       "score": 8.0,
       "tier": 2
     },
     {
       "id": "tbd-09",
+      "phaseId": "terra",
       "rank": 10,
       "score": 8.0,
       "tier": 2
     },
     {
       "id": "tbd-10",
+      "phaseId": "terra",
       "rank": 11,
       "score": 8.0,
       "tier": 2
     },
     {
       "id": "tbd-11",
+      "phaseId": "terra",
       "rank": 12,
       "score": 8.0,
       "tier": 2
     },
     {
       "id": "tbd-12",
+      "phaseId": "terra",
       "rank": 13,
       "score": 7.5,
       "tier": 3
     },
     {
       "id": "tbd-13",
+      "phaseId": "terra",
       "rank": 14,
       "score": 7.5,
       "tier": 3
     },
     {
       "id": "tbd-14",
+      "phaseId": "terra",
       "rank": 15,
       "score": 7.5,
       "tier": 3
     },
     {
       "id": "tbd-15",
+      "phaseId": "terra",
       "rank": 16,
       "score": 7.5,
       "tier": 3
     },
     {
       "id": "tbd-16",
+      "phaseId": "terra",
       "rank": 17,
       "score": 7.5,
       "tier": 3
     },
     {
       "id": "tbd-17",
+      "phaseId": "terra",
       "rank": 18,
       "score": 7.0,
       "tier": 3
     },
     {
       "id": "pairsafe",
+      "phaseId": "terra",
       "rank": 19,
       "score": 6.5,
       "tier": 4
     },
     {
       "id": "contract-governed-training",
+      "phaseId": "terra",
       "rank": 20,
       "score": 6.0,
       "tier": 4
     },
     {
       "id": "optimistic-feasible-search",
+      "phaseId": "terra",
       "rank": 21,
       "score": 5.5,
       "tier": 4
     },
     {
       "id": "paired-bootstrap",
+      "phaseId": "terra",
       "rank": 22,
       "score": null,
       "tier": 5

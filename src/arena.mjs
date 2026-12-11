@@ -11,7 +11,8 @@ export const arenaCopy = {
     rank: '顺位', work: '论文', date: '作品日期', accepted: '录用', posted: '预印本上线',
     reference: '同届会议参考日期', released: '报告发布', datePending: '日期待公开', points: '分',
     showing: '显示 {n} / {total} 条', empty: '没有符合这些条件的条目。', reset: '重置筛选',
-    guide: '同分条目保留原评阅顺序。未公开题名统一显示为 TBD，只列顺位、分数与档位。标有 under view 的公开论文仍待评分。',
+    phase: '科研阶段', anyPhase: '全部科研阶段', phasePapers: '在竞技场查看本阶段论文',
+    guide: '点击阶段名称可查看相应的科研历程。未公开题名统一显示为 TBD。同分条目保留原评阅顺序，标有 under view 的公开论文仍待评分。',
     dateNote: '时间排序采用每篇论文注明的日期，日期待公开的条目排在最后。',
     report: '研究稿件', meaning: '含义', reviewed: '已评阅', pending: '待评分',
     shortTier: n => '第 ' + n + ' 档', chartTier: n => n + ' 档', minimum: '最低分', exact: '具体分数', above: n => n + ' 分及以上',
@@ -25,7 +26,8 @@ export const arenaCopy = {
     rank: 'Rank', work: 'Paper', date: 'Work date', accepted: 'Accepted', posted: 'Preprint posted',
     reference: 'Conference reference date', released: 'Report released', datePending: 'Date pending', points: '',
     showing: 'Showing {n} of {total} entries', empty: 'No entries match these filters.', reset: 'Reset filters',
-    guide: 'Tied entries keep their original review order. An undisclosed title appears as TBD with only its rank, score and tier. A public paper marked “under view” is awaiting a rating.',
+    phase: 'Research phase', anyPhase: 'All research phases', phasePapers: 'View papers from this phase in the Arena',
+    guide: 'Select a phase name to read about that stage of the research. Undisclosed titles appear as TBD. Tied entries keep their review order. A public paper marked “under view” is awaiting a rating.',
     dateNote: 'Date order uses the date shown for each paper. Entries with a pending date appear last.',
     report: 'Research manuscript', meaning: 'Interpretation', reviewed: 'Reviewed', pending: 'Awaiting a rating',
     shortTier: n => 'Tier ' + n, chartTier: n => 'T' + n, minimum: 'Minimum score', exact: 'Exact score', above: n => n + ' and above',
@@ -63,7 +65,7 @@ function rubric(arena, t, locale) {
 }
 
 function boardRow(row, t, locale, basePath) {
-  const { work, rank, score, tier } = row;
+  const { work, rank, score, tier, phase } = row;
   const title = (locale === 'zh' && work?.project ? work.project.title.zh : work?.title) ?? 'TBD';
   const venue = work?.paper ? venueLabel(work.paper) : work ? t.report : '';
   const href = work?.project ? projectPath(work.project.id,locale,basePath) :
@@ -71,9 +73,10 @@ function boardRow(row, t, locale, basePath) {
   const keywords = [title,work?.title,work?.project?.title.en,work?.project?.title.zh,venue,work?.paper?.preprintId,work?.date].filter(Boolean).join(' ');
   const status = rank === null ? 'pending' : score === null ? 'qualitative' : String(score);
   const titleCell = href ? `<a href="${h(href)}">${h(title)} ${icon('arrow')}</a>` : 'TBD';
-  return `<tr id="${fragment(row.id)}" data-arena-row data-scope="${work ? 'public' : 'anonymous'}" data-score="${status}" data-tier="${tier ?? ''}" data-rank="${rank ?? ''}" data-date="${work?.date ?? ''}" data-keywords="${h(keywords)}">
+  const phaseLink = phase ? `<a class="arena-phase-link" href="${h(basePath)}/${locale === 'zh' ? 'zh/' : ''}#phase-${h(phase.id)}"><span class="sr-only">${t.phase} · </span>${h(phase.name)}</a>` : '';
+  return `<tr id="${fragment(row.id)}" data-arena-row data-scope="${work ? 'public' : 'anonymous'}" data-phase="${h(phase?.id ?? '')}" data-score="${status}" data-tier="${tier ?? ''}" data-rank="${rank ?? ''}" data-date="${work?.date ?? ''}" data-keywords="${h(keywords)}">
     <td class="arena-rank">${rank ?? '—'}</td>
-    <th scope="row" class="arena-work">${titleCell}${venue ? `<small>${h(venue)}</small>` : ''}</th>
+    <th scope="row" class="arena-work">${titleCell}${venue ? `<small>${h(venue)}</small>` : ''}${phaseLink}</th>
     <td class="arena-score">${score !== null ? `<strong>${scoreText(score)}</strong>` : `<span>${rank === null ? 'under view' : t.qualitative}</span>`}</td>
     <td class="arena-tier">${tier ? `<span data-band="${tier}">${h(t.shortTier(tier))}</span>` : '—'}</td>
     <td class="arena-date">${work?.date ? `<time datetime="${work.date}">${work.date}</time><small>${t[work.dateKind]}</small>` : `<span>${t.datePending}</span>`}</td>
@@ -97,6 +100,7 @@ export function renderArena(arena, locale, basePath, profile) {
       <form class="arena-tools" data-arena-tools hidden>
         <fieldset class="arena-scopes"><legend class="sr-only">${t.scope}</legend>${[['public',t.public,publicCount],['all',t.all,total]].map(([value,label,n]) => `<label><input type="radio" name="scope" value="${value}"${value==='public'?' checked':''}><span>${label} <b>${n}</b></span></label>`).join('')}</fieldset>
         <div class="arena-filters"><label class="arena-search"><span class="sr-only">${t.search}</span>${icon('search')}<input type="search" name="q" maxlength="160" placeholder="${t.search}" aria-controls="arena-body"></label>
+        <label><span class="sr-only">${t.phase}</span><select name="phase" aria-controls="arena-body"><option value="">${t.anyPhase}</option>${selectOptions(profile.researchPhases.map(p => [p.id, p.name]))}</select></label>
         <label><span class="sr-only">${t.score}</span><select name="score" aria-controls="arena-body"><option value="">${t.anyScore}</option>
           <optgroup label="${t.minimum}">${selectOptions([9,8,7].map(n=>['min-'+n,t.above(n)]))}</optgroup>
           <optgroup label="${t.exact}">${selectOptions(scores.map(n=>[n,scoreText(n)]))}</optgroup>${selectOptions([['qualitative',t.qualitative],['pending','under view']])}</select></label>

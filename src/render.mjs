@@ -268,7 +268,7 @@ function dateLabel(value, locale) {
   }).format(date);
 }
 
-function researchJourney(profile, locale, basePath) {
+function researchJourney(profile, locale, basePath, arena) {
   const copy = profile.locales[locale];
   const dateFormat = new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-US',
     { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -285,6 +285,7 @@ function researchJourney(profile, locale, basePath) {
           ${phase.outcomes?.length ? `<div class="journey-outcomes"><h4>${h(copy.selectedOutcomes)}</h4>
             <p>${phase.venues.map(h).join(' · ')}</p>
             <ul>${phase.outcomes.map(item => `<li><a class="text-link" href="${h(projectPath(item.projectId, locale, basePath))}">${h(item.label[locale])}${icon('arrow')}</a></li>`).join('')}</ul></div>` : ''}
+          ${arena?.rows.some(r => r.phase?.id === phase.id) ? `<a class="text-link journey-arena" href="${h(researchIndexPath('paper-arena', locale, basePath))}?scope=all&amp;phase=${h(phase.id)}#leaderboard">${h(arenaCopy[locale].phasePapers)} ${icon('arrow')}</a>` : ''}
         </div></li>`).join('')}</ol></section>`;
 }
 
@@ -513,7 +514,7 @@ export function renderPage({
       }).join('')}</div>
       <div class="empty-state" data-empty-state hidden>${icon('search')}<h3>${h(t.noResults)}</h3><p>${h(t.noResultsHint)}</p><button class="button button-dark" type="button" data-reset-filters>${h(t.reset)}${icon('arrow')}</button></div>
     </section>
-    ${researchJourney(profile, locale, basePath)}
+    ${researchJourney(profile, locale, basePath, arena)}
     <section class="experience-section" id="experience" aria-labelledby="experience-title" data-section>
       <div class="container section">
         <div class="section-heading"><h2 id="experience-title">${h(t.experience)}</h2></div>
