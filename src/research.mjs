@@ -149,15 +149,35 @@ function projectVenue(project, t) {
   const paper = project.publication;
   if (!paper) return project.collection === 'open-research' ? t.openReport : t.researchProject;
   const status = paper.status === 'accepted' ? t.acceptedStatus : paper.status === 'published' ? t.publishedStatus : paper.status === 'preprint' ? t.preprint : '';
-  return [venueLabel(paper), status].filter(Boolean).join(' · ');
+  const venue = venueLabel(paper);
+  return status && !venue.toLowerCase().includes(status.toLowerCase()) ? `${venue} · ${status}` : venue;
 }
 
-export function selectedResearch(projects, featured, t, locale, basePath, arena) {
-  const selected = featured.map(id => projects.find(project => project.id === id)).filter(Boolean);
+export function selectedResearch(projects, profile, t, locale, basePath, arena, illustrations = {}) {
+  const selected = profile.featured.map(id => projects.find(project => project.id === id)).filter(Boolean);
   if (!selected.length) return '';
+  const cards = selected.map(project => {
+    const { id, publication, reports, codeUrl } = project;
+    const feature = profile.locales[locale].highlights?.[id];
+    const image = illustrations[id];
+    const report = reports[0];
+    return `<article class="selected-item">
+      <a class="selected-paper" href="${h(projectPath(id, locale, basePath))}">
+        ${image ? `<div class="selected-art"><img src="${basePath}/assets/${h(image)}" width="420" height="154" alt=""></div>` : ''}
+        <span class="selected-venue">${h(projectVenue(project,t))}</span>
+        <h3>${h(feature?.title ?? project.title[locale])}${icon('external')}</h3>
+      </a>
+      <p>${h(feature?.question ?? project.summary[locale])}</p>
+      <div class="selected-actions">
+        ${report ? `<a href="${h(technicalReportPath(report.id,locale,basePath))}">${icon('book')}${h(t.report)}</a>` : ''}
+        ${codeUrl ? `<a href="${h(codeUrl)}" ${external}>${icon('code')}GitHub</a>` : ''}
+        ${arenaMark(arena, publication?.id ?? id, locale, basePath)}
+      </div>
+    </article>`;
+  });
   return `<section class="container home-selected" id="selected-research" aria-labelledby="selected-title">
-    <div class="selected-heading"><h2 id="selected-title">${h(t.selectedResearch)}</h2><a class="text-link" href="${h(researchIndexPath('research', locale, basePath))}">${h(t.projectDirectory)} ${icon('arrow')}</a></div>
-    <div class="selected-grid">${selected.map(project => `<div class="selected-item"><a class="selected-paper" href="${h(projectPath(project.id, locale, basePath))}"><div><span class="selected-venue">${h(projectVenue(project, t))}</span><span class="selected-title">${h(project.title[locale])}</span></div>${icon('arrow')}</a>${arenaMark(arena, project.publication?.id ?? project.id, locale, basePath)}</div>`).join('')}</div>
+    <div class="selected-heading"><h2 id="selected-title">${h(t.selectedResearch)}</h2><a class="text-link" href="${h(researchIndexPath('research', locale, basePath))}">${h(t.allProjects)} ${icon('arrow')}</a></div>
+    <div class="selected-grid">${cards.join('')}</div>
   </section>`;
 }
 

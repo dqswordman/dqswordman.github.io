@@ -15,7 +15,6 @@
 .v-surface:hover::after { opacity:1 }
 [data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
 html[data-motion="off"] { scroll-behavior:auto }
-[data-ambient-paused] .hero-art *, .hero-art:not([data-art-visible]) * { animation-play-state:paused!important }
 @media (max-width:760px) {
   .experience-tools { right:12px; bottom:max(12px,env(safe-area-inset-bottom)); gap:3px; padding:4px }
   .motion-label { display:none }
@@ -27,15 +26,9 @@ html[data-motion="off"] { scroll-behavior:auto }
 }
 @media screen {
   .site-header, .m-header { backdrop-filter:blur(18px); transition:box-shadow .25s,border-color .25s }
-  .site-header { background:#f7f8f3f5 }
+  .site-header { background:#faf9f4f5 }
   .m-header { background:#f8f7f3f2 }
   .m-header[data-scrolled] { box-shadow:0 6px 24px #17332e08 }
-  .hero-art { transform:perspective(1000px) rotateX(var(--depth-x,0deg)) rotateY(var(--depth-y,0deg)); transition:transform .5s cubic-bezier(.2,.65,.2,1) }
-  .field-mesh { transform-origin:280px 280px }
-  .field-satellite { transform-origin:280px 280px }
-  [data-motion="on"] .field-pulse { animation:pulse 5s ease-in-out infinite }
-  [data-motion="on"] .field-mesh { animation:field-breathe 16s ease-in-out infinite alternate }
-  [data-motion="on"] .field-satellite { animation:field-orbit 46s linear infinite }
   .research-card { transition:background .3s,box-shadow .3s,transform .3s }
   .research-card:hover { transform:translateY(-4px); background:#fffdf9; box-shadow:0 14px 28px #17332e09 }
   .publication { transition:background .25s,box-shadow .25s }
@@ -221,6 +214,4 @@ html[data-motion="off"] { scroll-behavior:auto }
     .h-library-heading h2 { font-size:26px }
   }
 }
-@keyframes field-breathe { from { transform:rotate(-2deg) } to { transform:rotate(2deg) } }
-@keyframes field-orbit { to { transform:rotate(360deg) } }
 @media print { .experience-tools, .page-progress, .reference-preview, .h-reading-tools, .h-library-filters, .h-continue, .h-reference-back, .h-graph-instruction { display:none!important } }

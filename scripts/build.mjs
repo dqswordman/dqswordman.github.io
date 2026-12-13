@@ -7,6 +7,7 @@ import {
   researchIndexes, researchIndexPath, technicalReportPath, projectPath,
 } from '../src/content.mjs';
 import { renderPage } from '../src/render.mjs';
+import { researchArt } from '../src/research-art.mjs';
 import { renderMiscPage, historyRoutes } from '../src/misc-render.mjs';
 import { history, localizedHistory, validateHistory, referencesFor, studiesForEvent, historyCensus } from '../src/history.mjs';
 
@@ -26,18 +27,24 @@ export async function buildSite({ basePath = process.env.BASE_PATH || '' } = {})
     ),
   );
   const [arenaCss, arenaJs] = await Promise.all(['arena.css', 'arena-client.js'].map(name => readFile(new URL('src/' + name, projectRoot), 'utf8')));
+  const [homeCss, originalHomeJs] = await Promise.all(['home.css','home-client.js'].map(name => readFile(new URL('src/' + name, projectRoot), 'utf8')));
   const filterName = `filter.${hash(filter)}.js`;
   const visitorsName = `visitors.${hash(visitors)}.js`;
   const experienceName = `experience.${hash(experience)}.js`;
   const readingName = `reading.${hash(reading)}.js`;
   const js = originalJs
-    .replace("'./filter.mjs'", `'./${filterName}'`)
     .replace("'./visitors.mjs'", `'./${visitorsName}'`)
     .replace("'./experience.mjs'", `'./${experienceName}'`);
+  const jsName = `site.${hash(js)}.js`;
+  const homeJs = originalHomeJs
+    .replace("'./filter.mjs'", `'./${filterName}'`)
+    .replace("'./client.js'", `'./${jsName}'`);
   const assets = {
+    homeCss: `home.${hash(homeCss)}.css`, homeJs: `home.${hash(homeJs)}.js`,
+    illustrations: Object.fromEntries(Object.entries(researchArt).map(([id, svg]) => [id, `plate.${hash(svg)}.svg`])),
     arenaCss: `arena.${hash(arenaCss)}.css`, arenaJs: `arena.${hash(arenaJs)}.js`,
     css: `site.${hash(css)}.css`,
-    js: `site.${hash(js)}.js`,
+    js: jsName,
     experienceCss: `experience.${hash(experienceCss)}.css`,
     researchCss: `research.${hash(researchCss)}.css`,
   };
@@ -80,6 +87,9 @@ export async function buildSite({ basePath = process.env.BASE_PATH || '' } = {})
   await mkdir(new URL('assets/', outputRoot), { recursive: true });
   await cp(new URL('public/', projectRoot), outputRoot, { recursive: true });
   await Promise.all([
+    writeFile(new URL(`assets/${assets.homeCss}`, outputRoot), homeCss),
+    writeFile(new URL(`assets/${assets.homeJs}`, outputRoot), homeJs),
+    ...Object.entries(researchArt).map(([id, svg]) => writeFile(new URL(`assets/${assets.illustrations[id]}`, outputRoot), svg)),
     writeFile(new URL(`assets/${assets.arenaCss}`, outputRoot), arenaCss),
     writeFile(new URL(`assets/${assets.arenaJs}`, outputRoot), arenaJs),
     writeFile(new URL(`assets/${assets.css}`, outputRoot), css),

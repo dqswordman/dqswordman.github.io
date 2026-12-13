@@ -3,6 +3,8 @@ const body = document.querySelector('#arena-body');
 const counter = form.querySelector('output');
 const reset = form.querySelector('[type="reset"]');
 const empty = document.querySelector('[data-arena-empty]');
+const explanation = empty.querySelector('[role="status"]');
+const showAnonymous = empty.querySelector('[data-show-anonymous]');
 const rubric = document.getElementById('rubric');
 const language = document.querySelector('[data-language]');
 const defaults = { scope: 'public', q: '', phase: '', score: '', tier: '', sort: 'rank' };
@@ -21,12 +23,14 @@ function display() {
   const state = Object.fromEntries(new FormData(form));
   const words = fold(state.q.trim()).split(/\s+/).filter(Boolean);
   const minimum = state.score.startsWith('min-') ? Number(state.score.slice(4)) : null;
-  let count = 0;
+  let count = 0, withheld = 0;
   for (const {element,data,keywords} of rows) {
     const scoreMatches = minimum !== null ? Number(data.score) >= minimum : !state.score || data.score === state.score;
-    element.hidden = (state.scope === 'public' && data.scope !== 'public') || !scoreMatches ||
-      Boolean(state.tier && state.tier !== data.tier) || Boolean(state.phase && state.phase !== data.phase) ||
-      !words.every(word => keywords.includes(word));
+    const matches = scoreMatches && (!state.tier || state.tier === data.tier) &&
+      (!state.phase || state.phase === data.phase) && words.every(word => keywords.includes(word));
+    const outsideScope = state.scope === 'public' && data.scope !== 'public';
+    if (matches && outsideScope) withheld++;
+    element.hidden = !matches || outsideScope;
     if (!element.hidden) count++;
   }
   const sorted = state.sort === 'rank' ? rows : [...rows].sort((a, b) => {
@@ -43,6 +47,11 @@ function display() {
   const inScope = state.scope === 'all' ? rows.length : rows.filter(r => r.data.scope === 'public').length;
   counter.value = counter.dataset.template.replace('{n}', count).replace('{total}', inScope);
   empty.hidden = count > 0;
+  if (!count) {
+    explanation.textContent = withheld ? explanation.dataset.anonymous : explanation.dataset.noMatch;
+    showAnonymous.hidden = !withheld;
+    showAnonymous.textContent = showAnonymous.dataset.showAnonymous.replace('{n}', withheld);
+  }
   reset.hidden = !Object.entries(state).some(([name,value]) => defaults[name] !== value);
   setLanguageLink();
 }
@@ -74,6 +83,11 @@ function sync(replace = false) {
 form.addEventListener('submit', event => { event.preventDefault(); sync(true); });
 form.elements.q.addEventListener('input',() => sync(true));
 form.addEventListener('change',event => { if (event.target.name !== 'q') sync(); });
+showAnonymous.addEventListener('click', () => {
+  form.elements.scope.value = 'all';
+  sync();
+  form.querySelector('[name="scope"]:checked').focus({preventScroll:true});
+});
 form.addEventListener('reset',event => {
   event.preventDefault();
   for (const [name,value] of Object.entries(defaults)) form.elements[name].value = value;

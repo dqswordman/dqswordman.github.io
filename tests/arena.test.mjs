@@ -12,15 +12,15 @@ const spec = JSON.parse(await readFile(new URL('content/paper-arena.json', proje
 const assets = { css: 'site.css', js: 'site.js', arenaCss: 'arena.css', arenaJs: 'arena.js' };
 
 test('the December review preserves the public matches, anonymous scores and six-tier distribution', () => {
-  assert.equal(spec.snapshotDate, '2026-12-10');
+  assert.equal(spec.snapshotDate, '2026-12-12');
   assert.equal(spec.rubricDate, '2026-11-26');
-  assert.equal(spec.reviews.length, 22);
+  assert.equal(spec.reviews.length, 23);
   const reviewed = content.arena.rows.filter(r => r.rank !== null);
-  assert.deepEqual(spec.tiers.map(b => reviewed.filter(r => r.tier === b.tier).length), [1,11,6,3,1,0]);
-  assert.deepEqual(reviewed.filter(r => r.work).map(r => r.rank), [6,8,9,19,20,21,22]);
+  assert.deepEqual(spec.tiers.map(b => reviewed.filter(r => r.tier === b.tier).length), [2,11,6,3,1,0]);
+  assert.deepEqual(reviewed.filter(r => r.work).map(r => r.rank), [7,9,10,20,21,22,23]);
   assert.equal(reviewed[0].work, undefined);
   assert.equal(reviewed[0].score, 9);
-  assert.deepEqual(reviewed.filter(r => r.phase?.id === 'primarch').map(r => r.id), ['tbd-22']);
+  assert.deepEqual(reviewed.filter(r => r.phase?.id === 'primarch').map(r => [r.id, r.score]), [['tbd-23',9],['tbd-22',9]]);
   assert.equal(reviewed.filter(r => r.phase?.id === 'terra').length, 21);
 });
 
@@ -59,7 +59,7 @@ test('the current Pair-ID revision has one score and ARC-CTRL keeps its project 
   assert.ok(!content.arena.byId.has('arc-ctrl'));
   assert.equal(content.arena.rows.filter(r => r.work?.id === 'pair-id').length, 1);
   const { rank, score, tier } = content.arena.byId.get('pair-id');
-  assert.deepEqual([rank, score, tier], [6, 8.5, 2]);
+  assert.deepEqual([rank, score, tier], [7, 8.5, 2]);
 });
 
 test('both arenas and home badges resolve to the same scores including qualitative and pending works', () => {

@@ -1,0 +1,91 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { projectRoot } from '../scripts/build.mjs';
+import { loadContent, escapeHtml, validateContent } from '../src/content.mjs';
+import { renderPage } from '../src/render.mjs';
+import { researchArt } from '../src/research-art.mjs';
+import { matchesPaper } from '../src/filter.mjs';
+
+const content = await loadContent(projectRoot);
+const { profile, publications, projects } = content;
+const assets = {
+  css: 'site.css', js: 'site.js', homeCss: 'home.css', homeJs: 'home.js',
+  illustrations: Object.fromEntries(Object.keys(researchArt).map(id => [id, id + '.svg'])),
+};
+const page = (locale, index) => renderPage({ ...content, locale, index, basePath: '/preview', assets });
+
+test('the bilingual homepage takes readers from the current phase to released work, the timeline and the library', () => {
+  for (const locale of ['zh', 'en']) {
+    const html = page(locale);
+    const copy = profile.locales[locale];
+    const order = ['hero-title', 'selected-research', 'recent-research', 'research-journey', 'news', 'publications', 'about-me', 'experience', 'contact'];
+    const positions = order.map(id => html.indexOf(`id="${id}"`));
+    assert.ok(positions.every((pos, i) => pos >= 0 && (!i || pos > positions[i-1])));
+    assert.ok(html.includes(`<h1 id="hero-title">${escapeHtml(profile.name)}</h1>`));
+    for (const line of copy.heroStatement) assert.ok(html.includes(escapeHtml(line)));
+    assert.match(html, /class="hero-landscape" src="\/preview\/assets\/mountain-dawn\.webp"[^>]*alt="" fetchpriority="high"/);
+    assert.match(html, /<details class="resources-nav" data-resources>/);
+    assert.match(html, /class="hero-phase" href="#research-journey"/);
+    const cards = html.slice(positions[1], positions[2]).split('<article class="selected-item">').slice(1);
+    assert.equal(cards.length, profile.featured.length);
+    profile.featured.forEach((id, i) => {
+      const { title, question } = copy.highlights[id];
+      for (const text of [title, question]) assert.ok(cards[i].includes(escapeHtml(text)));
+      for (const url of [`/research/${id}/`, '/technical-reports/', 'https://github.com/', '/paper-arena/#entry-'])
+        assert.ok(cards[i].includes(url));
+      assert.ok(cards[i].includes(`/preview/assets/${assets.illustrations[id]}`));
+    });
+    assert.match(html, /paper-arena\/\?scope=all#leaderboard"/);
+    assert.equal((html.match(/<details class="paper-shelf" open>/g) || []).length, 3);
+  }
+});
+
+test('short project names are searchable in both languages and map to the associated public paper', () => {
+  for (const locale of ['en', 'zh']) {
+    const records = [...page(locale).matchAll(/id="paper-([^"]+)" data-publication[^>]*data-search="([^"]+)"/g)];
+    assert.equal(records.length, publications.length);
+    for (const id of profile.featured) {
+      const paper = projects.find(project => project.id === id).publication;
+      for (const copy of Object.values(profile.locales)) {
+        const hits = records.filter(([, , search]) => matchesPaper({ search }, { query: copy.highlights[id].title }));
+        assert.deepEqual(hits.map(([, id]) => id), [paper.id]);
+      }
+    }
+  }
+});
+
+test('incomplete project highlights and unsupported news destinations fail validation', () => {
+  const incomplete = structuredClone(profile);
+  delete incomplete.locales.zh.highlights[profile.featured[0]];
+  assert.throws(() => validateContent(incomplete, publications, projects), /bilingual project highlight/);
+  const invalid = structuredClone(profile);
+  invalid.news[0].destination = 'unknown';
+  assert.throws(() => validateContent(invalid, publications, projects), /news destination/);
+});
+
+test('only the homepages load the homepage resources and illustrative plates', async () => {
+  const built = path => readFile(new URL('dist/' + path + 'index.html', projectRoot), 'utf8');
+  for (const prefix of ['', 'zh/']) {
+    const home = await built(prefix);
+    assert.match(home, /assets\/home\.[a-f0-9]+\.css/);
+    assert.match(home, /assets\/home\.[a-f0-9]+\.js/);
+    assert.equal(new Set(home.match(/assets\/plate\.[a-f0-9]+\.svg/g)).size, 3);
+    assert.doesNotMatch(home, /assets\/arena\.[a-f0-9]+\.js/);
+    for (const route of ['paper-arena/', 'research/', 'technical-reports/', 'open-source/']) {
+      assert.doesNotMatch(await built(prefix + route), /assets\/(home|plate)\.[a-f0-9]+\.|mountain-dawn\.webp/);
+    }
+  }
+});
+
+test('Arena phase shortcuts count only rows belonging to the displayed phase', () => {
+  for (const locale of ['en','zh']) {
+    const board = page(locale, 'paper-arena');
+    for (const { id, name } of profile.researchPhases) {
+      const count = content.arena.rows.filter(row => row.phase?.id === id).length;
+      assert.ok(board.includes(`href="?scope=all&amp;phase=${id}#leaderboard">${name} <b>${count}</b>`));
+    }
+    assert.match(board, /data-show-anonymous="[^"]+" aria-controls="arena-body" hidden/);
+    assert.match(board, /name="scope" value="public" checked/);
+  }
+});

@@ -1,6 +1,10 @@
 import { escapeHtml as h } from './content.mjs';
 
 const paths = {
+  scholar: '<path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 5 12 0v-6M22 9v7"/>',
+  branch: '<path d="M9 21v-3c0-1 .4-1.6 1-2-3-.35-6-1.25-6-6 0-1.5.55-2.6 1.4-3.5C5 5.6 4.8 4.1 5.5 3c1 0 2.65.75 3.6 1.4 2-.52 3.9-.52 5.8 0C16 3.65 17.5 3 18.5 3c.6 1.1.55 2.6.1 3.5C19.55 7.5 20 8.6 20 10c0 4.75-3.1 5.65-6 6 .7.6 1 1.25 1 2.3V21M9 19c-4 1-3.8-2.5-6-3"/>',
+  layers: '<path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   external: '<path d="M7 17 17 7M7 7h10v10"/>',
   down: '<path d="M12 4v16M6 14l6 6 6-6"/>',
@@ -29,64 +33,6 @@ export function icon(name, className = '') {
 
 export function monogram() {
   return '<svg class="monogram" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="m5 12 5 17 6-14 6 14 4-17M26 12h3a8.5 8.5 0 0 1 0 17h-3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M26 12v17" stroke="currentColor" stroke-width="1.8"/></svg>';
-}
-
-// An original mathematical drawing. The mesh is rendered at build time,
-// so the hero needs neither a graphics library nor a browser animation loop.
-export function trustField() {
-  const project = (lat, lon) => {
-    let x = Math.cos(lat) * Math.cos(lon);
-    let y = Math.sin(lat);
-    let z = Math.cos(lat) * Math.sin(lon);
-    const tilt = -0.38;
-    const yy = y * Math.cos(tilt) - z * Math.sin(tilt);
-    z = y * Math.sin(tilt) + z * Math.cos(tilt);
-    y = yy;
-    const roll = -0.36;
-    const xx = x * Math.cos(roll) - y * Math.sin(roll);
-    y = x * Math.sin(roll) + y * Math.cos(roll);
-    x = xx;
-    const scale = 185 * (1 + z * 0.09);
-    return { x: 280 + x * scale, y: 280 + y * scale, z };
-  };
-  const line = (points, opacity) =>
-    `<polyline points="${points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" opacity="${opacity}"/>`;
-  const mesh = [];
-  for (let i = 1; i < 19; i++) {
-    const lat = -Math.PI / 2 + (i / 19) * Math.PI;
-    mesh.push(
-      line(
-        Array.from({ length: 97 }, (_, j) => project(lat, (j / 96) * Math.PI * 2)),
-        '.39',
-      ),
-    );
-  }
-  for (let i = 0; i < 32; i++) {
-    const lon = (i / 32) * Math.PI * 2;
-    mesh.push(
-      line(
-        Array.from({ length: 65 }, (_, j) => project(-Math.PI / 2 + (j / 64) * Math.PI, lon)),
-        '.3',
-      ),
-    );
-  }
-  const stars = Array.from({ length: 39 }, (_, i) => {
-    const x = 32 + ((i * 137.51) % 496);
-    const y = 30 + ((i * 83.73) % 500);
-    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i % 5 === 0 ? '1.4' : '.7'}" opacity="${i % 3 === 0 ? '.55' : '.22'}"/>`;
-  }).join('');
-  return `<svg class="trust-field" viewBox="0 0 560 560" fill="none" aria-hidden="true">
-    <defs><radialGradient id="field-glow"><stop stop-color="#86a494" stop-opacity=".12"/><stop offset="1" stop-color="#86a494" stop-opacity="0"/></radialGradient><linearGradient id="orbit-stroke" x1="40" y1="100" x2="500" y2="460" gradientUnits="userSpaceOnUse"><stop stop-color="#d5b88b" stop-opacity=".2"/><stop offset=".52" stop-color="#d5b88b"/><stop offset="1" stop-color="#d5b88b" stop-opacity=".3"/></linearGradient></defs>
-    <circle cx="280" cy="280" r="255" fill="url(#field-glow)"/>
-    <g fill="#b7c9b8">${stars}</g>
-    <g class="field-mesh" stroke="#9fb7a4" stroke-width=".65">${mesh.join('')}</g>
-    <ellipse cx="280" cy="280" rx="249" ry="87" transform="rotate(-30 280 280)" stroke="url(#orbit-stroke)" stroke-width="1.1"/>
-    <ellipse cx="280" cy="280" rx="231" ry="233" stroke="#a9b9a9" stroke-opacity=".13" stroke-dasharray="2 8"/>
-    <path d="M63 130h52l42 43M403 383l43 43h52M280 31v27M280 502v27M31 280h27M502 280h27" stroke="#a6b7a5" stroke-opacity=".37" stroke-width=".8"/>
-    <g fill="#dfc69e"><circle cx="157" cy="173" r="3"/><circle cx="403" cy="383" r="3"/><circle cx="477" cy="163" r="4"/></g>
-    <circle class="field-pulse" cx="477" cy="163" r="10" stroke="#dfc69e" stroke-opacity=".45"/>
-    <g class="field-satellite" fill="#dfc69e"><circle cx="280" cy="48" r="3"/><circle cx="280" cy="48" r="9" fill="none" stroke="#dfc69e" stroke-opacity=".3"/></g>
-  </svg>`;
 }
 
 // Abstract layers of time, drawn for this site; this is not a geographic map.

@@ -267,6 +267,8 @@ export function validateContent(profile, publications, projects = []) {
     newsIds.add(item.id);
     if (item.phaseId !== undefined && !phaseIds.has(item.phaseId))
       throw new Error('Unknown research phase in news');
+    if (item.destination !== undefined && item.destination !== 'paper-arena')
+      throw new Error('Unknown news destination');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(item.date) || !validDate(item.date)) throw new Error(`Invalid news date: ${item.id}`);
     if (!['award', 'update'].includes(item.kind))
       throw new Error(`Invalid news kind: ${item.id}`);
@@ -279,6 +281,12 @@ export function validateContent(profile, publications, projects = []) {
   }
   for (const locale of supportedLocales) {
     const copy = profile.locales[locale];
+    for (const [id, item] of Object.entries(copy?.highlights ?? {})) {
+      if (!validId(id) || (!ids.has(id) && !projects.some(p => p.id === id)) ||
+          !hasText(item?.title) || !hasText(item?.question) ||
+          !supportedLocales.every(lang => profile.locales[lang]?.highlights?.[id]))
+        throw new Error('Incomplete bilingual project highlight');
+    }
     if (
       !copy?.description ||
       !copy.aboutParagraphs?.length ||

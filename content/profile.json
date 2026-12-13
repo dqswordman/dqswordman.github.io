@@ -50,6 +50,20 @@
   },
   "news": [
     {
+      "id": "arena-review-update",
+      "date": "2026-12-12",
+      "kind": "update",
+      "destination": "paper-arena",
+      "title": {
+        "en": "Paper Arena now includes 23 reviews",
+        "zh": "论文竞技场更新至 23 篇"
+      },
+      "text": {
+        "en": "Browse the latest ratings by research phase, score or tier.",
+        "zh": "可按科研阶段、综合分和档位查看本期评阅。"
+      }
+    },
+    {
       "id": "primarch-begins",
       "date": "2026-12-01",
       "kind": "update",
@@ -100,7 +114,6 @@
       "identity": "Independent Researcher",
       "role": "Machine learning & information retrieval",
       "location": "Daqing, China",
-      "heroEyebrow": "INDEPENDENT RESEARCHER",
       "heroStatement": [
         "Understand the problem.",
         "Create a better method."
@@ -113,12 +126,12 @@
       "present": "Present",
       "aboutLead": "Project Terra taught me to turn a surprising result into a controlled experiment. With Project Primarch, I use what those experiments reveal to design and test new methods.",
       "aboutParagraphs": [
-        "I have a B.Eng. in Computer Engineering and Artificial Intelligence. My work on language-model evaluation draws on earlier research in model auditing, efficient deep learning, computer vision and remote sensing."
+        "I hold a B.Eng. in Computer Engineering and Artificial Intelligence. My earlier work in remote sensing, computer vision and efficient deep learning led me to study how machine learning systems make decisions."
       ],
       "research": [
         {
           "id": "data-mining",
-          "title": "Data mining & RAG",
+          "title": "Information retrieval",
           "description": "With the question fixed, I vary which passages enter the context, how many are allowed and the order the generator reads them in.",
           "tags": [
             "Information retrieval",
@@ -129,8 +142,8 @@
         },
         {
           "id": "trustworthy-ml",
-          "title": "Trustworthy machine learning",
-          "description": "I build paired tests that distinguish ranking from deciding, and fitting the examples from generalizing to new inputs. I report how much uncertainty remains in each comparison.",
+          "title": "Machine learning",
+          "description": "I use paired experiments to test which rules a model has learned, then ask when those rules will generalize to unfamiliar inputs.",
           "tags": [
             "Model evaluation",
             "Robustness",
@@ -143,7 +156,6 @@
         "In my WSDM study, one more passage-set score reduced mean selection regret on 180 questions, while the answer-F1 interval against the nine-call baseline included zero. Pair-ID traced a different loss. On the same chosen retrieval actions, a verifier spoiled 323 correct answers and repaired 74 in a post-hoc comparison.",
         "In program induction, changing one demonstration can rule out every legal one-rule solution. On 120 matched families with five shared examples, Qwen solved fewer displayed tasks but passed the hidden distinguishing pair more often."
       ],
-      "publicationIntro": "Search conference papers and preprints by title, author or venue. Each reviewed work links to its entry in the Paper Arena.",
       "awards": [
         {
           "date": "2025",
@@ -187,14 +199,27 @@
       "journeySubtitle": "From Scratch to Scientific Innovation",
       "currentPhase": "Current research phase",
       "currentLabel": "Current",
-      "selectedOutcomes": "Selected outcomes"
+      "selectedOutcomes": "Selected outcomes",
+      "highlights": {
+        "decision-sufficiency": {
+          "title": "Decision Sufficiency in RAG",
+          "question": "When is it worth scoring one more combination of passages before answering a question?"
+        },
+        "program-structure-certificates": {
+          "title": "Program Structure Certificates",
+          "question": "Can changing just one example force a program to use two rules instead of one?"
+        },
+        "pair-id": {
+          "title": "Pair-ID",
+          "question": "When two retrieval policies choose different actions, how often does the final answer change?"
+        }
+      }
     },
     "zh": {
       "description": "Wenzhang Du 的个人科研主页。通过数学推理、严谨评测与算法设计，研究机器学习和信息检索中的科学问题。",
       "identity": "独立研究者",
       "role": "机器学习与信息检索",
       "location": "中国 · 大庆",
-      "heroEyebrow": "独立研究者 · 个人学术主页",
       "heroStatement": [
         "理解问题，",
         "创造更好的方法。"
@@ -207,12 +232,12 @@
       "present": "至今",
       "aboutLead": "在 Project Terra，我学会把出乎意料的结果变成可以检验的实验问题。进入 Project Primarch 后，我开始用实验揭示的规律设计新方法，再检验它们能解决哪些问题。",
       "aboutParagraphs": [
-        "我拥有计算机工程与人工智能学士学位。此前在模型审计、高效深度学习、计算机视觉和遥感方面的研究，也影响了我今天评估语言模型的方式。"
+        "我拥有计算机工程与人工智能学士学位。早期在遥感、计算机视觉和高效深度学习方面的研究，让我开始关注机器学习系统如何做出决策。"
       ],
       "research": [
         {
           "id": "data-mining",
-          "title": "数据挖掘与 RAG",
+          "title": "信息检索",
           "description": "我固定问题，分别改变模型能读几段证据、读到哪些段落，以及先读哪一段。",
           "tags": [
             "信息检索",
@@ -223,8 +248,8 @@
         },
         {
           "id": "trustworthy-ml",
-          "title": "可信机器学习",
-          "description": "我用配对测试区分排对顺序与作对决定，也区分通过已给样例与推广到新输入，并估计每项比较的不确定性。",
+          "title": "机器学习",
+          "description": "我用配对实验检验模型学到了哪些规则，再研究这些规则在什么条件下能推广到新输入。",
           "tags": [
             "模型评估",
             "鲁棒性",
@@ -237,7 +262,6 @@
         "在 WSDM 研究中，按需多测一个段落组合，降低了 180 道题上的平均选段遗憾值。与九次调用基线相比，实际回答 F1 差值的区间仍跨零。Pair-ID 追踪到另一种损失。评分后锁定所选检索动作，验证器把 323 次正确答案改错，纠正了 74 次错误。",
         "在程序归纳研究中，仅改变一个示例，就能排除全部合法单规则解。共享五个示例的 120 个家族中，Qwen 解出的题面更少，通过隐藏区分样例的比例却更高。"
       ],
-      "publicationIntro": "可按题名、作者或会议查找论文与预印本。已参评的作品附有竞技场入口，可查看本期分数与顺位。",
       "awards": [
         {
           "date": "2025",
@@ -281,7 +305,21 @@
       "journeySubtitle": "从零起步，走向科学创新",
       "currentPhase": "当前科研阶段",
       "currentLabel": "当前",
-      "selectedOutcomes": "代表成果"
+      "selectedOutcomes": "代表成果",
+      "highlights": {
+        "decision-sufficiency": {
+          "title": "RAG 中的决策充分性",
+          "question": "在生成回答之前，什么时候值得多测一个候选段落组合？"
+        },
+        "program-structure-certificates": {
+          "title": "程序结构证书",
+          "question": "只替换一个示例，能否让原本只需一条规则的程序必须使用两条规则？"
+        },
+        "pair-id": {
+          "title": "Pair-ID 多跳检索审计",
+          "question": "两种检索策略选择了不同的动作，最终答案也会跟着变吗？"
+        }
+      }
     }
   },
   "researchPhases": [

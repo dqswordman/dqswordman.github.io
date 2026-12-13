@@ -35,10 +35,13 @@ npm run dev -- --port 4174
 | `content/publications.json` | 正式论文元数据、录用日期来源与已公开入口                    |
 | `content/projects.json` | 项目稳定 ID、双语概览、适用范围与已公开的报告清单               |
 | `content/technical-reports/` | 双语报告正文、分节、图表、复现说明及证据链接               |
-| `src/render.mjs`            | 页面与组件组合、双语界面文字、SEO 与结构化数据             |
-| `src/components.mjs`        | 原创图标、WD 标识、数学球面图形                            |
+| `src/render.mjs`            | 通用页头和页脚、页面分发、SEO 与结构化数据             |
+| `src/components.mjs`        | 原创图标、WD 标识和历史书封面图形                            |
 | `src/styles.css`            | 响应式设计、无障碍状态与打印样式                           |
-| `src/client.js`             | 导航、论文筛选、News 年份切换、语言切换与复制功能          |
+| `src/home.mjs`、`src/home.css` | 首页排版、代表作、时间轴和论文库 |
+| `src/ui.mjs`、`src/client.js` | 双语界面、导航、语言切换与复制功能 |
+| `src/home-client.js` | 首页论文检索、锚点展开与 News 年份切换 |
+| `src/research-art.mjs` | 为公开代表作生成独立的 SVG 示意图 |
 | `src/filter.mjs`            | 搜索匹配与可分享的筛选状态                                 |
 | `src/visitors.mjs`          | 真实访客统计、线上域名判断与失败回退                       |
 | `src/experience.mjs`       | 共用动效开关、进入反馈、图形景深、阅读进度线与返回顶部     |
@@ -48,9 +51,11 @@ npm run dev -- --port 4174
 
 修改个人资料时，同时维护 `locales.en` 与 `locales.zh`，并更新 `updated`。WSDM 记录了已录用稿，PAIRSAFE 条目链接到 ACL Anthology 长文及其页码。GPA 按本人要求简写为 **3.5/4**。
 
-首页首屏展示 `featured` 中第一篇有技术报告的论文。若要预览一张报告表格，可在表格中用 `previewColumn` 指定数值列（从 0 开始，第 0 列是行标签）。预览直接使用表内数据，并链接到报告对应小节。没有预览列时显示报告摘要。
+首页首屏展示研究者姓名、当前科研方向与阶段，`featured` 决定精选项目及展示顺序。每个项目的双语短标题和问题来自 `profile.locales[语言].highlights[项目 ID]`。未配置短文案的项目使用目录标题和摘要。插图仅用于说明研究问题，不表示实验数据。修改分享图时运行 `node scripts/brand-svg.mjs`，将生成的 SVG 和同目录山景素材一起按 1200 × 630 渲染成 `social-card.png`。
 
-首屏下方的 News 默认展示两条最新消息，可按年份切换、展开完整时间轴并跳转到对应论文。论文录用消息由 `acceptedDate` 自动生成，日期统一显示为 `YYYY-MM-DD`。其他有确切日期的近况可放入 `profile.json` 的 `news` 数组，使用 `title`、`text` 保存中英文。
+精选研究下方的可折叠区域展示 `featured` 中第一篇有技术报告的论文。若要预览一张报告表格，可在表格中用 `previewColumn` 指定数值列（从 0 开始，第 0 列是行标签）。预览直接使用表内数据，并链接到报告对应小节。没有预览列时显示报告摘要。
+
+科研历程下方的 News 默认展示三条最新消息，可按年份切换、展开完整时间轴并跳转到对应论文。论文录用消息由 `acceptedDate` 自动生成，日期统一显示为 `YYYY-MM-DD`。其他有确切日期的近况可放入 `profile.json` 的 `news` 数组，使用 `title`、`text` 保存中英文。
 
 会议论文排序与年份筛选采用录用日期，预印本使用首版发布日期。会议届次保存在 `year`，用于会议名称和学术引用。例如 WSDM 2027 的录用消息归入 2026 年。收件时间统一按本人确认的 America/Tijuana 时区换算，时区保存在 `acceptanceTimeZone`。IBSR 和 Structure-Aware 两篇按本人指定，参照同届 iEECON 2026 的 **2026-01-09** 记录日期，使用 `acceptedDateBasis: "same-conference"` 保存这一来源。尚未取得日期的记录可留空，取得录用日期后自动进入时间轴。
 
@@ -77,6 +82,8 @@ npm run dev -- --port 4174
 在 `content/projects.json` 登记稳定的项目 `id`、双语 `title` 和 `summary`。关联论文用 `publicationId`，独立项目则直接填写 `authors`。按展示顺序将已公开的文档放入 `reports`，每项填写 `id` 和 `type`。类型支持 `paper-companion`、`technical-report`、`research-note` 和 `replication-report`。独立报告可以先于论文发表，也可以只提供正文与来源。首页精选由 `profile.featured` 的项目 ID 与顺序决定。
 
 将双语正文保存为 `content/technical-reports/<报告 ID>.json`，沿用 `locales`、`sections`、`metrics` 和 `sources`。网页报告的版本、首发与更新日期分别填在 `article.version`、`published`、`updated`。稿件日期可另填 `manuscriptDate`，`artifact` 链接固定软件版本。[WSDM 报告](content/technical-reports/decision-sufficiency.json)
+
+首页论文库可按中英文项目名、论文题名、作者、年份和方向检索。EI 分组在脚本生效时默认收起，命中筛选或收到论文锚点时自动展开。禁用脚本时所有分组均可直接阅读。
 
 研究项目、技术报告和开源项目共用「精选研究」「开放研究报告」「其他项目」三个栏目。精选顺序取自 `profile.featured`。研究目录的标题打开项目概览，报告目录的标题打开当前语言的正文，开源目录的标题直达 GitHub 仓库。开源条目还列出已公开的固定版本、复现指南、Hugging Face 和技术报告。
 
@@ -164,7 +171,7 @@ node scripts/brand-ico.mjs path/to/square-icon.png
 
 完整评阅表仅用于本地核对。每篇参评论文可通过 `phaseId` 关联已公开的科研阶段。阶段归属按作品记录，顺位调整和稿件更新不会改变归属。匿名条目仅提交无语义的稳定 ID、原顺位、分数、档位和获准公开的阶段。原稿题名、文件名、评语与稿件链接均不进入公开资料。点选条目下方的阶段名称可回到时间轴，从时间轴可查看该阶段的完整榜单。阶段筛选使用 `phase` 参数，可与其他筛选组合。
 
-论文竞技场从 `content/paper-arena.json` 读取评分标准、版本日期、评阅记录日期、原顺位与综合分。榜单、筛选统计和首页评分标记共用评审范围，按论文分组 `group: "ei"` 和项目栏目 `collection: "open-research"` 排除 EI 会议论文和开放研究报告。范围内待评分的论文显示 `under view`。第 5、6 档的 `score` 为 `null`。匿名 `tbd-…` 条目显示原顺位、评分和档位。确认题名时，用 `workId` 关联公开记录，由其分类决定是否展示。榜单支持 `scope`、`score`、`tier`、`q` 和 `sort` 查询参数。[论文竞技场](https://dqswordman.github.io/zh/paper-arena/)
+论文竞技场从 `content/paper-arena.json` 读取评分标准、版本日期、评阅记录日期、原顺位与综合分。榜单、筛选统计和首页评分标记共用评审范围，按论文分组 `group: "ei"` 和项目栏目 `collection: "open-research"` 排除 EI 会议论文和开放研究报告。范围内待评分的论文显示 `under view`。第 5、6 档的 `score` 为 `null`。匿名 `tbd-…` 条目显示原顺位、评分和档位。确认题名时，用 `workId` 关联公开记录，由其分类决定是否展示。榜单默认显示公开论文。筛选只匹配匿名稿件时，可以保留筛选条件查看匿名条目。榜单支持 `scope`、`phase`、`score`、`tier`、`q` 和 `sort` 查询参数。[论文竞技场](https://dqswordman.github.io/zh/paper-arena/)
 
 ## 开放研究报告
 

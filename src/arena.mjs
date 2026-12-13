@@ -11,6 +11,7 @@ export const arenaCopy = {
     rank: '顺位', work: '论文', date: '作品日期', accepted: '录用', posted: '预印本上线',
     reference: '同届会议参考日期', released: '报告发布', datePending: '日期待公开', points: '分',
     showing: '显示 {n} / {total} 条', empty: '没有符合这些条件的条目。', reset: '重置筛选',
+    anonymousOnly: '这个范围内的论文还没有公开。', showAnonymous: '查看匿名条目（{n}）',
     phase: '科研阶段', anyPhase: '全部科研阶段', phasePapers: '在竞技场查看本阶段论文',
     guide: '点击阶段名称可查看相应的科研历程。未公开题名统一显示为 TBD。同分条目保留原评阅顺序，标有 under view 的公开论文仍待评分。',
     dateNote: '时间排序采用每篇论文注明的日期，日期待公开的条目排在最后。',
@@ -26,6 +27,7 @@ export const arenaCopy = {
     rank: 'Rank', work: 'Paper', date: 'Work date', accepted: 'Accepted', posted: 'Preprint posted',
     reference: 'Conference reference date', released: 'Report released', datePending: 'Date pending', points: '',
     showing: 'Showing {n} of {total} entries', empty: 'No entries match these filters.', reset: 'Reset filters',
+    anonymousOnly: 'Only anonymous entries match these filters.', showAnonymous: 'View anonymous entries ({n})',
     phase: 'Research phase', anyPhase: 'All research phases', phasePapers: 'View papers from this phase in the Arena',
     guide: 'Select a phase name to read about that stage of the research. Undisclosed titles appear as TBD. Tied entries keep their review order. A public paper marked “under view” is awaiting a rating.',
     dateNote: 'Date order uses the date shown for each paper. Entries with a pending date appear last.',
@@ -86,12 +88,19 @@ function boardRow(row, t, locale, basePath) {
 export function renderArena(arena, locale, basePath, profile) {
   const t = arenaCopy[locale], home = basePath + (locale === 'zh' ? '/zh/' : '/');
   const publicCount = arena.rows.filter(row => row.work).length, total = arena.rows.length;
+  const phaseLinks = profile.researchPhases.map(phase => {
+    const count = arena.rows.filter(row => row.phase?.id === phase.id).length;
+    return count ? `<a href="?scope=all&amp;phase=${h(phase.id)}#leaderboard">${h(phase.name)} <b>${count}</b></a>` : '';
+  });
   const scores = [...new Set(arena.reviews.map(row => row.score).filter(n => n !== null))].sort((a,b) => b-a);
   return `<main id="main" class="paper-arena" tabindex="-1">
-    <header class="arena-hero"><div class="container"><div class="arena-hero-top"><a class="text-link research-back" href="${h(home)}">${icon('arrow')}${t.home}</a><div class="arena-page-tools" data-page-tools></div></div>
+    <header class="arena-hero"><div class="container"><div class="arena-hero-top"><a class="text-link research-back" href="${h(home)}">${icon('arrow')}${t.home}</a></div>
       <div class="arena-hero-grid"><div><h1>${t.title}</h1><p>${t.description}</p>
         <div class="arena-stamp"><span>${t.snapshot} <time datetime="${arena.snapshotDate}">${arena.snapshotDate}</time></span><a href="#rubric">${t.rubric} v${h(arena.version)} · <time datetime="${arena.rubricDate}">${arena.rubricDate}</time> ${icon('down')}</a></div>
-        <a class="arena-journey" href="${h(home)}#research-journey"><span>${h(profile.locales[locale].journeyTitle)}</span> ${[...profile.researchPhases].reverse().map(phase => h(phase.name)).join(' → ')} ${icon('arrow')}</a></div>
+        <nav class="arena-journey" aria-label="${t.phase}">
+          <a href="${h(home)}#research-journey">${h(profile.locales[locale].journeyTitle)} ${icon('arrow')}</a>
+          ${phaseLinks.join('')}
+        </nav></div>
         ${histogram(arena,t,locale)}</div></div></header>
     <div class="container arena-content">
     <section id="leaderboard" aria-labelledby="board-title"><div class="arena-board-heading"><h2 id="board-title">${t.board}</h2>
@@ -111,6 +120,9 @@ export function renderArena(arena, locale, basePath, profile) {
       <noscript><p class="arena-guide">${locale === 'zh' ? '下表显示全部条目。启用 JavaScript 可筛选和排序。' : 'All entries appear below. Enable JavaScript to filter and sort.'}</p></noscript>
       <div class="arena-table-wrap"><table class="arena-board" role="table"><caption class="sr-only">${t.board}</caption><thead><tr>${[t.rank,t.work,t.score,t.tier,t.date].map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead>
         <tbody id="arena-body">${arena.rows.map(row=>boardRow(row,t,locale,basePath)).join('')}</tbody></table></div>
-      <p data-arena-empty hidden>${t.empty}</p><p class="arena-date-note">${t.dateNote}</p>
+      <div data-arena-empty hidden>
+        <p role="status" data-no-match="${t.empty}" data-anonymous="${t.anonymousOnly}"></p>
+        <button type="button" class="text-button" data-show-anonymous="${t.showAnonymous}" aria-controls="arena-body" hidden></button>
+      </div><p class="arena-date-note">${t.dateNote}</p>
     </section>${rubric(arena,t,locale)}</div></main>`;
 }

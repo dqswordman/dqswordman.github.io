@@ -78,16 +78,7 @@ export function initExperience() {
   addEventListener('resize', schedule, { passive: true });
   update();
 
-  const artwork = document.querySelectorAll('.hero-art, .h-book-cover');
-  const pauseAmbient = () => root.toggleAttribute('data-ambient-paused', document.hidden);
-  document.addEventListener('visibilitychange', pauseAmbient);
-  pauseAmbient();
   if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(({ target, isIntersecting }) => target.toggleAttribute('data-art-visible', isIntersecting));
-    });
-    artwork.forEach(element => observer.observe(element));
-
     const reveal = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
@@ -107,7 +98,10 @@ export function initExperience() {
 
   // One pointer handler, one frame per update, and no idle animation loop.
   const surfaces = '.research-card, .m-hub-card, .h-essay-card';
-  document.querySelectorAll(surfaces).forEach(element => element.classList.add('v-surface'));
+  const artwork = document.querySelectorAll('.h-book-cover');
+  const cards = document.querySelectorAll(surfaces);
+  if (!cards.length && !artwork.length) return;
+  cards.forEach(element => element.classList.add('v-surface'));
   artwork.forEach(element => element.setAttribute('data-depth', ''));
   let target = null, bounds = null, pointerFrame = 0, point = null;
   document.addEventListener('pointermove', event => {

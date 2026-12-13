@@ -1,5 +1,6 @@
 # Keep generated and source text consistent across Windows and CI.
 * text=auto eol=lf
 *.png binary
+*.webp binary
 *.jpg binary
 *.ico binary
