@@ -15,16 +15,15 @@ function hero(profile, t, locale, basePath) {
     <img class="hero-landscape" src="${basePath}/assets/mountain-dawn.webp" width="1983" height="793" alt="" fetchpriority="high">
     <div class="container hero-inner">
       <div class="hero-copy">
-        <p class="hero-eyebrow">${h(copy.identity)}<span>${h(copy.location)}</span></p>
+        <div class="hero-eyebrow">
+          <span>${h(copy.identity)}</span>
+          <a class="hero-phase" href="#research-journey" aria-label="${h(copy.currentPhase)} · ${h(current.name)}">
+            <strong>${h(current.name)}</strong>${icon('arrow')}
+          </a>
+        </div>
         <h1 id="hero-title">${h(profile.name)}</h1>
         <p class="hero-statement">${h(copy.heroStatement[0])}${locale === 'en' ? ' ' : ''}<em>${h(copy.heroStatement[1])}</em></p>
         <p class="hero-intro">${h(copy.heroIntro)}</p>
-        <div class="hero-actions">
-          <a class="button button-dark" href="#selected-research">${h(t.explore)}${icon('down')}</a>
-          <a class="hero-phase" href="#research-journey">
-            <span>${h(copy.currentPhase)}</span><strong>${h(current.name)}${icon('arrow')}</strong>
-          </a>
-        </div>
         <div class="hero-links">${profiles.filter(([url]) => url).map(([url,label,glyph]) =>
           `<a href="${h(url)}" ${external}>${icon(glyph)}${h(label)}</a>`).join('')}
         </div>
@@ -47,15 +46,6 @@ function evidence({profile, projects, publications, t, locale, basePath}) {
   </details>`;
 }
 
-function profilePoem(poem, locale) {
-  if (!poem) return '';
-  const title = locale === 'zh' ? `《${poem.title.zh}》` : poem.title.en;
-  return `<figure class="about-poem" id="poem">
-    <blockquote lang="zh-CN" cite="${h(poem.source)}"><p>${poem.lines.map(h).join('<br>')}</p></blockquote>
-    <figcaption>${h(poem.author[locale])}${locale === 'en' ? ', ' : ''}<cite><a href="${h(poem.source)}" ${external}>${h(title)}</a></cite></figcaption>
-  </figure>`;
-}
-
 function dateLabel(value, locale) {
   if (!value) return '';
   if (/^\d{4}$/.test(value)) return value;
@@ -71,22 +61,34 @@ function dateLabel(value, locale) {
 function researchJourney(profile, locale, basePath, arena) {
   const copy = profile.locales[locale];
   const dateFormat = new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-US',
-    { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+    { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
   const time = date => `<time datetime="${h(date)}">${h(dateFormat.format(new Date(date)))}</time>`;
+  const index = researchIndexPath('paper-arena', locale, basePath);
+  const stages = profile.researchPhases.map(stage => {
+    const count = arena?.rows.filter(row => row.phase?.id === stage.id).length ?? 0;
+    const board = count ? `<a class="text-link journey-arena" href="${h(index)}?scope=all&amp;phase=${h(stage.id)}#leaderboard">
+      ${h(arenaCopy[locale].phasePapers)} <span>${arenaCopy[locale].paperCount(count)}</span>${icon('arrow')}</a>` : '';
+    const outcomes = stage.outcomes?.length ? `<details class="journey-outcomes">
+      <summary>${h(copy.selectedOutcomes)}${icon('chevron')}</summary>
+      <div><p>${stage.venues.map(h).join(' · ')}</p>
+      <ul>${stage.outcomes.map(item => `<li>
+        <a class="text-link" href="${h(projectPath(item.projectId, locale, basePath))}">${h(item.label[locale])}${icon('arrow')}</a>
+      </li>`).join('')}</ul></div>
+    </details>` : '';
+    return `<li id="${h(stage.id)}" class="journey-phase${stage.end ? '' : ' is-current'}">
+      <div class="journey-meta">
+        <h3>${h(stage.name)}</h3>
+        <p class="journey-dates">${time(stage.start)} – ${stage.end ? time(stage.end) : h(copy.present)}</p>
+      </div>
+      <p class="journey-headline">${h(stage.headline[locale])}</p>
+      <p class="journey-description">${h(stage.description[locale])}</p>
+      <div class="journey-links">${board}${outcomes}</div>
+    </li>`;
+  });
   return `<section class="section container journey" id="research-journey" aria-labelledby="journey-title" data-section>
-    <header class="section-heading"><h2 id="journey-title">${h(copy.journeyTitle)}</h2><p>${h(copy.journeySubtitle)}</p></header>
-    <ol class="journey-list" role="list">${profile.researchPhases.map(phase => `
-      <li id="phase-${h(phase.id)}" class="journey-phase${phase.end ? '' : ' is-current'}">
-        <div class="journey-meta"><p class="eyebrow">${h(phase.label[locale])}${phase.end ? '' : `<span class="journey-current">${h(copy.currentLabel)}</span>`}</p>
-          <p class="journey-dates">${time(phase.start)} – ${phase.end ? time(phase.end) : h(copy.present)}</p></div>
-        <div class="journey-body"><h3>${h(phase.name)}</h3><p class="journey-headline">${h(phase.headline[locale])}</p>
-          <p class="journey-description">${h(phase.description[locale])}</p>
-          <ul class="journey-topics">${phase.topics[locale].map(topic => `<li>${h(topic)}</li>`).join('')}</ul>
-          ${phase.outcomes?.length ? `<div class="journey-outcomes"><h4>${h(copy.selectedOutcomes)}</h4>
-            <p>${phase.venues.map(h).join(' · ')}</p>
-            <ul>${phase.outcomes.map(item => `<li><a class="text-link" href="${h(projectPath(item.projectId, locale, basePath))}">${h(item.label[locale])}${icon('arrow')}</a></li>`).join('')}</ul></div>` : ''}
-          ${arena?.rows.some(r => r.phase?.id === phase.id) ? `<a class="text-link journey-arena" href="${h(researchIndexPath('paper-arena', locale, basePath))}?scope=all&amp;phase=${h(phase.id)}#leaderboard">${h(arenaCopy[locale].phasePapers)} <span>${arena.rows.filter(row => row.phase?.id === phase.id).length}</span> ${icon('arrow')}</a>` : ''}
-        </div></li>`).join('')}</ol></section>`;
+    <header class="section-heading"><h2 id="journey-title">${h(copy.journeyTitle)}</h2></header>
+    <ol class="journey-list" role="list">${stages.join('')}</ol>
+  </section>`;
 }
 
 function newsPanel(profile, publications, t, locale, basePath) {
@@ -105,7 +107,7 @@ function newsPanel(profile, publications, t, locale, basePath) {
       const link = report ? `<a href="${h(report)}">${h(title)} ${icon('arrow')}</a>` : paper
         ? `<a href="#paper-${h(paper.id)}" data-paper-jump>${h(title)} ${icon('arrow')}</a>`
         : item.destination === 'paper-arena' ? `<a href="${h(researchIndexPath('paper-arena', locale, basePath))}?scope=all#leaderboard">${h(title)} ${icon('arrow')}</a>`
-        : item.phaseId ? `<a href="#phase-${h(item.phaseId)}">${h(title)} ${icon('arrow')}</a>` : h(title);
+        : item.phaseId ? `<a href="#${h(item.phaseId)}">${h(title)} ${icon('arrow')}</a>` : h(title);
       const basis = item.kind === 'acceptance' && paper?.acceptedDateBasis === 'same-conference' ? ` · ${h(t.sameConferenceDate)}` : '';
       return `<li class="news-item" data-news-item data-news-year="${h(item.date.slice(0, 4))}"><div class="news-date"><time datetime="${h(item.date)}">${h(item.date)}</time><span>${h(label)}${basis}</span></div><h3>${link}</h3>${item.text ? `<p class="news-detail">${h(item.text[locale])}</p>` : ''}</li>`;
     }).join('')}</ol>
@@ -237,20 +239,27 @@ function background({profile,t,locale}) {
   const copy = profile.locales[locale];
   const transition = profile.researchTransition;
   const transitionTime = `<time datetime="${h(transition.month)}">${h(transition.label[locale])}</time>`;
-  return `<section class="section about-section container" id="about-me" aria-labelledby="about-title" data-section>
-      <div class="section-heading"><h2 id="about-title">${h(t.about)}</h2></div>
-      <div class="about-body"><p class="body-lead">${h(copy.aboutLead)}</p>${copy.aboutParagraphs.map((p) => `<p>${h(p)}</p>`).join('')}</div>
-      ${profilePoem(profile.poem, locale)}
-      <div class="about-links"><a class="text-link" href="#experience">${h(t.experience)}${icon("down")}</a><button class="text-button print-button" type="button" data-print hidden>${icon('print')}${h(t.print)}</button></div>
+  return `<div class="container bio">
+    <section class="about-section" id="about-me" aria-labelledby="about-title" data-section>
+      <div class="about-body">
+        <h2 id="about-title">${h(t.about)}</h2>
+        <p class="body-lead">${h(copy.aboutLead)}</p>
+        ${copy.aboutParagraphs.map(p => `<p>${h(p)}</p>`).join('')}
+        <div class="about-links">
+          <a class="text-link" href="#experience">${h(t.experience)}${icon('down')}</a>
+          <button class="text-button print-button" type="button" data-print hidden>${icon('print')}${h(t.print)}</button>
+        </div>
+      </div>
+      <section class="research-section" id="research-profile" aria-labelledby="research-title" data-section>
+        <h3 id="research-title" class="sr-only">${h(t.research)}</h3>
+        ${copy.research.map(item => `<article class="interest">
+          <h4>${icon(item.icon)}${h(item.title)}</h4><p>${h(item.description)}</p>
+        </article>`).join('')}
+      </section>
     </section>
-    <section class="research-section" id="research-profile" aria-labelledby="research-title" data-section>
-      <div class="container section">
-        <div class="section-heading"><h2 id="research-title">${h(t.research)}</h2></div>
-        <div class="research-grid">${copy.research.map((item) => `<article class="research-card"><div class="research-card-top">${icon(item.icon)}</div><h3>${h(item.title)}</h3><p>${h(item.description)}</p><ul class="research-tags">${item.tags.map((tag) => `<li>${h(tag)}</li>`).join('')}</ul></article>`).join('')}</div>
-    </div></section>
-<section class="experience-section" id="experience" aria-labelledby="experience-title" data-section>
-      <div class="container section">
-        <div class="section-heading"><h2 id="experience-title">${h(t.experience)}</h2></div>
+    <div class="credentials">
+      <section class="experience-section" id="experience" aria-labelledby="experience-title" data-section>
+        <h2 id="experience-title">${h(t.experience)}</h2>
         <div class="experience-body">
           <article class="timeline-item" id="independent-research">
             <div class="timeline-marker">${icon('search')}</div>
@@ -272,9 +281,23 @@ function background({profile,t,locale}) {
             <p class="gpa-line">${h(t.gpa)}<strong>${h(profile.education.gpa)}<span> / ${h(profile.education.gpaScale)}</span></strong></p>
           </article>
         </div>
-      </div>
-    </section>
-    <section class="section recognition-section container" id="honors-and-awards" aria-labelledby="awards-title" data-section><div class="section-heading"><h2 id="awards-title">${h(t.awards)}</h2></div><div class="awards-list">${copy.awards.map((award) => `<article class="award-item"><span class="award-icon">${icon(award.kind === 'grant' ? 'globe' : 'award')}</span><div><h3>${h(award.title)}</h3>${award.detail ? `<p>${h(award.detail)}</p>` : ''}</div>${award.date ? `<time datetime="${h(award.date)}">${h(dateLabel(award.date, locale))}</time>` : ''}</article>`).join('')}</div><details class="skills-section" id="skills"><summary>${h(copy.skillsTitle)}${icon('chevron')}</summary><dl class="skills-grid">${copy.skills.map((skill) => `<div><dt>${h(skill.title)}</dt><dd>${h(skill.text)}</dd></div>`).join('')}</dl></details></section>
+      </section>
+      <section class="recognition-section" id="honors-and-awards" aria-labelledby="awards-title" data-section>
+        <h2 id="awards-title">${h(t.awards)}</h2>
+        <div class="awards-list">${copy.awards.map(award => `<article class="award-item">
+          <span class="award-icon">${icon(award.kind === 'grant' ? 'globe' : 'award')}</span>
+          <div><h3>${h(award.title)}</h3>${award.detail ? `<p>${h(award.detail)}</p>` : ''}</div>
+          ${award.date ? `<time datetime="${h(award.date)}">${h(dateLabel(award.date, locale))}</time>` : ''}
+        </article>`).join('')}</div>
+        <details class="skills-section" id="skills">
+          <summary>${h(copy.skillsTitle)}${icon('chevron')}</summary>
+          <dl class="skills-grid">${copy.skills.map(skill => `<div>
+            <dt>${h(skill.title)}</dt><dd>${h(skill.text)}</dd>
+          </div>`).join('')}</dl>
+        </details>
+      </section>
+    </div>
+  </div>
     <section class="contact-section" id="contact" aria-labelledby="contact-title" data-section><div class="container contact-inner"><div><h2 id="contact-title">${h(t.contact)}</h2><p class="contact-intro">${h(copy.contactIntro)}</p></div><div class="contact-links"><a class="contact-email" href="mailto:${h(profile.email)}"><span id="contact-email">${h(profile.email)}</span>${icon('external')}</a><div class="contact-secondary"><button type="button" class="text-button" data-copy="contact-email" hidden>${icon('copy')}${h(t.copyEmail)}</button><a class="text-link" href="${h(profile.github)}" ${external}>GitHub${icon('external')}</a><a class="text-link" href="${h(profile.scholar)}" ${external}>${h(t.scholar)}${icon('external')}</a></div><p class="contact-location">${icon('pin')}${h(copy.location)}</p></div></div></section>`;
 }
 

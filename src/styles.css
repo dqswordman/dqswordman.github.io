@@ -1,6 +1,6 @@
 /* Wenzhang Du — an original editorial research identity. */
 :root {
-  --paper: #faf9f4;
+  --paper: #fcfbf7;
   --surface: #fffefa;
   --paper-deep: #f0f2eb;
   --ink: #18352f;
@@ -15,7 +15,7 @@
   --serif: Georgia, 'Times New Roman', 'Noto Serif SC', 'Songti SC', SimSun, serif;
   --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
   --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-  --header-height: 72px;
+  --header-height: 68px;
 }
 
 *,
@@ -504,8 +504,8 @@ html[lang='zh-CN'] h2 {
   flex-shrink: 0;
 }
 .brand .monogram {
-  width: 37px;
-  height: 37px;
+  width: 34px;
+  height: 34px;
   padding: 4px;
   background: var(--cinnabar);
   color: var(--cream);
@@ -514,7 +514,7 @@ html[lang='zh-CN'] h2 {
   border-radius: 3px;
 }
 .brand > span {
-  font: 500 22px/1.2 var(--serif);
+  font: 500 21px/1.2 var(--serif);
   letter-spacing: -.045em;
 }
 .main-nav {
@@ -555,7 +555,7 @@ html[lang='zh-CN'] h2 {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 21px;
 }
 .language-link {
   min-height: 44px;
@@ -568,7 +568,7 @@ html[lang='zh-CN'] h2 {
   display: flex;
   align-items: center;
   gap: 9px;
-  border: 1px solid #aab8ac;
+  background: var(--forest); color: var(--paper);
   padding: 6px 15px;
   border-radius: 5px;
   min-height: 38px;
@@ -579,6 +579,7 @@ html[lang='zh-CN'] h2 {
   height: 16px;
   transition: transform 0.2s;
 }
+.header-contact:hover { background: #2c5146; }
 .header-contact:hover .icon {
   transform: translateY(2px);
 }
@@ -663,7 +664,6 @@ html[lang='zh-CN'] h2 {
 /* Native resource menu stays usable when scripting is disabled. */
 .main-nav > a .icon { display: none; }
 .language-link .icon, .resources-nav .icon { width: 16px; height: 16px; }
-.header-contact:hover { background: #edf0e7; border-color: #789085; }
 .resources-nav { position: relative; }
 .resources-nav summary {
   display: flex;

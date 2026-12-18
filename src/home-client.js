@@ -189,7 +189,7 @@ if (searchInput) {
 
   let closedForScreen = [];
   window.addEventListener('beforeprint', () => {
-    closedForScreen = [...shelves, document.querySelector('#skills')].filter(node => node && !node.open);
+    closedForScreen = [...shelves, ...document.querySelectorAll('#skills, .journey-outcomes')].filter(node => !node.open);
     for (const node of closedForScreen) node.open = true;
   });
   window.addEventListener('afterprint', () => {

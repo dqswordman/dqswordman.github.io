@@ -202,7 +202,8 @@ export function openReports(projects, t, locale, basePath, view) {
     const headingTag = view === 'page' ? 'h2' : 'h3';
     const title = view === 'directory' ? p.title[locale] : body.locales[locale].title;
     return `<article class="open-report-card"><${headingTag}><a href="${h(projectUrl)}">${h(title)}</a></${headingTag}>
-      <p>${h(p.summary[locale])}</p><div class="research-actions"><a class="text-link" href="${h(reportUrl)}">${h(t.readReport)}${icon('arrow')}</a>
+      ${view === 'home' ? '' : `<p>${h(p.summary[locale])}</p>`}
+      <div class="research-actions"><a class="text-link" href="${h(reportUrl)}">${h(t.readReport)}${icon('arrow')}</a>
       ${pdfLink(p,t,basePath)}${view === 'page' ? `<a class="text-link" href="${h(p.codeUrl)}" ${external}>GitHub</a>${spaceBadge(body.artifact,t)}` : ''}</div></article>`;
   }).join('');
   if (view === 'page') return `<main id="main" class="research-index" tabindex="-1"><header class="research-banner"><div class="container research-banner-inner">
@@ -212,7 +213,8 @@ export function openReports(projects, t, locale, basePath, view) {
       <a class="text-link" href="https://huggingface.co/collections/DQSWORDMAN/open-research-reports-6b019707aeffeec0b0f43136" ${external}>${h(locale === 'zh' ? 'Hugging Face 合集' : 'Hugging Face collection')} ${icon('external')}</a></div></div></header>
     <div class="container open-report-grid open-collection-cards">${cards}</div></main>`;
   return `<section class="${view==='home'?'container ':''}open-reports" id="open-research">${heading}
-    <p class="open-intro">${h(t.openIntro)}</p><div class="open-report-grid">${cards}</div></section>`;
+    ${view === 'home' ? '' : `<p class="open-intro">${h(t.openIntro)}</p>`}
+    <div class="open-report-grid">${cards}</div></section>`;
 }
 
 export function renderProjects(projects, featured, t, locale, home, basePath) {

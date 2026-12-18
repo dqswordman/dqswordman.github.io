@@ -3,7 +3,7 @@ import { icon } from './components.mjs';
 
 export const arenaCopy = {
   zh: {
-    title: '论文竞技场', description: '按同一套六档标准查看各篇研究的贡献、证据和可复用价值。分数与顺位取自独立评阅记录。',
+    title: '论文竞技场', description: '按研究阶段、分数和档位浏览独立评阅结果。',
     home: '返回首页', distribution: '各档篇数', snapshot: '评阅记录', rubric: '评分标准',
     board: '论文榜单', public: '公开论文', all: '全部条目', scope: '榜单范围', search: '搜索标题或会议',
     score: '综合分', anyScore: '全部评分', tier: '档位', anyTier: '全部档位', sort: '排序',
@@ -12,14 +12,14 @@ export const arenaCopy = {
     reference: '同届会议参考日期', released: '报告发布', datePending: '日期待公开', points: '分',
     showing: '显示 {n} / {total} 条', empty: '没有符合这些条件的条目。', reset: '重置筛选',
     anonymousOnly: '这个范围内的论文还没有公开。', showAnonymous: '查看匿名条目（{n}）',
-    phase: '科研阶段', anyPhase: '全部科研阶段', phasePapers: '在竞技场查看本阶段论文',
-    guide: '点击阶段名称可查看相应的科研历程。未公开题名统一显示为 TBD。同分条目保留原评阅顺序，标有 under view 的公开论文仍待评分。',
+    phase: '科研阶段', anyPhase: '全部阶段', phasePapers: '竞技场', paperCount: n => `${n} 篇`,
+    guide: '未公开论文以 TBD 显示。同分时保留原评阅顺序。',
     dateNote: '时间排序采用每篇论文注明的日期，日期待公开的条目排在最后。',
     report: '研究稿件', meaning: '含义', reviewed: '已评阅', pending: '待评分',
     shortTier: n => '第 ' + n + ' 档', chartTier: n => n + ' 档', minimum: '最低分', exact: '具体分数', above: n => n + ' 分及以上',
   },
   en: {
-    title: 'Paper Arena', description: 'Explore research contributions, the evidence behind them and what others can reuse. Scores and ranks follow an independent review using a six-tier rubric.',
+    title: 'Paper Arena', description: 'Browse papers by research stage, score and tier. Rankings follow an independent review.',
     home: 'Back to home', distribution: 'Papers by tier', snapshot: 'Review snapshot', rubric: 'Scoring rubric',
     board: 'Paper leaderboard', public: 'Public papers', all: 'All entries', scope: 'Leaderboard scope', search: 'Search titles or venues',
     score: 'Score', anyScore: 'All scores', tier: 'Tier', anyTier: 'All tiers', sort: 'Sort',
@@ -28,8 +28,8 @@ export const arenaCopy = {
     reference: 'Conference reference date', released: 'Report released', datePending: 'Date pending', points: '',
     showing: 'Showing {n} of {total} entries', empty: 'No entries match these filters.', reset: 'Reset filters',
     anonymousOnly: 'Only anonymous entries match these filters.', showAnonymous: 'View anonymous entries ({n})',
-    phase: 'Research phase', anyPhase: 'All research phases', phasePapers: 'View papers from this phase in the Arena',
-    guide: 'Select a phase name to read about that stage of the research. Undisclosed titles appear as TBD. Tied entries keep their review order. A public paper marked “under view” is awaiting a rating.',
+    phase: 'Research stage', anyPhase: 'All stages', phasePapers: 'Arena', paperCount: n => `${n} ${n === 1 ? 'paper' : 'papers'}`,
+    guide: 'Unreleased papers appear as TBD. Ties retain their original review order.',
     dateNote: 'Date order uses the date shown for each paper. Entries with a pending date appear last.',
     report: 'Research manuscript', meaning: 'Interpretation', reviewed: 'Reviewed', pending: 'Awaiting a rating',
     shortTier: n => 'Tier ' + n, chartTier: n => 'T' + n, minimum: 'Minimum score', exact: 'Exact score', above: n => n + ' and above',
@@ -75,7 +75,7 @@ function boardRow(row, t, locale, basePath) {
   const keywords = [title,work?.title,work?.project?.title.en,work?.project?.title.zh,venue,work?.paper?.preprintId,work?.date].filter(Boolean).join(' ');
   const status = rank === null ? 'pending' : score === null ? 'qualitative' : String(score);
   const titleCell = href ? `<a href="${h(href)}">${h(title)} ${icon('arrow')}</a>` : 'TBD';
-  const phaseLink = phase ? `<a class="arena-phase-link" href="${h(basePath)}/${locale === 'zh' ? 'zh/' : ''}#phase-${h(phase.id)}"><span class="sr-only">${t.phase} · </span>${h(phase.name)}</a>` : '';
+  const phaseLink = phase ? `<a class="arena-phase-link" href="${h(basePath)}/${locale === 'zh' ? 'zh/' : ''}#${h(phase.id)}"><span class="sr-only">${t.phase} · </span>${h(phase.name)}</a>` : '';
   return `<tr id="${fragment(row.id)}" data-arena-row data-scope="${work ? 'public' : 'anonymous'}" data-phase="${h(phase?.id ?? '')}" data-score="${status}" data-tier="${tier ?? ''}" data-rank="${rank ?? ''}" data-date="${work?.date ?? ''}" data-keywords="${h(keywords)}">
     <td class="arena-rank">${rank ?? '—'}</td>
     <th scope="row" class="arena-work">${titleCell}${venue ? `<small>${h(venue)}</small>` : ''}${phaseLink}</th>
@@ -90,7 +90,7 @@ export function renderArena(arena, locale, basePath, profile) {
   const publicCount = arena.rows.filter(row => row.work).length, total = arena.rows.length;
   const phaseLinks = profile.researchPhases.map(phase => {
     const count = arena.rows.filter(row => row.phase?.id === phase.id).length;
-    return count ? `<a href="?scope=all&amp;phase=${h(phase.id)}#leaderboard">${h(phase.name)} <b>${count}</b></a>` : '';
+    return count ? `<a href="?scope=all&amp;phase=${h(phase.id)}#leaderboard">${h(phase.name)} <b>${t.paperCount(count)}</b></a>` : '';
   });
   const scores = [...new Set(arena.reviews.map(row => row.score).filter(n => n !== null))].sort((a,b) => b-a);
   return `<main id="main" class="paper-arena" tabindex="-1">
@@ -104,7 +104,7 @@ export function renderArena(arena, locale, basePath, profile) {
         ${histogram(arena,t,locale)}</div></div></header>
     <div class="container arena-content">
     <section id="leaderboard" aria-labelledby="board-title"><div class="arena-board-heading"><h2 id="board-title">${t.board}</h2>
-      <span>${t.reviewed} <b>${arena.reviews.length}</b><i>·</i>${t.pending} <b>${total - arena.reviews.length}</b></span></div>
+      ${total > arena.reviews.length ? `<span>${t.pending} <b>${total - arena.reviews.length}</b></span>` : ''}</div>
       <p class="arena-guide">${t.guide}</p>
       <form class="arena-tools" data-arena-tools hidden>
         <fieldset class="arena-scopes"><legend class="sr-only">${t.scope}</legend>${[['public',t.public,publicCount],['all',t.all,total]].map(([value,label,n]) => `<label><input type="radio" name="scope" value="${value}"${value==='public'?' checked':''}><span>${label} <b>${n}</b></span></label>`).join('')}</fieldset>

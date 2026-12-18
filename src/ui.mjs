@@ -1,8 +1,8 @@
 export const ui = {
   en: {
-    nav: ['Research', 'Journey', 'Publications', 'Paper Arena', 'About'],
-    resources: 'Resources', allProjects: 'All projects', explore: 'Selected research',
-    deeper: 'A closer look at the results', resetLibrary: 'Clear filters',
+    nav: ['Research', 'Journey', 'Publications', 'Arena', 'About'],
+    resources: 'Resources', allProjects: 'All projects',
+    deeper: 'Experimental results', resetLibrary: 'Clear filters',
     contact: 'Contact',
     skip: 'Skip to content',
     home: 'Wenzhang Du — home',
@@ -120,9 +120,9 @@ export const ui = {
     openPaper: 'Find this publication on Google Scholar',
   },
   zh: {
-    nav: ['精选研究', '科研历程', '论文', '论文竞技场', '关于我'],
-    resources: '研究资源', allProjects: '全部研究项目', explore: '精选研究',
-    deeper: '查看研究结果与实验对比', resetLibrary: '清除筛选',
+    nav: ['精选研究', '科研历程', '论文', '竞技场', '关于我'],
+    resources: '资源', allProjects: '所有项目',
+    deeper: '研究结果与实验对比', resetLibrary: '清除筛选',
     contact: '联系我',
     skip: '跳至正文',
     home: 'Wenzhang Du — 首页',

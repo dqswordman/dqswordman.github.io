@@ -167,6 +167,8 @@ node scripts/brand-ico.mjs path/to/square-icon.png
 
 ## 论文竞技场
 
+当前阶段为 [Stage 2](https://dqswordman.github.io/zh/#stage-2)，第一阶段为 [Stage 1](https://dqswordman.github.io/zh/#stage-1)。首页锚点与榜单的 `phase` 参数均使用 `researchPhases` 的 `id`。更新阶段归属时保留每篇论文的稳定 ID。旧版阶段链接由 `src/client.js` 转到新地址，查询条件和榜单位置一并保留。
+
 首页的[科研历程](https://dqswordman.github.io/zh/#research-journey)独立于教育与研究经历。两种语言共用 `content/profile.json` 中的 `researchPhases`，按最近阶段在前排列。首屏与竞技场都链接到同一时间轴。阶段成果通过公开研究项目 ID 生成对应语言的链接。
 
 完整评阅表仅用于本地核对。每篇参评论文可通过 `phaseId` 关联已公开的科研阶段。阶段归属按作品记录，顺位调整和稿件更新不会改变归属。匿名条目仅提交无语义的稳定 ID、原顺位、分数、档位和获准公开的阶段。原稿题名、文件名、评语与稿件链接均不进入公开资料。点选条目下方的阶段名称可回到时间轴，从时间轴可查看该阶段的完整榜单。阶段筛选使用 `phase` 参数，可与其他筛选组合。

@@ -15,6 +15,33 @@ const assets = {
 };
 const page = (locale, index) => renderPage({ ...content, locale, index, basePath: '/preview', assets });
 
+test('stage names, timeline anchors, news and Arena links agree across languages', () => {
+  const stages = profile.researchPhases;
+  assert.deepEqual(stages.map(({ id, name }) => [id, name]), [['stage-2', 'Stage 2'], ['stage-1', 'Stage 1']]);
+  for (const locale of ['en', 'zh']) {
+    const home = page(locale), board = page(locale, 'paper-arena');
+    assert.match(home, /class="hero-phase"[^>]*>\s*<strong>Stage 2<\/strong>/);
+    assert.match(home, /id="news-list"[\s\S]*?href="#stage-2"/);
+    for (const { id, name } of stages) {
+      assert.ok(home.includes(`id="${id}" class="journey-phase`));
+      assert.ok(board.includes(`<option value="${id}">${name}</option>`));
+      assert.ok(board.includes(`/${locale === 'zh' ? 'zh/' : ''}#${id}"`));
+    }
+    assert.doesNotMatch(home + board, /primarch|\bterra\b|phase ii?\b/i);
+  }
+});
+
+test('About contains the biography and research interests without a verse panel', () => {
+  assert.ok(!Object.hasOwn(profile, 'poem'));
+  for (const locale of ['en', 'zh']) {
+    const html = page(locale);
+    const about = html.slice(html.indexOf('id="about-me"'), html.indexOf('id="experience"'));
+    assert.doesNotMatch(html, /about-poem|id="poem"|<blockquote/);
+    assert.ok(about.includes(escapeHtml(profile.locales[locale].aboutLead)));
+    for (const interest of profile.locales[locale].research) assert.ok(about.includes(escapeHtml(interest.title)));
+  }
+});
+
 test('the bilingual homepage takes readers from the current phase to released work, the timeline and the library', () => {
   for (const locale of ['zh', 'en']) {
     const html = page(locale);
@@ -83,7 +110,8 @@ test('Arena phase shortcuts count only rows belonging to the displayed phase', (
     const board = page(locale, 'paper-arena');
     for (const { id, name } of profile.researchPhases) {
       const count = content.arena.rows.filter(row => row.phase?.id === id).length;
-      assert.ok(board.includes(`href="?scope=all&amp;phase=${id}#leaderboard">${name} <b>${count}</b>`));
+      const label = locale === 'zh' ? `${count} 篇` : `${count} papers`;
+      assert.ok(board.includes(`href="?scope=all&amp;phase=${id}#leaderboard">${name} <b>${label}</b>`));
     }
     assert.match(board, /data-show-anonymous="[^"]+" aria-controls="arena-body" hidden/);
     assert.match(board, /name="scope" value="public" checked/);

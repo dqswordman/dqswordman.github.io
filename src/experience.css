@@ -26,7 +26,7 @@ html[data-motion="off"] { scroll-behavior:auto }
 }
 @media screen {
   .site-header, .m-header { backdrop-filter:blur(18px); transition:box-shadow .25s,border-color .25s }
-  .site-header { background:#faf9f4f5 }
+  .site-header { background:#fcfbf7f5 }
   .m-header { background:#f8f7f3f2 }
   .m-header[data-scrolled] { box-shadow:0 6px 24px #17332e08 }
   .research-card { transition:background .3s,box-shadow .3s,transform .3s }

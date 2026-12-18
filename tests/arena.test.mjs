@@ -20,8 +20,8 @@ test('the December review preserves the public matches, anonymous scores and six
   assert.deepEqual(reviewed.filter(r => r.work).map(r => r.rank), [7,9,10,20,21,22,23]);
   assert.equal(reviewed[0].work, undefined);
   assert.equal(reviewed[0].score, 9);
-  assert.deepEqual(reviewed.filter(r => r.phase?.id === 'primarch').map(r => [r.id, r.score]), [['tbd-23',9],['tbd-22',9]]);
-  assert.equal(reviewed.filter(r => r.phase?.id === 'terra').length, 21);
+  assert.deepEqual(reviewed.filter(r => r.phase?.id === 'stage-2').map(r => [r.id, r.score]), [['tbd-23',9],['tbd-22',9]]);
+  assert.equal(reviewed.filter(r => r.phase?.id === 'stage-1').length, 21);
 });
 
 test('the bilingual journey stays independent of experience and exposes only released outcome links', () => {
@@ -31,9 +31,9 @@ test('the bilingual journey stays independent of experience and exposes only rel
     const section = html.split('id="research-journey"')[1].split('</section>')[0];
     const parts = section.split('class="journey-phase');
     assert.equal(parts.length, 3);
-    assert.match(parts[1], /Project Primarch/);
+    assert.match(parts[1], /Stage 2/);
     assert.doesNotMatch(parts[1], /journey-outcomes/);
-    assert.match(parts[2], /Project Terra/);
+    assert.match(parts[2], /Stage 1/);
     const prefix = '/preview/' + (locale === 'zh' ? 'zh/' : '');
     assert.deepEqual([...parts[2].matchAll(/href="([^"]+\/research\/[^"]+)"/g)].map(m => m[1]),
       content.profile.featured.map(id => prefix + 'research/' + id + '/'));
@@ -48,7 +48,7 @@ test('the bilingual journey stays independent of experience and exposes only rel
       assert.doesNotMatch(row, /<time /);
       const id = row.match(/id="entry-([^"]+)"/)[1];
       const phase = content.arena.rows.find(r => r.id === id).phase;
-      assert.deepEqual([...row.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [prefix + '#phase-' + phase.id]);
+      assert.deepEqual([...row.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [prefix + '#' + phase.id]);
       assert.match(row, /data-keywords="TBD"/);
     }
   }

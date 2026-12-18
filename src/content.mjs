@@ -173,12 +173,6 @@ export function newsItems(profile, publications) {
 export function validateContent(profile, publications, projects = []) {
   for (const key of ['url', 'github', 'scholar']) safeHttps(profile[key]);
   if (profile.huggingFace !== undefined) safeHttps(profile.huggingFace);
-  if (profile.poem) {
-    const { author, title, lines, source } = profile.poem;
-    if (!isBilingual(author) || !isBilingual(title) || !textList(lines))
-      throw new Error('The profile poem needs an author, a title in each language and lines of verse');
-    safeHttps(source);
-  }
   if (profile.url !== new URL(profile.url).origin)
     throw new Error('profile.url must be the site origin; use BASE_PATH for a subdirectory.');
   if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(profile.email))
@@ -251,8 +245,7 @@ export function validateContent(profile, publications, projects = []) {
   for (const [i, phase] of phases.entries()) {
     if (!validId(phase.id) || phaseIds.has(phase.id) || !hasText(phase.name) || !fullDate(phase.start) ||
         (i > 0 && (!fullDate(phase.end) || phase.start >= phase.end || phase.end > phases[i-1].start)) ||
-        ![phase.label,phase.headline,phase.description].every(isBilingual) ||
-        !supportedLocales.every(locale => textList(phase.topics?.[locale])))
+        ![phase.headline, phase.description].every(isBilingual))
       throw new Error('Invalid research phase');
     if (phase.outcomes !== undefined && (!textList(phase.venues) || !Array.isArray(phase.outcomes) ||
         !phase.outcomes.every(item => isBilingual(item.label) &&

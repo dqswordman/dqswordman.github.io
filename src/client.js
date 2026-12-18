@@ -1,6 +1,23 @@
 import { initVisitorStats } from './visitors.mjs';
 import { initExperience } from './experience.mjs';
 
+// Keep bookmarked timeline anchors and Arena filters working after the rename.
+const previousStages = new Map([['terra', 'stage-1'], ['primarch', 'stage-2']]);
+function restoreStageLink() {
+  const url = new URL(location.href);
+  const board = document.querySelector('[data-arena-tools]');
+  const stage = previousStages.get(url.searchParams.get('phase'));
+  if (board && stage) url.searchParams.set('phase', stage);
+  const anchor = url.hash.startsWith('#phase-') && previousStages.get(url.hash.slice(7));
+  const target = anchor && document.getElementById(anchor);
+  if (target) url.hash = anchor;
+  if (url.href !== location.href) history.replaceState(history.state, '', url);
+  if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' }));
+}
+restoreStageLink();
+window.addEventListener('hashchange', restoreStageLink);
+window.addEventListener('popstate', restoreStageLink);
+
 function followLegacyResearchAnchor() {
   const link = document.getElementById(location.hash.slice(1));
   if (!link?.hasAttribute('data-research-index')) return false;

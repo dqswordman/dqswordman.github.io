@@ -31,23 +31,6 @@
     "program-structure-certificates",
     "pair-id"
   ],
-  "poem": {
-    "title": {
-      "en": "Liupan Mountain",
-      "zh": "清平乐·六盘山"
-    },
-    "author": {
-      "en": "Mao Zedong",
-      "zh": "毛泽东"
-    },
-    "source": "https://www.neixiang.gov.cn/wsdx/xx/2015-02-12/875.html",
-    "lines": [
-      "天高云淡，望断南飞雁。",
-      "不到长城非好汉，屈指行程二万。",
-      "六盘山上高峰，红旗漫卷西风。",
-      "今日长缨在手，何时缚住苍龙？"
-    ]
-  },
   "news": [
     {
       "id": "arena-review-update",
@@ -64,17 +47,17 @@
       }
     },
     {
-      "id": "primarch-begins",
+      "id": "stage-2-begins",
       "date": "2026-12-01",
       "kind": "update",
-      "phaseId": "primarch",
+      "phaseId": "stage-2",
       "title": {
-        "en": "Project Primarch begins",
-        "zh": "进入 Project Primarch 阶段"
+        "en": "Stage 2 begins",
+        "zh": "进入 Stage 2"
       },
       "text": {
-        "en": "My research shifts from diagnosing system behavior toward designing algorithms and studying their guarantees.",
-        "zh": "研究重心从诊断系统行为，进一步转向设计算法与研究其理论保证。"
+        "en": "My focus shifts to algorithm design and theoretical guarantees.",
+        "zh": "研究重心转向算法设计与理论分析。"
       }
     },
     {
@@ -118,37 +101,27 @@
         "Understand the problem.",
         "Create a better method."
       ],
-      "heroIntro": "I study machine learning and information retrieval through mathematical reasoning, rigorous evaluation, and algorithmic innovation.",
+      "heroIntro": "I design and evaluate algorithms for machine learning and information retrieval.",
       "degree": "B.Eng. in Computer Engineering and Artificial Intelligence",
       "graduate": "Graduated",
       "internshipRole": "Research Intern",
       "internshipTeam": "Earth and Space Center",
       "present": "Present",
-      "aboutLead": "Project Terra taught me to turn a surprising result into a controlled experiment. With Project Primarch, I use what those experiments reveal to design and test new methods.",
+      "aboutLead": "In Stage 1, I used experiments to explain how models behave. In Stage 2, I use those findings to design new algorithms.",
       "aboutParagraphs": [
-        "I hold a B.Eng. in Computer Engineering and Artificial Intelligence. My earlier work in remote sensing, computer vision and efficient deep learning led me to study how machine learning systems make decisions."
+        "I hold a B.Eng. in Computer Engineering and Artificial Intelligence. My earlier work covered remote sensing, computer vision and efficient deep learning."
       ],
       "research": [
         {
           "id": "data-mining",
           "title": "Information retrieval",
-          "description": "With the question fixed, I vary which passages enter the context, how many are allowed and the order the generator reads them in.",
-          "tags": [
-            "Information retrieval",
-            "Ranking",
-            "Evidence use"
-          ],
+          "description": "How do the choice, number and order of retrieved passages affect an answer?",
           "icon": "search"
         },
         {
           "id": "trustworthy-ml",
           "title": "Machine learning",
-          "description": "I use paired experiments to test which rules a model has learned, then ask when those rules will generalize to unfamiliar inputs.",
-          "tags": [
-            "Model evaluation",
-            "Robustness",
-            "Uncertainty"
-          ],
+          "description": "Which rules do models learn, and when do those rules generalize to new inputs?",
           "icon": "chart"
         }
       ],
@@ -196,9 +169,7 @@
       ],
       "contactIntro": "I welcome questions about the experiments, their limitations and ways to reuse the released materials.",
       "journeyTitle": "Research Journey",
-      "journeySubtitle": "From Scratch to Scientific Innovation",
       "currentPhase": "Current research phase",
-      "currentLabel": "Current",
       "selectedOutcomes": "Selected outcomes",
       "highlights": {
         "decision-sufficiency": {
@@ -224,37 +195,27 @@
         "理解问题，",
         "创造更好的方法。"
       ],
-      "heroIntro": "我通过数学推理、严谨评测与算法创新，研究机器学习和信息检索中的科学问题。",
+      "heroIntro": "我研究机器学习与信息检索中的算法设计与评测。",
       "degree": "计算机工程与人工智能学士学位",
       "graduate": "已毕业",
       "internshipRole": "研究实习生",
       "internshipTeam": "地球与空间中心",
       "present": "至今",
-      "aboutLead": "在 Project Terra，我学会把出乎意料的结果变成可以检验的实验问题。进入 Project Primarch 后，我开始用实验揭示的规律设计新方法，再检验它们能解决哪些问题。",
+      "aboutLead": "在 Stage 1，我学习用实验解释模型的行为。进入 Stage 2 后，我开始用这些发现设计新算法。",
       "aboutParagraphs": [
-        "我拥有计算机工程与人工智能学士学位。早期在遥感、计算机视觉和高效深度学习方面的研究，让我开始关注机器学习系统如何做出决策。"
+        "我拥有计算机工程与人工智能学士学位，早期研究涉及遥感、计算机视觉和高效深度学习。"
       ],
       "research": [
         {
           "id": "data-mining",
           "title": "信息检索",
-          "description": "我固定问题，分别改变模型能读几段证据、读到哪些段落，以及先读哪一段。",
-          "tags": [
-            "信息检索",
-            "排序",
-            "证据使用"
-          ],
+          "description": "我研究证据的选择、数量和排列顺序如何影响模型的回答。",
           "icon": "search"
         },
         {
           "id": "trustworthy-ml",
           "title": "机器学习",
-          "description": "我用配对实验检验模型学到了哪些规则，再研究这些规则在什么条件下能推广到新输入。",
-          "tags": [
-            "模型评估",
-            "鲁棒性",
-            "不确定性"
-          ],
+          "description": "我用配对实验检验模型学到了哪些规则，以及何时能推广到新输入。",
           "icon": "chart"
         }
       ],
@@ -302,9 +263,7 @@
       ],
       "contactIntro": "欢迎交流实验设计、结论的适用范围，以及怎样在其他研究中复用这些材料。",
       "journeyTitle": "科研历程",
-      "journeySubtitle": "从零起步，走向科学创新",
       "currentPhase": "当前科研阶段",
-      "currentLabel": "当前",
       "selectedOutcomes": "代表成果",
       "highlights": {
         "decision-sufficiency": {
@@ -324,63 +283,31 @@
   },
   "researchPhases": [
     {
-      "id": "primarch",
-      "name": "Project Primarch",
+      "id": "stage-2",
+      "name": "Stage 2",
       "start": "2026-12-01",
       "end": null,
-      "label": {
-        "en": "Phase II",
-        "zh": "第二阶段"
-      },
       "headline": {
         "en": "From Discovery to Innovation",
         "zh": "从科学发现到方法创新"
       },
       "description": {
-        "en": "I start with a problem in machine learning or information retrieval and ask which mathematical structure an algorithm can use. My aim is to design methods with clear guarantees, then test where those guarantees hold and how the methods perform against strong baselines.",
-        "zh": "我从机器学习与信息检索的具体问题出发，研究哪些数学结构可以用来设计算法。我希望厘清新方法能够提供什么理论保证，再通过与强基线的对照实验，检验这些保证在实践中的适用范围。"
-      },
-      "topics": {
-        "en": [
-          "Mathematical reasoning",
-          "Algorithm design",
-          "Theoretical guarantees"
-        ],
-        "zh": [
-          "数学推理",
-          "算法设计",
-          "理论保证"
-        ]
+        "en": "I use mathematical structure to design algorithms, derive guarantees and test how they hold up against strong baselines.",
+        "zh": "我从问题的数学结构出发，设计算法、推导理论保证，再通过与强基线的对比检验实际效果。"
       }
     },
     {
-      "id": "terra",
-      "name": "Project Terra",
+      "id": "stage-1",
+      "name": "Stage 1",
       "start": "2024-12-01",
       "end": "2026-12-01",
-      "label": {
-        "en": "Phase I",
-        "zh": "第一阶段"
-      },
       "headline": {
         "en": "From Scratch to Independent Research",
         "zh": "从零起步到独立科研"
       },
       "description": {
-        "en": "I learned to conduct independent research by tracing where systems failed, changing one condition at a time and recording enough for others to repeat the experiment. These comparisons helped me question familiar assumptions about how models use evidence and generalize from examples.",
-        "zh": "我从追查系统在哪一步出错开始，学习独立做研究。每次只改变一个条件，记录足够的细节，让他人也能复现实验。通过这些比较，我重新审视模型如何使用证据、如何从示例中泛化，以及我们对这些行为的既有假设。"
-      },
-      "topics": {
-        "en": [
-          "Empirical discovery",
-          "Diagnostic evaluation",
-          "Reproducibility"
-        ],
-        "zh": [
-          "实证探索",
-          "诊断性评测",
-          "可复现性"
-        ]
+        "en": "I changed one condition at a time to find out why models failed, then documented the experiments so others could repeat them.",
+        "zh": "我从模型出错的地方入手，每次只改变一个条件，找出原因，再把实验过程整理成可复现的记录。"
       },
       "venues": [
         "AACL",
