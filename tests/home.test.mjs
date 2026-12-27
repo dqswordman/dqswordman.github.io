@@ -62,7 +62,10 @@ test('the bilingual homepage takes readers from the current phase to released wo
     assert.equal(cards.length, profile.featured.length);
     profile.featured.forEach((id, i) => {
       const { title, question } = copy.highlights[id];
-      for (const text of [title, question]) assert.ok(cards[i].includes(escapeHtml(text)));
+      assert.ok(cards[i].includes(escapeHtml(title)));
+      const renderedQuestion = cards[i].match(/<p>([\s\S]*?)<\/p>/)[1];
+      assert.equal(renderedQuestion.replaceAll('<wbr>', ''), escapeHtml(question));
+      if (locale === 'en') assert.ok(!renderedQuestion.includes('<wbr>'));
       for (const url of [`/research/${id}/`, '/technical-reports/', 'https://github.com/', '/paper-arena/#entry-'])
         assert.ok(cards[i].includes(url));
       assert.ok(cards[i].includes(`/preview/assets/${assets.illustrations[id]}`));

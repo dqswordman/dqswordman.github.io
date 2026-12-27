@@ -365,6 +365,11 @@ html:lang(zh) .homepage h2:not(.paper-spotlight h2, .contact-section h2) {
   line-height: 1.68;
   text-wrap: balance;
 }
+.selected-item:lang(zh) > p {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+}
 .selected-actions { margin-top: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 1px 16px; }
 .selected-actions a { display: inline-flex; min-height: 36px; align-items: center; gap: 6px; font-size: 13px; }
 .selected-actions a:not(.arena-mark) .icon { width: 16px; height: 16px; }
@@ -425,6 +430,11 @@ html:lang(zh) .homepage h2:not(.paper-spotlight h2, .contact-section h2) {
   .close-read { margin-block: 18px 30px; }
   .close-read > summary { font-size: 14px; }
   .homepage h2:not(.paper-spotlight h2,.contact-section h2) { font-size: clamp(24px,7.05vw,31px); }
+}
+@media (max-width: 359px), (min-width: 901px) and (max-width: 1079px) {
+  .selected-actions { justify-content: space-between; gap: 0 10px; }
+  .selected-actions .arena-mark { margin-inline-start: 0; }
+  .selected-actions .icon { display: none; }
 }
 
 /* Chronology of research and announcements. One vertical axis per column. */
@@ -939,7 +949,7 @@ html[lang='zh-CN'] .timeline-item h3 { font-size: 19px; }
   .selected-item { display: block; border: 0; padding: 0; }
   .selected-venue { font-size: 9pt; margin-top: 6pt; }
   .selected-paper h3, :lang(zh) .selected-paper h3 { margin-block: 3pt; font-size: 13pt; }
-  .selected-item > p { margin: 0; font-size: 10pt; line-height: 1.48; }
+  .selected-item > p, .selected-item:lang(zh) > p { margin: 0; font-size: 10pt; line-height: 1.48; }
   .journey { position: static; }
   .journey-list { margin: 0; }
   .journey-phase { padding: 12pt 0 0; }

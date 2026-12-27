@@ -153,6 +153,15 @@ function projectVenue(project, t) {
   return status && !venue.toLowerCase().includes(status.toLowerCase()) ? `${venue} · ${status}` : venue;
 }
 
+// Keep short Chinese clauses together, with optional breaks before quantities.
+// A soft break adds no spaces or punctuation to copied text.
+function featureQuestion(question, locale) {
+  const text = h(question);
+  if (locale !== 'zh') return text;
+  return text.replace(/([一二两三四五六七八九十百\d]+[个条组种项段次])/gu,
+    (phrase, offset) => offset ? '<wbr>' + phrase : phrase);
+}
+
 export function selectedResearch(projects, profile, t, locale, basePath, arena, illustrations = {}) {
   const selected = profile.featured.map(id => projects.find(project => project.id === id)).filter(Boolean);
   if (!selected.length) return '';
@@ -167,7 +176,7 @@ export function selectedResearch(projects, profile, t, locale, basePath, arena, 
         <span class="selected-venue">${h(projectVenue(project,t))}</span>
         <h3>${h(feature?.title ?? project.title[locale])}${icon('external')}</h3>
       </a>
-      <p>${h(feature?.question ?? project.summary[locale])}</p>
+      <p>${featureQuestion(feature?.question ?? project.summary[locale], locale)}</p>
       <div class="selected-actions">
         ${report ? `<a href="${h(technicalReportPath(report.id,locale,basePath))}">${icon('book')}${h(t.report)}</a>` : ''}
         ${codeUrl ? `<a href="${h(codeUrl)}" ${external}>${icon('branch')}GitHub</a>` : ''}
