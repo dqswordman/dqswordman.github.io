@@ -31,6 +31,24 @@ if (!followLegacyResearchAnchor()) initVisitorStats();
 window.addEventListener('hashchange', followLegacyResearchAnchor);
 initExperience();
 
+// The small head script applies a saved choice before styles or artwork load.
+const themeToggle = document.querySelector('[data-theme-toggle]');
+function applyTheme(dark) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  themeToggle.setAttribute('aria-pressed', String(dark));
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#101922' : '#fcfbf7';
+}
+applyTheme(document.documentElement.dataset.theme === 'dark');
+themeToggle.hidden = false;
+themeToggle.addEventListener('click', () => {
+  applyTheme(document.documentElement.dataset.theme !== 'dark');
+  try { localStorage.setItem('wd-theme', document.documentElement.dataset.theme); }
+  catch { /* The switch still works with storage disabled. */ }
+});
+window.addEventListener('storage', event => {
+  if (event.key === 'wd-theme') applyTheme(event.newValue === 'dark');
+});
+
 const header = document.querySelector('[data-header]');
 const menuButton = document.querySelector('[data-menu]');
 const nav = document.querySelector('#main-nav');
@@ -99,13 +117,15 @@ const navigationGroups = ['[data-nav]', '[data-report-contents] a'].map((selecto
 let scrollPending = false;
 function updateNavigation() {
   const offset = header.offsetHeight + 90;
+  const reachedEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
   for (const group of navigationGroups) {
     let active;
-    for (const [link, section] of group) {
-      if (section.getBoundingClientRect().top <= offset) active = link;
+    for (const [, section] of group) {
+      if (section.getBoundingClientRect().top <= offset || (reachedEnd && section.id === 'contact'))
+        active = section;
     }
-    for (const [link] of group) {
-      if (link === active) link.setAttribute('aria-current', 'location');
+    for (const [link, section] of group) {
+      if (section === active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
   }

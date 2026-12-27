@@ -2,7 +2,7 @@ import { escapeHtml as h } from './content.mjs';
 import { icon } from './components.mjs';
 
 export function directoryHeader(title, description, backLabel, backUrl) {
-  return `<header class="research-banner"><div class="container research-banner-inner">
+  return `<header class="research-banner directory-banner"><div class="container research-banner-inner">
     <a class="text-link research-back" href="${h(backUrl)}">${icon('arrow')}${h(backLabel)}</a>
     <h1>${h(title)}</h1><p class="research-deck">${h(description)}</p>
   </div></header>`;

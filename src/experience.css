@@ -26,13 +26,12 @@ html[data-motion="off"] { scroll-behavior:auto }
 }
 @media screen {
   .site-header, .m-header { backdrop-filter:blur(18px); transition:box-shadow .25s,border-color .25s }
-  .site-header { background:#fcfbf7f5 }
   .m-header { background:#f8f7f3f2 }
   .m-header[data-scrolled] { box-shadow:0 6px 24px #17332e08 }
   .research-card { transition:background .3s,box-shadow .3s,transform .3s }
   .research-card:hover { transform:translateY(-4px); background:#fffdf9; box-shadow:0 14px 28px #17332e09 }
   .publication { transition:background .25s,box-shadow .25s }
-  .publication:hover { background:#eeeee670; box-shadow:12px 0 #eeeee670,-12px 0 #eeeee670 }
+  .publication:hover { background:var(--paper-deep); box-shadow:12px 0 var(--paper-deep),-12px 0 var(--paper-deep) }
   .button, .m-button { transition:background .25s,color .25s,box-shadow .25s,transform .25s }
   .button:hover, .m-button:hover { box-shadow:0 6px 16px #17332e12; transform:translateY(-2px) }
   .button:active, .m-button:active { transform:translateY(0) }

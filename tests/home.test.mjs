@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { runInNewContext } from 'node:vm';
 import { projectRoot } from '../scripts/build.mjs';
 import { loadContent, escapeHtml, validateContent } from '../src/content.mjs';
 import { renderPage } from '../src/render.mjs';
@@ -51,7 +52,10 @@ test('the bilingual homepage takes readers from the current phase to released wo
     assert.ok(positions.every((pos, i) => pos >= 0 && (!i || pos > positions[i-1])));
     assert.ok(html.includes(`<h1 id="hero-title">${escapeHtml(profile.name)}</h1>`));
     for (const line of copy.heroStatement) assert.ok(html.includes(escapeHtml(line)));
-    assert.match(html, /class="hero-landscape" src="\/preview\/assets\/mountain-dawn\.webp"[^>]*alt="" fetchpriority="high"/);
+    assert.match(html, /class="hero-landscape" aria-hidden="true"/);
+    assert.ok(html.includes(escapeHtml(copy.heroIntro)));
+    for (const profileURL of [profile.scholar, profile.github, profile.huggingFace])
+      assert.ok(html.slice(positions[0], positions[1]).includes(escapeHtml(profileURL)));
     assert.match(html, /<details class="resources-nav" data-resources>/);
     assert.match(html, /class="hero-phase" href="#research-journey"/);
     const cards = html.slice(positions[1], positions[2]).split('<article class="selected-item">').slice(1);
@@ -98,10 +102,69 @@ test('only the homepages load the homepage resources and illustrative plates', a
     assert.match(home, /assets\/home\.[a-f0-9]+\.css/);
     assert.match(home, /assets\/home\.[a-f0-9]+\.js/);
     assert.equal(new Set(home.match(/assets\/plate\.[a-f0-9]+\.svg/g)).size, 3);
+    const hints = [...home.matchAll(/rel="modulepreload" href="[^"]*\/assets\/(\w+)\.[a-f0-9]+\.js"/g)];
+    assert.deepEqual(hints.map(match => match[1]).sort(), ['experience', 'filter', 'visitors']);
     assert.doesNotMatch(home, /assets\/arena\.[a-f0-9]+\.js/);
     for (const route of ['paper-arena/', 'research/', 'technical-reports/', 'open-source/']) {
-      assert.doesNotMatch(await built(prefix + route), /assets\/(home|plate)\.[a-f0-9]+\.|mountain-dawn\.webp/);
+      assert.doesNotMatch(await built(prefix + route), /assets\/(home|plate|filter)\.[a-f0-9]+\.|data-landscape|summit-(day|night)/);
     }
+  }
+});
+
+test('the first paint preloads just the responsive scene used by homepage CSS, including on a subpath', async () => {
+  const home = page('en');
+  const [, prefix, boot] = home.match(/<script data-landscape="([^"]+)">([\s\S]*?)<\/script>/);
+  const css = await readFile(new URL('src/home.css', projectRoot), 'utf8');
+  for (const preference of ['light', 'dark', 'denied']) {
+    for (const narrow of [true, false]) {
+      const links = [], dataset = {};
+      let ready;
+      runInNewContext(boot, {
+        localStorage: { getItem(key) {
+          assert.equal(key, 'wd-theme');
+          if (preference === 'denied') throw new Error('Storage disabled');
+          return preference;
+        } },
+        matchMedia(query) {
+          assert.ok(css.includes('@media ' + query));
+          return { matches: narrow };
+        },
+        document: {
+          documentElement: { dataset }, currentScript: { dataset: { landscape: prefix } },
+          addEventListener(event, fn) { assert.equal(event, 'DOMContentLoaded'); ready = fn; },
+          createElement: tag => ({ tag }), head: { append: link => links.push(link) },
+        },
+      });
+      const dark = preference === 'dark';
+      assert.equal(dataset.theme === 'dark', dark);
+      assert.equal(dataset.starting, '');
+      ready();
+      assert.ok(!Object.hasOwn(dataset, 'starting'));
+      const file = `summit-${dark ? 'night' : 'day'}${narrow ? '-small' : ''}.webp`;
+      assert.deepEqual(links, [{
+        tag: 'link', rel: 'preload', as: 'image', fetchPriority: 'high', href: '/preview/assets/' + file,
+      }]);
+      assert.ok(css.includes(`url('${file}')`));
+      const bytes = await readFile(new URL('dist/assets/' + file, projectRoot));
+      assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+    }
+  }
+});
+
+test('research links share localized previews and a resilient theme switch', async () => {
+  for (const locale of ['zh','en']) {
+    const file = locale === 'zh' ? 'social-card.zh' : 'social-card';
+    const copy = profile.locales[locale];
+    for (const index of [undefined, 'research', 'paper-arena', 'technical-reports', 'open-source', 'open-research']) {
+      const html = page(locale, index);
+      assert.ok(html.includes(`property="og:image" content="${profile.url}/preview/assets/${file}.png"`));
+      assert.ok(html.includes(escapeHtml(copy.heroStatement.join(locale === 'zh' ? '' : ' '))));
+      assert.match(html, /<button[^>]+data-theme-toggle aria-label="[^"]+" aria-pressed="false"[^>]* hidden>/);
+    }
+    const png = await readFile(new URL('dist/assets/' + file + '.png', projectRoot));
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200,630]);
+    const schema = JSON.parse(page(locale).match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
+    assert.deepEqual(schema.mainEntity.knowsAbout, copy.research.map(interest => interest.title));
   }
 });
 

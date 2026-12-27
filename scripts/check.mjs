@@ -135,6 +135,13 @@ for (const path of paths.filter((path) => /\.(css|js)$/.test(path))) {
     `Legacy dependency in ${relative(root, path)}`,
   );
   const budget = path.endsWith('.css') ? 12 * 1024 : 6 * 1024;
+  if (path.endsWith('.css')) {
+    for (const [, url] of content.matchAll(/url\(\s*['"]?([^'"\s)]+)['"]?\s*\)/g)) {
+      if (url.startsWith('#') || url.startsWith('data:')) continue;
+      check(files.has(resolve(path, '..', url)), `Broken CSS asset in ${relative(root, path)}: ${url}`);
+      references++;
+    }
+  }
   check(
     gzipSync(content).length < budget,
     `Asset transfer budget exceeded: ${relative(root, path)}`,
@@ -177,8 +184,9 @@ for (const paper of projects.flatMap(project => project.reports))
   }
 for (const locale of ['zh', 'en']) for (const route of historyRoutes()) check(sitemap.includes(`${profile.url}${basePath}/${locale === 'en' ? 'en/' : ''}${route}`), `Miscellany page missing from sitemap: ${locale}/${route}`);
 const pngSignature = '89504e470d0a1a0a';
-for (const name of ['assets/social-card.png', 'assets/apple-touch-icon.png']) {
+for (const name of ['assets/social-card.png', 'assets/social-card.zh.png', 'assets/apple-touch-icon.png']) {
   const path = resolve(root, name);
+  check(files.has(path), `Missing PNG: ${name}`);
   if (files.has(path))
     check(
       (await readFile(path)).subarray(0, 8).toString('hex') === pngSignature,

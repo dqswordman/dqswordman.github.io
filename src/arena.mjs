@@ -55,7 +55,7 @@ function histogram(arena, t, locale) {
   return `<figure class="arena-distribution" aria-labelledby="distribution-title">
     <figcaption><h2 id="distribution-title">${t.distribution}</h2><span>${t.reviewed} <strong>${arena.reviews.length}</strong></span></figcaption>
     <ol>${counts.map((n,i) => `<li><a href="?scope=all&amp;tier=${i+1}#leaderboard" aria-label="${h(t.shortTier(i+1))} · ${n} ${locale === 'zh' ? '篇' : n === 1 ? 'paper' : 'papers'}">
-      <span class="arena-bar-space"><span class="arena-bar" style="--bar:${(100*n/max).toFixed(2)}%"><b>${n}</b></span></span>
+      <span class="arena-bar-space"><span class="arena-bar" style="--bar:${(100*n/max).toFixed(2)}%"${n === max ? ' data-largest' : ''}><b>${n}</b></span></span>
       <span class="arena-bar-name">${h(t.chartTier(i+1))}</span></a></li>`).join('')}</ol></figure>`;
 }
 

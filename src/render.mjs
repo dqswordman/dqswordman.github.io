@@ -1,6 +1,6 @@
 import { escapeHtml as h, researchIndexes, researchIndexPath, technicalReportPath, projectPath } from './content.mjs';
 import { arenaCopy, renderArena } from './arena.mjs';
-import { icon, monogram } from './components.mjs';
+import { icon, summitMark } from './components.mjs';
 import { renderReportIndex, renderCodeIndex, renderReport, reportPreview, renderProjects, renderProject, openReports } from './research.mjs';
 import { renderHome } from './home.mjs';
 import { ui } from './ui.mjs';
@@ -8,6 +8,27 @@ export { ui };
 
 const navigationIds = ['selected-research', 'research-journey', 'publications', 'paper-arena', 'about-me'];
 const external = 'target="_blank" rel="noopener noreferrer"';
+
+// Resolve the saved preference before the first paint. Preload just the one
+// landscape the homepage's CSS will use, even on a project Pages subpath.
+function appearance(basePath, isHome) {
+  return `<script${isHome ? ` data-landscape="${h(basePath)}/assets/summit-"` : ''}>
+    {
+      const root = document.documentElement;
+      root.dataset.starting = '';
+      document.addEventListener('DOMContentLoaded', () => { delete root.dataset.starting; }, { once: true });
+      try { if (localStorage.getItem('wd-theme') === 'dark') root.dataset.theme = 'dark'; } catch {}
+      const prefix = document.currentScript.dataset.landscape;
+      if (prefix) {
+        const scene = root.dataset.theme === 'dark' ? 'night' : 'day';
+        const size = matchMedia('(max-width: 740px)').matches ? '-small' : '';
+        const link = document.createElement('link');
+        Object.assign(link, { rel: 'preload', as: 'image', fetchPriority: 'high', href: prefix + scene + size + '.webp' });
+        document.head.append(link);
+      }
+    }
+  </script>`;
+}
 
 function header(profile, t, locale, basePath, { away, alternate, currentIndex, onReport }) {
   const home = `${basePath}/${locale === 'zh' ? 'zh/' : ''}`;
@@ -22,7 +43,7 @@ function header(profile, t, locale, basePath, { away, alternate, currentIndex, o
     : `<a href="${anchor(id)}" data-nav="${id}">${h(t.nav[i])}</a>`).join('');
   return `<header class="site-header" data-header>
     <div class="container header-inner">
-      <a class="brand" href="${away ? home : '#top'}" aria-label="${h(t.home)}">${monogram()}<span>${h(profile.name)}</span></a>
+      <a class="brand" href="${away ? home : '#top'}" aria-label="${h(t.home)}">${summitMark()}<span>${h(profile.name)}</span></a>
       <nav class="main-nav" id="main-nav" aria-label="${h(t.primaryNav)}">
         ${links}
         <details class="resources-nav" data-resources>
@@ -35,11 +56,12 @@ function header(profile, t, locale, basePath, { away, alternate, currentIndex, o
             <div data-page-tools></div>
           </div>
         </details>
-        <a class="mobile-contact" href="${anchor('contact')}">${h(t.contact)} ${icon('down')}</a>
+        <a class="mobile-contact" href="${anchor('contact')}" data-nav="contact">${h(t.contact)} ${icon('down')}</a>
       </nav>
       <div class="header-actions">
         <a class="language-link" data-language href="${alternate}" lang="${locale === 'en' ? 'zh-CN' : 'en'}" hreflang="${locale === 'en' ? 'zh-CN' : 'en'}" aria-label="${h(t.language)} — ${h(t.languageLabel)}">${icon('globe')}${h(t.language)}</a>
-        <a class="header-contact" href="${anchor('contact')}">${h(t.contact)} ${icon('mail')}</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="${h(t.darkMode)}" aria-pressed="false" title="${h(t.darkMode)}" hidden>${icon('moon')}${icon('sun')}</button>
+        <a class="header-contact" href="${anchor('contact')}" data-nav="contact">${icon('mail')} ${h(t.contact)}</a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="${h(t.menu)}" data-open-label="${h(t.menu)}" data-close-label="${h(t.closeMenu)}" data-menu hidden>${icon('menu', 'menu-open-icon')}${icon('close', 'menu-close-icon')}<span class="sr-only">${h(t.menu)}</span></button>
       </div>
     </div>
@@ -51,7 +73,7 @@ function footer(profile, t, notFound) {
     profile.visitorStats?.enabled && !notFound
       ? `<section class="container visitor-stats" aria-label="${h(t.visitorLabel)}" data-visitors data-site-origin="${h(profile.url)}" data-local-label="${h(t.visitorLocal)}" data-loading-label="${h(t.visitorLoading)}" data-error-label="${h(t.visitorError)}"><dl class="visitor-values"><div><dt>${h(t.visitors)}</dt><dd data-visitor-count>—</dd></div><div><dt>${h(t.views)}</dt><dd data-view-count>—</dd></div></dl><p class="visitor-status" data-visitor-status role="status">${h(t.visitorNoScript)}</p><a class="visitor-provider" href="https://busuanzi.ibruce.info/" ${external}>Busuanzi ${icon('external')}</a></section>`
       : '';
-  return `<footer class="site-footer">${visitors}<div class="container footer-inner"><a class="footer-brand" href="#top">${monogram()}<span>${h(profile.name)}</span></a><p>© ${profile.copyrightStart}–${new Date().getUTCFullYear()} ${h(profile.name)}</p><a class="back-top" href="#top">${h(t.backTop)} ${icon('arrow')}</a></div></footer>`;
+  return `<footer class="site-footer">${visitors}<div class="container footer-inner"><a class="footer-brand" href="#top">${summitMark()}<span>${h(profile.name)}</span></a><p>© ${profile.copyrightStart}–${new Date().getUTCFullYear()} ${h(profile.name)}</p><a class="back-top" href="#top">${h(t.backTop)} ${icon('arrow')}</a></div></footer>`;
 }
 
 export function renderPage({
@@ -88,8 +110,8 @@ export function renderPage({
     : index ? indexDescription : copy.description;
   const article = report?.technicalReport.article;
   const figure = reportPreview(report?.technicalReport)?.figure;
-  const shareImage = figure ?? { file: 'assets/social-card.png', width: 1200, height: 630 };
-  const shareAlt = figure?.alt[locale] ?? `${profile.name} · ${profile.locales.en.heroStatement.join(' ')}`;
+  const shareImage = figure ?? { file: `assets/social-card${locale === 'zh' ? '.zh' : ''}.png`, width: 1200, height: 630 };
+  const shareAlt = figure?.alt[locale] ?? `${profile.name} · ${copy.heroStatement.join(locale === 'zh' ? '' : ' ')}`;
   const orderedPapers = [...publications].sort((a, b) => (b.acceptedDate || b.postedDate || '').localeCompare(a.acceptedDate || a.postedDate || ''));
   const documents = projects.flatMap(p => p.reports);
   const localeCode = locale === 'zh' ? 'zh-CN' : 'en';
@@ -106,7 +128,7 @@ export function renderPage({
       jobTitle: copy.identity,
       email: `mailto:${profile.email}`,
       sameAs: [profile.github, profile.scholar, profile.huggingFace].filter(Boolean),
-      knowsAbout: copy.research.flatMap((item) => item.tags),
+      knowsAbout: copy.research.map(item => item.title),
     },
   };
   const name = report ? reportCopy.title ?? report.title : project ? project.title[locale] : indexTitle;
@@ -139,8 +161,9 @@ export function renderPage({
   <title>${notFound ? '404 · ' : ''}${h(title)}</title>
   <meta name="description" content="${h(description)}">
   ${report ? `<meta name="author" content="${h(report.authors.join(', '))}">` : ''}
-  <meta name="theme-color" content="#faf9f4">
+  <meta name="theme-color" content="#fcfbf7">
   <meta name="color-scheme" content="light">
+  ${appearance(basePath, isHome)}
   ${notFound ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${h(canonical)}">\n  <link rel="alternate" hreflang="en" href="${h(profile.url + routes.en)}">\n  <link rel="alternate" hreflang="zh-CN" href="${h(profile.url + routes.zh)}">\n  <link rel="alternate" hreflang="x-default" href="${h(profile.url + routes.en)}">`}
   <meta property="og:type" content="${report ? 'article' : 'website'}">
   <meta property="og:site_name" content="${h(profile.name)}">
@@ -164,6 +187,8 @@ export function renderPage({
   ${index === 'paper-arena' && assets.arenaCss ? `<link rel="stylesheet" href="${basePath}/assets/${assets.arenaCss}">` : ''}
   ${assets.experienceCss ? `<link rel="stylesheet" href="${basePath}/assets/${assets.experienceCss}">` : ''}
   ${isHome && assets.homeCss ? `<link rel="stylesheet" href="${basePath}/assets/${assets.homeCss}">` : ''}
+  ${[...(assets.sharedImports ?? []), ...(isHome ? assets.homeImports ?? [] : [])]
+    .map(name => `<link rel="modulepreload" href="${basePath}/assets/${name}">`).join('\n  ')}
   ${report && !report.venue && article ? `<meta name="citation_title" content="${h(report.manuscriptPdf ? report.title : name)}">
   ${report.manuscriptPdf ? `<meta name="citation_pdf_url" content="${h(profile.url + basePath + '/' + report.manuscriptPdf)}">` : ''}
   ${report.authors.map(author => `<meta name="citation_author" content="${h(author)}">`).join('\n  ')}

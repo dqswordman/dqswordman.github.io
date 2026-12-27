@@ -428,6 +428,8 @@ test('filter URLs are shareable, bounded, and tolerate unknown values', () => {
   assert.equal(url.hash, '#publications');
   const reset = writeFilterState(url, { query: '', year: 'all', topic: 'all' });
   assert.equal(reset.search, '?source=test');
+  const literal = writeFilterState(url, { query: 'all', year: 'all', topic: 'all' });
+  assert.equal(literal.search, '?source=test&q=all');
 });
 
 test('404 has noindex, useful navigation, and no misleading ProfilePage schema', () => {

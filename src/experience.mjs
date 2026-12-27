@@ -76,6 +76,8 @@ export function initExperience() {
   const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule, { passive: true });
+  if ('ResizeObserver' in window && document.querySelector('.site-header'))
+    new ResizeObserver(schedule).observe(document.body);
   update();
 
   if ('IntersectionObserver' in window) {

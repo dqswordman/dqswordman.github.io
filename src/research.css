@@ -1,15 +1,44 @@
 .research-banner {
   border-bottom: 1px solid var(--line);
   background:
-    radial-gradient(ellipse at 94% 0%, #e3eddf, transparent 63%),
-    var(--surface);
+    linear-gradient(115deg, var(--paper), var(--paper-deep));
 }
 .research-banner-inner {
-  padding-block: clamp(26px, 4vw, 52px) clamp(39px, 5.5vw, 72px);
+  padding-block: clamp(20px, 2.7vw, 35px) clamp(30px, 4.3vw, 56px);
 }
 .research-back {
   min-height: 42px;
-  margin-bottom: clamp(16px, 2.4vw, 30px);
+  margin-bottom: clamp(12px, 1.4vw, 20px);
+  font-size: 14px;
+}
+@media screen and (min-width: 921px) {
+  .directory-banner { overflow: hidden; }
+  .directory-banner .research-banner-inner { position: relative; isolation: isolate; }
+  .directory-banner :is(.research-deck, h1) { max-width: 56%; }
+  .directory-banner .research-banner-inner::before,
+  .directory-banner .research-banner-inner::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .directory-banner .research-banner-inner::before {
+    right: 26%;
+    bottom: min(13.45vw, 178px);
+    width: 5.8%;
+    aspect-ratio: 1;
+    background: var(--cinnabar);
+    border-radius: 50%;
+  }
+  .directory-banner .research-banner-inner::after {
+    width: 56%;
+    aspect-ratio: 720 / 280;
+    bottom: -1px;
+    right: -9%;
+    background: var(--ink);
+    opacity: .32;
+    mask: url('summit-lines.svg') no-repeat bottom / contain;
+  }
 }
 .projects-list, .project-body {
   padding-block: clamp(28px, 5vw, 64px);
@@ -25,8 +54,14 @@
 }
 .project-entry h3, .project-body h2 {
   margin-block: 4px 10px;
-  font: 500 clamp(25px, 3.2vw, 37px)/1.18 var(--serif);
+  font: 500 clamp(24px, 2.45vw, 32px)/1.23 var(--serif);
   letter-spacing: -.035em;
+  text-wrap: balance;
+}
+html:lang(zh) :is(.project-entry h3, .project-body h2, .open-report-card h2) {
+  letter-spacing: 0;
+  line-height: 1.37;
+  font-size: clamp(21px, 2.05vw, 27px);
 }
 .project-entry > p:not(.research-kicker), .project-body p, .project-byline {
   max-width: 66ch;
@@ -56,7 +91,7 @@
   color: var(--ink);
 }
 .directory-entry { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
-.project-entry h3 a:hover, .project-entry h3 a:focus-visible { color: var(--forest); text-decoration: underline; text-underline-offset: .14em; }
+.project-entry h3 a:hover, .project-entry h3 a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: .14em; }
 .directory-entry > .research-actions { margin-top: auto; padding-top: 15px; gap: 0 18px; }
 .directory-external { width: .46em; height: .46em; margin-inline-start: .3em; vertical-align: .25em; color: var(--accent); }
 .directory-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 13px; color: var(--muted); font: 12px/1.55 var(--mono); }
@@ -80,7 +115,7 @@
 .catalog-tools input::placeholder { color: var(--muted); opacity: 1; }
 .catalog-disclosure { display: inline-flex; gap: 6px; align-items: center; justify-content: center; padding-inline: 16px; cursor: pointer; white-space: nowrap; }
 .catalog-disclosure .icon { width: 15px; height: 15px; }
-.catalog-disclosure[aria-expanded="true"] { border-color: var(--forest); color: var(--forest); }
+.catalog-disclosure[aria-expanded="true"] { border-color: var(--ink); color: var(--ink); }
 .catalog-disclosure[aria-expanded="true"] .icon { transform: rotate(180deg); }
 .catalog-tools :is(input,select,button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .catalog-options {
@@ -90,7 +125,7 @@
 .catalog-options label { display: grid; gap: 6px; color: var(--muted); font: 600 14px/1.4 var(--sans); }
 .catalog-options select { font-weight: 400; }
 .catalog-source { grid-column: 1 / -1; color: var(--muted); font-size: 13px; line-height: 1.6; }
-.catalog-source a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+.catalog-source a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .catalog-source .icon { width: 12px; height: 12px; }
 .catalog-feedback { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; color: var(--muted); font-size: 14px; }
 .catalog-empty { margin-block: 24px; padding-block: 24px; border-top: 1px solid var(--line); color: var(--muted); }
@@ -121,19 +156,27 @@
   transform: rotate(180deg);
 }
 .research-banner h1 {
-  max-width: 26ch;
-  font-size: clamp(44px, 6.4vw, 83px);
-  letter-spacing: -.052em;
+  max-width: 32ch;
+  font-size: clamp(37px, 5.2vw, 68px);
+  letter-spacing: -.042em;
   line-height: 1.08;
   text-wrap: balance;
+}
+html:lang(zh) .research-banner h1 {
+  max-width: 17em;
+  font-size: clamp(30px, 4.45vw, 57px);
+  letter-spacing: -.01em;
+  line-height: 1.32;
 }
 .research-deck {
   max-width: 64ch;
   margin-top: 15px;
   color: var(--muted);
-  font-size: clamp(16px, 1.8vw, 20px);
+  font-size: clamp(16px, 1.48vw, 19px);
   line-height: 1.65;
+  text-wrap: pretty;
 }
+.directory-banner .research-deck { text-wrap: balance; }
 .research-kicker {
   color: var(--accent);
   font: 12px/1.6 var(--mono);
@@ -153,14 +196,14 @@
   font-size: 13px;
 }
 
-.report-figure img { display: block; width: 100%; height: auto; }
+.report-figure img { display: block; width: 100%; height: auto; background: white; }
 .platform-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 42px;
   padding: 5px 9px;
-  background: #1b4d3e;
+  background: #273d53;
   color: #fff;
   font-size: 13px;
   font-weight: 600;
@@ -186,8 +229,12 @@
 }
 .report-banner h1 {
   margin-top: 10px;
-  font-size: clamp(35px, 5vw, 64px);
+  font-size: clamp(31px, 4.35vw, 56px);
   line-height: 1.12;
+}
+html:lang(zh) .report-banner h1 {
+  font-size: clamp(26px, 3.65vw, 48px);
+  line-height: 1.4;
 }
 .report-banner .research-deck {
   max-width: 73ch;
@@ -221,13 +268,13 @@
   gap: 5px;
   margin-top: 13px;
   padding-inline-start: 12px;
-  border-inline-start: 2px solid #a7bca9;
+  border-inline-start: 2px solid var(--rule);
   color: var(--muted);
   font-size: 13px;
   line-height: 1.5;
 }
 .report-paper a {
-  color: var(--forest);
+  color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -265,7 +312,7 @@
 .report-metrics dd {
   order: -1;
   font: 400 clamp(26px, 3.35vw, 42px)/1.12 var(--serif);
-  color: var(--forest);
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 .report-layout {
@@ -309,8 +356,8 @@
 }
 .report-contents a:hover,
 .report-contents a[aria-current] {
-  border-color: #5c8469;
-  color: var(--forest);
+  border-color: var(--cinnabar);
+  color: var(--ink);
   background: var(--paper-deep);
 }
 .report-contents a:focus-visible {
@@ -374,7 +421,7 @@ html[lang='zh-CN'] .report-body h2 {
   display: inline-flex;
   gap: 4px;
   align-items: center;
-  color: var(--forest);
+  color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -388,7 +435,7 @@ html[lang='zh-CN'] .report-body h2 {
   margin-block: 20px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  scrollbar-color: #a6b9aa var(--paper-deep);
+  scrollbar-color: var(--rule) var(--paper-deep);
   background: var(--surface);
 }
 .report-table-scroll table {
@@ -399,7 +446,7 @@ html[lang='zh-CN'] .report-body h2 {
 }
 .report-table-scroll caption {
   padding: 13px 15px;
-  color: var(--forest);
+  color: var(--ink);
   text-align: start;
   font-weight: 600;
 }
@@ -451,10 +498,10 @@ html[lang='zh-CN'] .report-body h2 {
   width: 31px;
   height: 31px;
   margin-bottom: 12px;
-  border: 1px solid #b7cab8;
+  border: 1px solid var(--rule);
   border-radius: 50%;
   background: var(--paper-deep);
-  color: var(--forest);
+  color: var(--ink);
   font: 600 13px var(--mono);
 }
 .report-steps h3 {
@@ -478,14 +525,14 @@ html[lang='zh-CN'] .report-body h2 {
   display: grid;
   margin-block: 21px 0;
   border-radius: 10px;
-  background: var(--forest);
-  color: var(--cream);
+  background: var(--night);
+  color: #f5f3eb;
 }
 .report-code .text-button {
   justify-self: end;
   min-height: 41px;
   margin: 4px 14px 0;
-  color: var(--cream);
+  color: #f5f3eb;
 }
 .report-code .text-button:hover {
   color: var(--gold);

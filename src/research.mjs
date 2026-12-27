@@ -163,14 +163,14 @@ export function selectedResearch(projects, profile, t, locale, basePath, arena, 
     const report = reports[0];
     return `<article class="selected-item">
       <a class="selected-paper" href="${h(projectPath(id, locale, basePath))}">
-        ${image ? `<div class="selected-art"><img src="${basePath}/assets/${h(image)}" width="420" height="154" alt=""></div>` : ''}
+        ${image ? `<div class="selected-art"><img src="${basePath}/assets/${h(image)}" width="480" height="204" alt=""></div>` : ''}
         <span class="selected-venue">${h(projectVenue(project,t))}</span>
         <h3>${h(feature?.title ?? project.title[locale])}${icon('external')}</h3>
       </a>
       <p>${h(feature?.question ?? project.summary[locale])}</p>
       <div class="selected-actions">
         ${report ? `<a href="${h(technicalReportPath(report.id,locale,basePath))}">${icon('book')}${h(t.report)}</a>` : ''}
-        ${codeUrl ? `<a href="${h(codeUrl)}" ${external}>${icon('code')}GitHub</a>` : ''}
+        ${codeUrl ? `<a href="${h(codeUrl)}" ${external}>${icon('branch')}GitHub</a>` : ''}
         ${arenaMark(arena, publication?.id ?? id, locale, basePath)}
       </div>
     </article>`;
@@ -206,7 +206,7 @@ export function openReports(projects, t, locale, basePath, view) {
       <div class="research-actions"><a class="text-link" href="${h(reportUrl)}">${h(t.readReport)}${icon('arrow')}</a>
       ${pdfLink(p,t,basePath)}${view === 'page' ? `<a class="text-link" href="${h(p.codeUrl)}" ${external}>GitHub</a>${spaceBadge(body.artifact,t)}` : ''}</div></article>`;
   }).join('');
-  if (view === 'page') return `<main id="main" class="research-index" tabindex="-1"><header class="research-banner"><div class="container research-banner-inner">
+  if (view === 'page') return `<main id="main" class="research-index" tabindex="-1"><header class="research-banner directory-banner"><div class="container research-banner-inner">
     <a class="text-link research-back" href="${h(researchIndexPath('research',locale,basePath))}">${icon('arrow')}${h(t.projectDirectory)}</a>
     <h1>${h(t.openReports)}</h1><p class="research-deck">${h(t.openIntro)}</p>
     <div class="research-actions"><a class="text-link" href="${h(researchIndexPath('technical-reports',locale,basePath) + '?tier=open-research')}">${h(locale === 'zh' ? '检索本栏报告' : 'Search these reports')} ${icon('arrow')}</a>

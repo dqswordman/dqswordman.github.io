@@ -1,6 +1,9 @@
 import { escapeHtml as h } from './content.mjs';
 
 const paths = {
+  moon: '<path d="M20.7 13.6A9 9 0 0 1 10.4 3.3a9 9 0 1 0 10.3 10.3Z"/>',
+  sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>',
+  'hugging-face': '<circle cx="12" cy="10.6" r="8.3"/><g fill="currentColor" stroke="none"><circle cx="8.9" cy="9" r="1.1"/><circle cx="15.1" cy="9" r="1.1"/></g><path d="M9.3 12q2.7 3.2 5.4 0M8 18.3l-1-2.2c-.6-1.4.7-1.9 1.6-.8l2.1 2.7c1.9 3-1.5 4.9-5.1 3.1l-3.2-2c-.9-.7-.4-1.8.8-1.4l2.2 1-3.2-3c-.8-1 .2-1.8 1.1-1.1l2.9 2.1-2-3c-.5-1 .6-1.5 1.4-.6L8 16m8 2.3 1-2.2c.6-1.4-.7-1.9-1.6-.8L13.3 18c-1.9 3 1.5 4.9 5.1 3.1l3.2-2c.9-.7.4-1.8-.8-1.4l-2.2 1 3.2-3c.8-1-.2-1.8-1.1-1.1l-2.9 2.1 2-3c.5-1-.6-1.5-1.4-.6L16 16" />',
   scholar: '<path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 5 12 0v-6M22 9v7"/>',
   branch: '<path d="M9 21v-3c0-1 .4-1.6 1-2-3-.35-6-1.25-6-6 0-1.5.55-2.6 1.4-3.5C5 5.6 4.8 4.1 5.5 3c1 0 2.65.75 3.6 1.4 2-.52 3.9-.52 5.8 0C16 3.65 17.5 3 18.5 3c.6 1.1.55 2.6.1 3.5C19.55 7.5 20 8.6 20 10c0 4.75-3.1 5.65-6 6 .7.6 1 1.25 1 2.3V21M9 19c-4 1-3.8-2.5-6-3"/>',
   layers: '<path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4"/>',
@@ -33,6 +36,15 @@ export function icon(name, className = '') {
 
 export function monogram() {
   return '<svg class="monogram" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="m5 12 5 17 6-14 6 14 4-17M26 12h3a8.5 8.5 0 0 1 0 17h-3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M26 12v17" stroke="currentColor" stroke-width="1.8"/></svg>';
+}
+
+// The sun and two ridgelines are shared with the app icon and link previews.
+export const summitPaths = `<circle cx="36" cy="8" r="5.4" fill="#f35b25"/>
+    <path d="M0 31 14.8 11.4l3.5 4L25.2 4 47 31H34.4L25 11.1l2 9.4-3-1.2-8.9 11.8-6.5-.1 8.1-12.2-2.1-2.7-9.9 15Z"/>
+    <path d="m18.7 31 5.9-8.1 6.6 8.1z"/>`;
+
+export function summitMark() {
+  return `<svg class="summit-mark" viewBox="0 0 48 36" fill="currentColor" aria-hidden="true">${summitPaths}</svg>`;
 }
 
 // Abstract layers of time, drawn for this site; this is not a geographic map.

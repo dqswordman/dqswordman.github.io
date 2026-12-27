@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 280" fill="none" stroke="black" stroke-width="1">
+  <defs>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".25" stop-color="white"/>
+      <stop offset=".87" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="horizon"><rect width="720" height="280" fill="url(#fade)" stroke="none"/></mask>
+    <path id="ridge" d="M-180 244 Q53 248 163 183 C214 152 238 103 276 119 S323 178 384 123 S452 16 491 34 S545 131 621 136 S695 90 810 92"/>
+    <g id="strata">
+      <use xlink:href="#ridge"/>
+      <use xlink:href="#ridge" transform="matrix(1 0 -.019 .98 3 7)"/>
+      <use xlink:href="#ridge" transform="matrix(1 0 -.038 .96 6 14)"/>
+      <use xlink:href="#ridge" transform="matrix(1 0 -.057 .94 9 21)"/>
+    </g>
+    <g id="slope">
+      <use xlink:href="#strata"/>
+      <use xlink:href="#strata" transform="matrix(1 0 -.076 .92 12 28)"/>
+      <use xlink:href="#strata" transform="matrix(1 0 -.146 .846 22 54)"/>
+    </g>
+  </defs>
+  <g mask="url(#horizon)">
+    <use xlink:href="#slope"/>
+    <use xlink:href="#slope" transform="matrix(1 0 -.21 .78 30 78)"/>
+    <use xlink:href="#slope" transform="matrix(1 0 -.37 .61 44 139)"/>
+    <use xlink:href="#slope" transform="matrix(1 0 -.5 .475 45 187)"/>
+  </g>
+</svg>

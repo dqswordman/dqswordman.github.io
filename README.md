@@ -36,7 +36,7 @@ npm run dev -- --port 4174
 | `content/projects.json` | 项目稳定 ID、双语概览、适用范围与已公开的报告清单               |
 | `content/technical-reports/` | 双语报告正文、分节、图表、复现说明及证据链接               |
 | `src/render.mjs`            | 通用页头和页脚、页面分发、SEO 与结构化数据             |
-| `src/components.mjs`        | 原创图标、WD 标识和历史书封面图形                            |
+| `src/components.mjs`        | 学术主页山峰标识、原创图标、WD 标识和历史书封面图形                            |
 | `src/styles.css`            | 响应式设计、无障碍状态与打印样式                           |
 | `src/home.mjs`、`src/home.css` | 首页排版、代表作、时间轴和论文库 |
 | `src/ui.mjs`、`src/client.js` | 双语界面、导航、语言切换与复制功能 |
@@ -51,7 +51,7 @@ npm run dev -- --port 4174
 
 修改个人资料时，同时维护 `locales.en` 与 `locales.zh`，并更新 `updated`。WSDM 记录了已录用稿，PAIRSAFE 条目链接到 ACL Anthology 长文及其页码。GPA 按本人要求简写为 **3.5/4**。
 
-首页首屏展示研究者姓名、当前科研方向与阶段，`featured` 决定精选项目及展示顺序。每个项目的双语短标题和问题来自 `profile.locales[语言].highlights[项目 ID]`。未配置短文案的项目使用目录标题和摘要。插图仅用于说明研究问题，不表示实验数据。修改分享图时运行 `node scripts/brand-svg.mjs`，将生成的 SVG 和同目录山景素材一起按 1200 × 630 渲染成 `social-card.png`。
+首页首屏展示研究者姓名、当前科研方向与阶段，`featured` 决定精选项目及展示顺序。每个项目的双语短标题和问题来自 `profile.locales[语言].highlights[项目 ID]`。未配置短文案的项目使用目录标题和摘要。插图仅用于说明研究问题，不表示实验数据。分享卡与图标的生成步骤见下方“视觉资源与打印”。
 
 精选研究下方的可折叠区域展示 `featured` 中第一篇有技术报告的论文。若要预览一张报告表格，可在表格中用 `previewColumn` 指定数值列（从 0 开始，第 0 列是行标签）。预览直接使用表内数据，并链接到报告对应小节。没有预览列时显示报告摘要。
 
@@ -153,13 +153,20 @@ npm run verify
 
 校验包括内容字段与地址格式、HTML 转义、论文迁移、双语输出、组合筛选、查询参数、404、旧地址、预览服务器、内部链接、结构化数据、图标文件与压缩传输预算。真实浏览器回归和无障碍检查记录见 [重构说明](docs/rebuild-notes.md)。
 
-更新分享卡时运行 `npm run brand:svg` 生成 SVG，然后将 `public/assets/social-card.svg` 按 **1200 × 630** 栅格化为同目录 `social-card.png`。Apple Touch 图标为 **180 × 180**；ICO 可使用原创图标的方形 PNG 生成：
+### 视觉资源与打印
+
+首页默认显示日景。顶部的月亮按钮可切换夜景，再次点击太阳按钮即可返回日景。选择保存在浏览器的 `wd-theme` 中。两种语言共用这项设置。禁用脚本时仍可阅读日景版、展开原生导航和查看全部公开论文。
+
+首页按主题加载 `public/assets/summit-day.webp` 或 `summit-night.webp`。宽度不超过 740 像素时使用相应的 `-small.webp`。若调整分界值，请同步修改 `src/render.mjs` 的预加载条件和 `src/home.css` 的媒体查询。三幅研究示意图由 `src/research-art.mjs` 生成。打印个人资料时会列出全部公开论文，原网页的筛选和展开状态会保留。
+
+日常构建直接使用仓库内的图标和双语分享卡。更换图形时运行 `node scripts/brand-svg.mjs` 生成 SVG。若本机可用 Playwright 和 Chromium，可一并生成中英文 **1200 × 630** PNG 分享卡、**180 × 180** Apple Touch 图标和 ICO。
 
 ```powershell
-node scripts/brand-ico.mjs path/to/square-icon.png
+node scripts/brand-svg.mjs --png
+node scripts/brand-ico.mjs public/assets/apple-touch-icon.png
 ```
 
-原来的个人头像保留在 `public/assets/avatar.jpg`，目前版面使用原创 WD 标识。
+可用 `CHROMIUM_PATH` 指定已安装的浏览器，用 `PLAYWRIGHT_MODULE` 指定本机模块。原来的个人头像保留在 `public/assets/avatar.jpg`，学术主页使用山峰与太阳标识。
 
 ## 源码与许可
 

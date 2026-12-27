@@ -29,7 +29,7 @@ export function writeFilterState(url, state) {
     ['year', state.year],
     ['topic', state.topic],
   ]) {
-    if (!value || value === 'all') next.searchParams.delete(key);
+    if (!value || (key !== 'q' && value === 'all')) next.searchParams.delete(key);
     else next.searchParams.set(key, value);
   }
   return next;

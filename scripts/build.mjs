@@ -45,6 +45,8 @@ export async function buildSite({ basePath = process.env.BASE_PATH || '' } = {})
     arenaCss: `arena.${hash(arenaCss)}.css`, arenaJs: `arena.${hash(arenaJs)}.js`,
     css: `site.${hash(css)}.css`,
     js: jsName,
+    sharedImports: [experienceName, visitorsName],
+    homeImports: [filterName],
     experienceCss: `experience.${hash(experienceCss)}.css`,
     researchCss: `research.${hash(researchCss)}.css`,
   };
@@ -211,8 +213,8 @@ export async function buildSite({ basePath = process.env.BASE_PATH || '' } = {})
         start_url: `${basePath}/`,
         scope: `${basePath}/`,
         display: 'browser',
-        background_color: '#f7f8f3',
-        theme_color: '#f7f8f3',
+        background_color: '#fcfbf7',
+        theme_color: '#fcfbf7',
         icons: [
           {
             src: `${basePath}/assets/favicon.svg`,

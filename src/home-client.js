@@ -37,7 +37,8 @@ if (news) {
         const url = new URL(location.href);
         if (year === 'all') url.searchParams.delete('newsYear');
         else url.searchParams.set('newsYear', year);
-        history.replaceState(null, '', url);
+        url.hash = 'news';
+        history.replaceState(history.state, '', url);
       } catch { /* Local previews remain interactive. */ }
       updateLanguageLink();
     }
@@ -45,8 +46,9 @@ if (news) {
 
   function restoreNews() {
     const requested = new URL(location.href).searchParams.get('newsYear');
-    year = years.includes(requested) ? requested : 'all';
-    expanded = false;
+    const restoredYear = years.includes(requested) ? requested : 'all';
+    if (year !== restoredYear) expanded = false;
+    year = restoredYear;
     showNews({ updateUrl: false, animate: false });
   }
   for (const button of buttons) button.addEventListener('click', () => {
@@ -57,6 +59,8 @@ if (news) {
   toggle.addEventListener('click', () => {
     expanded = !expanded;
     showNews();
+    if (!expanded && toggle.getBoundingClientRect().top < 0)
+      news.scrollIntoView({ block: 'start', behavior: 'instant' });
   });
   window.addEventListener('popstate', restoreNews);
   restoreNews();
@@ -85,14 +89,21 @@ if (searchInput) {
   const years = yearButtons.map((button) => button.dataset.yearFilter);
   const topics = [...topicInput.options].map((option) => option.value);
   let state = readFilterState(location.search, years, topics);
+  let shelfState;
 
-  function filter({ updateUrl = true } = {}) {
+  function filter({ updateUrl = true, keepAnchor = false } = {}) {
     searchInput.value = state.query;
     topicInput.value = state.topic;
     clearButton.hidden = !state.query;
     for (const button of yearButtons)
       button.setAttribute('aria-pressed', String(button.dataset.yearFilter === state.year));
     const filtering = Boolean(state.query.trim()) || state.year !== 'all' || state.topic !== 'all';
+    // Temporarily reveal matches without changing the reader's choice of open groups.
+    if (filtering && !shelfState) shelfState = shelves.map(shelf => shelf.open);
+    if (!filtering && shelfState) {
+      shelves.forEach((shelf, index) => { shelf.open = shelfState[index]; });
+      shelfState = undefined;
+    }
     clearLibrary.hidden = !filtering;
     let count = 0;
     for (const paper of records) {
@@ -110,7 +121,7 @@ if (searchInput) {
       group.hidden = count === 0;
       if (filtering && count) group.querySelector('.paper-shelf').open = true;
       const label = group.querySelector('[data-group-count]');
-      label.textContent = label.dataset.template.replace('{count}', count);
+      label.textContent = count === 1 ? label.dataset.single : label.dataset.template.replace('{count}', count);
     }
     resultCount.textContent = resultCount.dataset.template
       .replace('{count}', count)
@@ -119,8 +130,8 @@ if (searchInput) {
     if (updateUrl) {
       try {
         const url = writeFilterState(location.href, state);
-        if (document.getElementById(url.hash.slice(1))?.closest('[hidden]')) url.hash = 'publications';
-        history.replaceState(null, '', url);
+        if (!keepAnchor) url.hash = 'publications';
+        history.replaceState(history.state, '', url);
       } catch {
         /* Filters remain usable in file previews. */
       }
@@ -128,9 +139,9 @@ if (searchInput) {
     updateLanguageLink();
   }
 
-  function reset() {
+  function reset(options) {
     state = { query: '', year: 'all', topic: 'all' };
-    filter();
+    filter(options);
   }
   clearLibrary.addEventListener('click', () => {
     reset();
@@ -167,9 +178,11 @@ if (searchInput) {
     }
     if (!target.closest('#publication-list')) return;
     const shelf = target.closest('.paper-shelf') ?? target.querySelector('.paper-shelf');
-    const wasHidden = target.closest('[hidden]') || (shelf && !shelf.open);
-    if (target.closest('[hidden]')) reset();
+    const citation = target.closest('.citation-details');
+    const wasHidden = target.closest('[hidden]') || (shelf && !shelf.open) || (citation && !citation.open);
+    if (target.closest('[hidden]')) reset({ keepAnchor: true });
     if (shelf) shelf.open = true;
+    if (citation) citation.open = true;
     if (wasHidden) target.scrollIntoView({block:'start', behavior:'instant'});
   }
   for (const link of document.querySelectorAll('[data-featured], [data-paper-jump]'))
@@ -187,12 +200,14 @@ if (searchInput) {
   revealLinkedPaper();
   document.querySelector('[data-filter-tools]').hidden = false;
 
-  let closedForScreen = [];
+  let closedForScreen;
   window.addEventListener('beforeprint', () => {
+    if (closedForScreen) return;
     closedForScreen = [...shelves, ...document.querySelectorAll('#skills, .journey-outcomes')].filter(node => !node.open);
     for (const node of closedForScreen) node.open = true;
   });
   window.addEventListener('afterprint', () => {
-    for (const node of closedForScreen) node.open = false;
+    for (const node of closedForScreen ?? []) node.open = false;
+    closedForScreen = undefined;
   });
 }

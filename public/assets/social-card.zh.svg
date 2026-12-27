@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" lang="zh">
+  <defs>
+    <linearGradient id="paper">
+      <stop offset="0" stop-color="#faf5ec"/>
+      <stop offset=".42" stop-color="#faf5ec" stop-opacity=".99"/>
+      <stop offset=".53" stop-color="#faf5ec" stop-opacity=".2"/>
+      <stop offset=".58" stop-color="#faf5ec" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop offset=".08" stop-color="#faf5ec"/>
+      <stop offset=".24" stop-color="#faf5ec" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#faf5ec"/>
+  <image x="54" y="66" width="1269" height="564" href="summit-day.webp"/>
+  <rect width="1200" height="630" fill="url(#paper)"/>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <g transform="translate(64 521) scale(.97)" fill="#18222b"><circle cx="36" cy="8" r="5.4" fill="#f35b25"/>
+    <path d="M0 31 14.8 11.4l3.5 4L25.2 4 47 31H34.4L25 11.1l2 9.4-3-1.2-8.9 11.8-6.5-.1 8.1-12.2-2.1-2.7-9.9 15Z"/>
+    <path d="m18.7 31 5.9-8.1 6.6 8.1z"/></g>
+  <circle cx="73" cy="121" r="6" fill="#f05a25"/>
+  <g font-family="Arial, Noto Sans SC, Microsoft YaHei, sans-serif">
+    <text x="93" y="128" font-size="21" font-weight="600" letter-spacing="2.2" fill="#18222b">独立研究者</text>
+    <text x="65" y="445" font-size="23" fill="#364656">机器学习与信息检索</text>
+    <text x="122" y="545" font-size="20" fill="#364656">dqswordman.github.io</text>
+  </g>
+  <g font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" fill="#18222b">
+    <text x="61" y="250" font-size="90" letter-spacing="-4.5">Wenzhang Du</text>
+    <text x="65" y="330" font-size="40" letter-spacing="0">理解问题，</text>
+    <text x="65" y="383" font-size="40" letter-spacing="0" font-style="normal" fill="#b1411b">创造更好的方法。</text>
+  </g>
+</svg>
