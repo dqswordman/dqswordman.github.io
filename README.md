@@ -133,7 +133,7 @@ npm run preview
 页脚显示全站访客数（UV）与访问量（PV），计数来自 [Busuanzi 原服务](https://busuanzi.ibruce.info/)。统计模块是本项目独立实现，只向服务请求站点级计数，不加载旧主题或旧统计脚本。UV 按服务自身口径去重，不能视为精确的现实人数。
 
 - `profile.json` 中的 `visitorStats.enabled` 控制是否启用。
-- 仅在 HTTPS 且来源与 `profile.url` 完全相同时发起请求；localhost、预览域名、文件预览和 404 不计数。
+- 仅在 HTTPS 且来源与 `profile.url` 完全相同时发起请求；localhost、预览域名、文件预览、404 和中英文论文竞技场不计数。
 - 中英文共享站点统计，搜索、筛选和锚点切换不会额外发起计数请求。
 - 请求只发送站点来源作为 Referer，不发送搜索词或锚点。
 - 本地显示“上线后显示真实统计”；加载失败或超过 8 秒时显示不可用状态，数字保留为破折号。
@@ -178,9 +178,16 @@ node scripts/brand-ico.mjs public/assets/apple-touch-icon.png
 
 首页的[科研历程](https://dqswordman.github.io/zh/#research-journey)独立于教育与研究经历。两种语言共用 `content/profile.json` 中的 `researchPhases`，按最近阶段在前排列。首屏与竞技场都链接到同一时间轴。阶段成果通过公开研究项目 ID 生成对应语言的链接。
 
-完整评阅表仅用于本地核对。每篇参评论文可通过 `phaseId` 关联已公开的科研阶段。阶段归属按作品记录，顺位调整和稿件更新不会改变归属。匿名条目仅提交无语义的稳定 ID、原顺位、分数、档位和获准公开的阶段。原稿题名、文件名、评语与稿件链接均不进入公开资料。点选条目下方的阶段名称可回到时间轴，从时间轴可查看该阶段的完整榜单。阶段筛选使用 `phase` 参数，可与其他筛选组合。
+[论文竞技场](https://dqswordman.github.io/zh/paper-arena/#leaderboard)默认展示已公开论文和预印本。公开榜单单独连续排名。首页标记、科研阶段篇数、可选分数和分布图都只使用当前可见范围的数据。筛选支持 `phase`、`score`、`tier`、`q` 和 `sort`。未公开论文需要六位数字密码。旧版全部榜单和匿名条目的链接也会先要求解锁。
 
-论文竞技场从 `content/paper-arena.json` 读取评分标准、版本日期、评阅记录日期、原顺位与综合分。榜单、筛选统计和首页评分标记共用评审范围，按论文分组 `group: "ei"` 和项目栏目 `collection: "open-research"` 排除 EI 会议论文和开放研究报告。范围内待评分的论文显示 `under view`。第 5、6 档的 `score` 为 `null`。匿名 `tbd-…` 条目显示原顺位、评分和档位。确认题名时，用 `workId` 关联公开记录，由其分类决定是否展示。榜单默认显示公开论文。筛选只匹配匿名稿件时，可以保留筛选条件查看匿名条目。榜单支持 `scope`、`phase`、`score`、`tier`、`q` 和 `sort` 查询参数。[论文竞技场](https://dqswordman.github.io/zh/paper-arena/)
+解锁后可以切换到未公开论文或完整榜单，显示原始顺位。未公开论文仍以 TBD 匿名显示。切回公开论文、点击重新上锁、切换语言、刷新或离开本页会清除解锁状态。密码只在当前页用于解密，不进入网址或浏览器存储。GitHub Pages 静态页面不能提供服务端鉴权或限制离线尝试。历史提交和已经分发的副本仍可能保留旧版公开的信息。
+
+### 更新评阅记录
+
+- `content/paper-arena.json` 仅保存版本、标准、日期及公开作品的评阅数据。`content/paper-arena.sealed.json` 保存受保护的完整评阅顺序和评分。普通构建直接校验并发布密文，无需提供密码。
+- 先在受控的本机目录准备仓库外的文件路径。运行 `node scripts/pack-arena.mjs export <本机私有路径.json>`，在终端提示时输入密码。导出命令不会覆盖已有文件。
+- 本地完整记录只使用稳定 ID、原顺位、分数、档位和已知的科研阶段 `phaseId`。第 5、6 档的 `score` 为 `null`。匿名记录获得公开身份后，保留 ID 并通过 `workId` 关联公开作品。排除 EI 会议论文、开放研究报告和明确标记 `arenaEligible: false` 的作品。范围内待评的公开作品由目录生成。
+- 运行 `node scripts/pack-arena.mjs pack <本机私有路径.json>` 并在终端两次输入密码。该命令校验评阅数据、生成加密档案并同步公开排名。执行 `npm run verify`，验证两种语言的公开视图、解锁、筛选和重新上锁后，一起提交两个 JSON 文件。密码、导出文件、未公开稿件题名、原稿、评语及其链接都留在仓库外。
 
 ## 开放研究报告
 

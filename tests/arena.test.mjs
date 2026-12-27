@@ -11,17 +11,18 @@ const content = await loadContent(projectRoot);
 const spec = JSON.parse(await readFile(new URL('content/paper-arena.json', projectRoot),'utf8'));
 const assets = { css: 'site.css', js: 'site.js', arenaCss: 'arena.css', arenaJs: 'arena.js' };
 
-test('the December review preserves the public matches, anonymous scores and six-tier distribution', () => {
+test('the public snapshot uses consecutive ranks, public scores and its own histogram', () => {
   assert.equal(spec.snapshotDate, '2026-12-12');
   assert.equal(spec.rubricDate, '2026-11-26');
-  assert.equal(spec.reviews.length, 23);
+  assert.equal(spec.reviews.length, 7);
   const reviewed = content.arena.rows.filter(r => r.rank !== null);
-  assert.deepEqual(spec.tiers.map(b => reviewed.filter(r => r.tier === b.tier).length), [2,11,6,3,1,0]);
-  assert.deepEqual(reviewed.filter(r => r.work).map(r => r.rank), [7,9,10,20,21,22,23]);
-  assert.equal(reviewed[0].work, undefined);
-  assert.equal(reviewed[0].score, 9);
-  assert.deepEqual(reviewed.filter(r => r.phase?.id === 'stage-2').map(r => [r.id, r.score]), [['tbd-23',9],['tbd-22',9]]);
-  assert.equal(reviewed.filter(r => r.phase?.id === 'stage-1').length, 21);
+  assert.deepEqual(spec.tiers.map(b => reviewed.filter(r => r.tier === b.tier).length), [0,3,0,3,1,0]);
+  assert.deepEqual(reviewed.map(r => r.rank), [1,2,3,4,5,6,7]);
+  assert.ok(reviewed.every(r => r.work && r.phase.id === 'stage-1'));
+  assert.deepEqual(reviewed.map(r => r.work.id), [
+    'pair-id', 'program-structure-certificates', 'decision-sufficiency', 'pairsafe',
+    'contract-governed-training', 'optimistic-feasible-search', 'paired-bootstrap',
+  ]);
 });
 
 test('the bilingual journey stays independent of experience and exposes only released outcome links', () => {
@@ -38,19 +39,18 @@ test('the bilingual journey stays independent of experience and exposes only rel
     assert.deepEqual([...parts[2].matchAll(/href="([^"]+\/research\/[^"]+)"/g)].map(m => m[1]),
       content.profile.featured.map(id => prefix + 'research/' + id + '/'));
     for (const [i,phase] of content.profile.researchPhases.entries()) {
-      assert.ok(parts[i + 1].includes('href="' + prefix + 'paper-arena/?scope=all&amp;phase=' + phase.id + '#leaderboard"'));
+      const visible = content.arena.rows.some(r => r.work && r.phase?.id === phase.id);
+      assert.equal(parts[i + 1].includes('href="' + prefix + 'paper-arena/?phase=' + phase.id + '#leaderboard"'), visible);
     }
     assert.ok(html.includes('href="#research-journey"'));
     assert.ok(!section.includes('id="experience"') && !section.includes('id="education"'));
     const board = renderPage({...options,index:'paper-arena'});
     assert.ok(board.includes('href="' + prefix + '#research-journey"'));
-    for (const row of board.match(/<tr id="entry-tbd-[\s\S]*?<\/tr>/g) ?? []) {
-      assert.doesNotMatch(row, /<time /);
-      const id = row.match(/id="entry-([^"]+)"/)[1];
-      const phase = content.arena.rows.find(r => r.id === id).phase;
-      assert.deepEqual([...row.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [prefix + '#' + phase.id]);
-      assert.match(row, /data-keywords="TBD"/);
-    }
+    assert.doesNotMatch(html + board, /data-scope="anonymous"|id="entry-tbd-|data-keywords="TBD"|scope=all/);
+    assert.doesNotMatch(board, /data-visitors|data-visitor-stats|script-src 'self' 'unsafe-inline'/);
+    assert.match(board, /name="referrer" content="no-referrer"/);
+    assert.match(board, /form-action 'none'/);
+    assert.equal((board.match(/data-scope="public"/g) ?? []).length, spec.reviews.length);
   }
 });
 
@@ -59,7 +59,7 @@ test('the current Pair-ID revision has one score and ARC-CTRL keeps its project 
   assert.ok(!content.arena.byId.has('arc-ctrl'));
   assert.equal(content.arena.rows.filter(r => r.work?.id === 'pair-id').length, 1);
   const { rank, score, tier } = content.arena.byId.get('pair-id');
-  assert.deepEqual([rank, score, tier], [7, 8.5, 2]);
+  assert.deepEqual([rank, score, tier], [1, 8.5, 2]);
 });
 
 test('both arenas and home badges resolve to the same scores including qualitative and pending works', () => {
@@ -76,8 +76,7 @@ test('both arenas and home badges resolve to the same scores including qualitati
       assert.ok(tr.includes('data-tier="'+(row.tier ?? '')+'"'));
       if (row.score !== null) assert.equal(Number(tr.match(/<strong>([^<]+)<\/strong>/)[1]),row.score);
       else assert.ok(tr.includes('data-score="'+(row.rank === null ? 'pending' : 'qualitative')+'"'));
-      if (row.work) assert.ok(home.includes('href="'+route+'#entry-'+row.id+'"'));
-      else assert.ok(tr.includes('>TBD<a class="arena-phase-link"') && tr.includes('data-keywords="TBD"'));
+      assert.ok(row.work && home.includes('href="'+route+'#entry-'+row.id+'"'));
     }
     for (const band of spec.tiers) {
       const tier = locale === 'zh' ? `第 ${band.tier} 档` : `Tier ${band.tier}`;
@@ -92,14 +91,14 @@ test('both arenas and home badges resolve to the same scores including qualitati
 
 test('releasing an anonymous title preserves its arena link and merges the public pending record', () => {
   const paper = { id:'example-work', title:'Example work', acceptedDate:'2026-09-10' };
-  const reviews = [{id:'tbd-01',rank:1,tier:2,score:8}];
+  const reviews = [{id:'tbd-901',rank:1,tier:2,score:8}];
   const initial = resolveArena({...spec,reviews},[paper],[]);
   assert.equal(initial.rows.length,2);
   assert.equal(initial.byId.get(paper.id).rank,null);
   const linked = resolveArena({...spec,reviews:[{...reviews[0],workId:paper.id}]},[paper],[]);
   assert.equal(linked.rows.length,1);
   assert.equal(linked.byId.get(paper.id).rank,1);
-  assert.ok(arenaMark(linked,paper.id,'zh','/preview').includes('/preview/zh/paper-arena/#entry-tbd-01'));
+  assert.ok(arenaMark(linked,paper.id,'zh','/preview').includes('/preview/zh/paper-arena/#entry-tbd-901'));
   const precise = resolveArena({...spec,reviews:[{...reviews[0],workId:paper.id,score:8.25}]},[paper],[]);
   assert.ok(arenaMark(precise,paper.id,'en','').includes('8.25'));
 });
@@ -110,18 +109,20 @@ test('EI and open research records stay out of scores, pending rows and badges w
   const paper = content.publications.find(p => p.group === 'major');
   const source = [
     { id: ei[0].id, rank: 1, tier: 1, score: 9.5 },
-    { id: 'tbd-02', workId: reports[0].id, rank: 2, tier: 2, score: 8.5 },
-    { id: 'tbd-03', rank: 3, tier: 2, score: 8.0 },
+    { id: 'tbd-902', workId: reports[0].id, rank: 2, tier: 2, score: 8.5 },
+    { id: 'tbd-903', rank: 3, tier: 2, score: 8.0 },
     { id: paper.id, rank: 4, tier: 5, score: null },
   ];
   const arena = resolveArena({ ...spec, reviews: source }, content.publications, content.projects);
   assert.deepEqual(arena.reviews, source.slice(2));
-  assert.deepEqual(arena.rows.filter(r => r.rank).map(r => [r.id,r.rank]), [['tbd-03',3],[paper.id,4]]);
+  assert.deepEqual(arena.rows.filter(r => r.rank).map(r => [r.id,r.rank]), [['tbd-903',3],[paper.id,4]]);
   for (const locale of ['zh','en']) {
-    const options = { ...content, arena, locale, assets };
+    assert.throws(() => renderPage({ ...content, arena, locale, assets, index:'paper-arena' }), /Refusing to render unreleased/);
+    const publicArena = resolveArena({ ...spec, reviews: [{...source.at(-1), rank:1}] }, content.publications, content.projects);
+    const options = { ...content, arena: publicArena, locale, assets };
     const board = renderPage({ ...options, index:'paper-arena' });
     const home = renderPage(options);
-    assert.ok(!board.includes('id="entry-tbd-02"') && !board.includes('<option value="9.5">'));
+    assert.ok(!board.includes('id="entry-tbd-902"') && !board.includes('<option value="9.5">'));
     for (const {id} of [...ei, ...reports]) {
       assert.ok(!arena.byId.has(id) && !board.includes('id="entry-'+id+'"'));
       assert.ok(!home.includes('/paper-arena/#entry-'+id+'"'));
@@ -132,7 +133,7 @@ test('EI and open research records stay out of scores, pending rows and badges w
 });
 
 test('arena rejects unknown works, duplicate identities, altered rank sequences and numerical qualitative ratings', () => {
-  const row = {id:'tbd-10',rank:1,score:7.5,tier:3};
+  const row = {id:'tbd-910',rank:1,score:7.5,tier:3};
   const rejects = reviews => assert.throws(() => resolveArena({...spec, reviews},content.publications,content.projects),/arena/);
   for (const changes of [{rank:3},{tier:2},{tier:5},{score:null},{id:'unknown-work'},{workId:'unknown-work'},{notes:'private'},{title:'draft'},{phaseId:'unknown-phase'}]) rejects([{...row,...changes}]);
   rejects([row,{...row,rank:2}]);

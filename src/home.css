@@ -478,7 +478,7 @@ html:lang(zh) .homepage h2:not(.paper-spotlight h2, .contact-section h2) {
 .journey-dates time { white-space: nowrap; }
 .journey-headline { margin-top: 7px; font: 500 clamp(21px, 1.83vw, 27px)/1.32 var(--serif); letter-spacing: -.025em; }
 :lang(zh) .journey-headline { font-size: clamp(20px, 1.58vw, 23px); letter-spacing: 0; font-weight: 600; }
-.journey-description { margin: 9px 0 5px; font-size: 15px; line-height: 1.76; color: var(--muted); }
+.journey-description { margin: 9px 0 5px; font-size: 15px; line-height: 1.76; color: var(--muted); text-wrap: pretty; }
 .journey-links { display: flex; gap: 0 21px; align-items: flex-start; margin-top: auto; flex-wrap: wrap; }
 .journey-outcomes { flex: 1; min-width: min(175px, 100%); }
 .journey-outcomes summary, .journey .journey-arena {
@@ -511,7 +511,7 @@ html:lang(zh) .homepage h2:not(.paper-spotlight h2, .contact-section h2) {
 .news-date time, .paper-meta time { font: 13px/1.7 var(--mono); color: var(--accent); }
 .news-item h3 { margin-top: 4px; font: 600 16px/1.54 var(--sans); text-wrap: pretty; }
 .news-item .icon, .news-toggle .icon { height: 15px; width: 15px; color: var(--accent); }
-.news-detail { margin-top: 3px; font-size: 14px; color: var(--muted); }
+.news-detail { margin-top: 3px; font-size: 14px; color: var(--muted); text-wrap: balance; }
 .news-footer { justify-content: space-between; color: var(--muted); font-size: 13px; margin-top: -14px; }
 .news-toggle { display: flex; gap: 9px; min-height: 44px; color: var(--ink); padding: 0; }
 .news-toggle[aria-expanded='true'] .icon { transform: rotate(180deg); }

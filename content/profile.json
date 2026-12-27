@@ -33,17 +33,17 @@
   ],
   "news": [
     {
-      "id": "arena-review-update",
-      "date": "2026-12-12",
+      "id": "arena-access-update",
+      "date": "2026-12-27",
       "kind": "update",
       "destination": "paper-arena",
       "title": {
-        "en": "Paper Arena now includes 23 reviews",
-        "zh": "论文竞技场更新至 23 篇"
+        "en": "A new homepage and updated access to Paper Arena",
+        "zh": "新版主页上线，论文竞技场调整访问方式"
       },
       "text": {
-        "en": "Browse the latest ratings by research phase, score or tier.",
-        "zh": "可按科研阶段、综合分和档位查看本期评阅。"
+        "en": "Published papers and public preprints remain open. Unreleased entries require a six-digit passcode.",
+        "zh": "公开论文和预印本可直接查看。未公开条目需输入六位密码。"
       }
     },
     {
@@ -56,8 +56,8 @@
         "zh": "进入 Stage 2"
       },
       "text": {
-        "en": "My focus shifts to algorithm design and theoretical guarantees.",
-        "zh": "研究重心转向算法设计与理论分析。"
+        "en": "I’m following up on questions that my earlier experiments left open.",
+        "zh": "接下来，我会继续研究前期实验中还没弄清楚的问题。"
       }
     },
     {
@@ -93,7 +93,7 @@
   ],
   "locales": {
     "en": {
-      "description": "Wenzhang Du is an independent researcher working on machine learning and information retrieval through mathematical reasoning, rigorous evaluation and algorithm design.",
+      "description": "Wenzhang Du is an independent researcher in machine learning and information retrieval. Explore his papers, technical reports and code.",
       "identity": "Independent Researcher",
       "role": "Machine learning & information retrieval",
       "location": "Daqing, China",
@@ -101,13 +101,13 @@
         "Understand the problem.",
         "Create a better method."
       ],
-      "heroIntro": "I design and evaluate algorithms for machine learning and information retrieval.",
+      "heroIntro": "I study open questions in machine\u00a0learning and information retrieval.",
       "degree": "B.Eng. in Computer Engineering and Artificial Intelligence",
       "graduate": "Graduated",
       "internshipRole": "Research Intern",
       "internshipTeam": "Earth and Space Center",
       "present": "Present",
-      "aboutLead": "In Stage 1, I used experiments to explain how models behave. In Stage 2, I use those findings to design new algorithms.",
+      "aboutLead": "I’m interested in what a better score means in practice. If a retrieval system selects better evidence, does the model actually give a better answer?",
       "aboutParagraphs": [
         "I hold a B.Eng. in Computer Engineering and Artificial Intelligence. My earlier work covered remote sensing, computer vision and efficient deep learning."
       ],
@@ -187,7 +187,7 @@
       }
     },
     "zh": {
-      "description": "Wenzhang Du 的个人科研主页。通过数学推理、严谨评测与算法设计，研究机器学习和信息检索中的科学问题。",
+      "description": "Wenzhang Du 的个人科研主页，收录机器学习与信息检索方向的论文、技术报告和开源代码。",
       "identity": "独立研究者",
       "role": "机器学习与信息检索",
       "location": "中国 · 大庆",
@@ -195,13 +195,13 @@
         "理解问题，",
         "创造更好的方法。"
       ],
-      "heroIntro": "我研究机器学习与信息检索中的算法设计与评测。",
+      "heroIntro": "我关注机器学习与信息检索中尚未解决的问题。",
       "degree": "计算机工程与人工智能学士学位",
       "graduate": "已毕业",
       "internshipRole": "研究实习生",
       "internshipTeam": "地球与空间中心",
       "present": "至今",
-      "aboutLead": "在 Stage 1，我学习用实验解释模型的行为。进入 Stage 2 后，我开始用这些发现设计新算法。",
+      "aboutLead": "我关心指标的提升在实际任务中意味着什么。比如，检索系统选到了更合适的证据，模型就一定答得更好吗？",
       "aboutParagraphs": [
         "我拥有计算机工程与人工智能学士学位，早期研究涉及遥感、计算机视觉和高效深度学习。"
       ],
@@ -288,12 +288,12 @@
       "start": "2026-12-01",
       "end": null,
       "headline": {
-        "en": "From Discovery to Innovation",
-        "zh": "从科学发现到方法创新"
+        "en": "Finding and Filling Research Gaps",
+        "zh": "寻找并填补研究空白"
       },
       "description": {
-        "en": "I use mathematical structure to design algorithms, derive guarantees and test how they hold up against strong baselines.",
-        "zh": "我从问题的数学结构出发，设计算法、推导理论保证，再通过与强基线的对比检验实际效果。"
+        "en": "I start with questions that earlier studies left open. I use controlled experiments to see which changes help and when.",
+        "zh": "我从已有研究尚未回答的问题入手，用对照实验检验改进是否有效，以及在什么条件下有效。"
       }
     },
     {

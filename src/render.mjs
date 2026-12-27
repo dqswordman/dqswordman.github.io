@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { escapeHtml as h, researchIndexes, researchIndexPath, technicalReportPath, projectPath } from './content.mjs';
 import { arenaCopy, renderArena } from './arena.mjs';
 import { icon, summitMark } from './components.mjs';
@@ -11,8 +12,7 @@ const external = 'target="_blank" rel="noopener noreferrer"';
 
 // Resolve the saved preference before the first paint. Preload just the one
 // landscape the homepage's CSS will use, even on a project Pages subpath.
-function appearance(basePath, isHome) {
-  return `<script${isHome ? ` data-landscape="${h(basePath)}/assets/summit-"` : ''}>
+const appearanceScript = `
     {
       const root = document.documentElement;
       root.dataset.starting = '';
@@ -27,7 +27,11 @@ function appearance(basePath, isHome) {
         document.head.append(link);
       }
     }
-  </script>`;
+  `;
+const appearanceHash = createHash('sha256').update(appearanceScript).digest('base64');
+
+function appearance(basePath, isHome) {
+  return `<script${isHome ? ` data-landscape="${h(basePath)}/assets/summit-"` : ''}>${appearanceScript}</script>`;
 }
 
 function header(profile, t, locale, basePath, { away, alternate, currentIndex, onReport }) {
@@ -68,9 +72,9 @@ function header(profile, t, locale, basePath, { away, alternate, currentIndex, o
   </header>`;
 }
 
-function footer(profile, t, notFound) {
+function footer(profile, t, omitStats) {
   const visitors =
-    profile.visitorStats?.enabled && !notFound
+    profile.visitorStats?.enabled && !omitStats
       ? `<section class="container visitor-stats" aria-label="${h(t.visitorLabel)}" data-visitors data-site-origin="${h(profile.url)}" data-local-label="${h(t.visitorLocal)}" data-loading-label="${h(t.visitorLoading)}" data-error-label="${h(t.visitorError)}"><dl class="visitor-values"><div><dt>${h(t.visitors)}</dt><dd data-visitor-count>—</dd></div><div><dt>${h(t.views)}</dt><dd data-view-count>—</dd></div></dl><p class="visitor-status" data-visitor-status role="status">${h(t.visitorNoScript)}</p><a class="visitor-provider" href="https://busuanzi.ibruce.info/" ${external}>Busuanzi ${icon('external')}</a></section>`
       : '';
   return `<footer class="site-footer">${visitors}<div class="container footer-inner"><a class="footer-brand" href="#top">${summitMark()}<span>${h(profile.name)}</span></a><p>© ${profile.copyrightStart}–${new Date().getUTCFullYear()} ${h(profile.name)}</p><a class="back-top" href="#top">${h(t.backTop)} ${icon('arrow')}</a></div></footer>`;
@@ -147,7 +151,7 @@ export function renderPage({
     ? `<main id="main" class="error-page container" tabindex="-1"><p class="eyebrow">404 / ${h(profile.name)}</p><h1>${h(t.notFound)}</h1><p>${h(t.notFoundText)}</p><a class="button button-dark" href="${home}">${h(t.returnHome)}${icon('arrow')}</a></main>`
     : project ? renderProject(project, t, locale, home, basePath)
     : report ? renderReport(report, t, locale, home, basePath)
-    : index === 'paper-arena' ? renderArena(arena, locale, basePath, profile)
+    : index === 'paper-arena' ? renderArena(arena, locale, basePath, profile, assets.arenaData)
     : index === 'open-research' ? openReports(projects,t,locale,basePath,'page')
     : index === 'research' ? renderProjects(projects, profile.featured, t, locale, home, basePath)
     : index === 'technical-reports' ? renderReportIndex(projects.length ? documents : orderedPapers, profile.featured, t, locale, basePath)
@@ -157,6 +161,8 @@ export function renderPage({
 <html lang="${localeCode}">
 <head>
   <meta charset="utf-8">
+  ${index === 'paper-arena' ? `<meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-${appearanceHash}'; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">` : ''}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${notFound ? '404 · ' : ''}${h(title)}</title>
   <meta name="description" content="${h(description)}">
@@ -207,7 +213,7 @@ export function renderPage({
     onReport: Boolean(report || project),
   })}
   ${main}
-  ${footer(profile, t, notFound)}
+  ${footer(profile, t, notFound || index === 'paper-arena')}
   <div class="toast" role="status" aria-live="polite" aria-atomic="true" data-toast></div>
   <dialog class="copy-dialog" data-copy-dialog aria-labelledby="copy-title"><div class="copy-dialog-heading"><h2 id="copy-title">${h(t.copyTitle)}</h2><button type="button" data-close-copy aria-label="${h(t.done)}">${icon('close')}</button></div><p>${h(t.copyFailed)}</p><label class="sr-only" for="copy-fallback-text">${h(t.copyTitle)}</label><textarea id="copy-fallback-text" readonly rows="6"></textarea><button class="button button-dark" type="button" data-close-copy>${h(t.done)}${icon('check')}</button></dialog>
 </body>

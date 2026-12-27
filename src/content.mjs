@@ -368,7 +368,10 @@ export async function loadContent(root) {
   const [profile, papers, definitions, arenaSpec] = await Promise.all(['profile', 'publications', 'projects', 'paper-arena'].map(readJson));
   const { projects, publications } = await resolveProjects(definitions, papers, id => readJson(`technical-reports/${id}`));
   const content = validateContent(profile, publications, projects);
-  return { ...content, arena: resolveArena(arenaSpec, publications, projects, profile.researchPhases) };
+  const arena = resolveArena(arenaSpec, publications, projects, profile.researchPhases);
+  if (arena.rows.some(row => !row.work))
+    throw new Error('Public Arena data contains unreleased entries. Run the offline Arena packer first.');
+  return { ...content, arena };
 }
 
 export function normalizeBasePath(value = '') {

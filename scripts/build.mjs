@@ -7,6 +7,7 @@ import {
   researchIndexes, researchIndexPath, technicalReportPath, projectPath,
 } from '../src/content.mjs';
 import { renderPage } from '../src/render.mjs';
+import { checkEnvelope } from './pack-arena.mjs';
 import { researchArt } from '../src/research-art.mjs';
 import { renderMiscPage, historyRoutes } from '../src/misc-render.mjs';
 import { history, localizedHistory, validateHistory, referencesFor, studiesForEvent, historyCensus } from '../src/history.mjs';
@@ -26,7 +27,13 @@ export async function buildSite({ basePath = process.env.BASE_PATH || '' } = {})
       readFile(new URL(`src/${name}`, projectRoot), 'utf8'),
     ),
   );
-  const [arenaCss, arenaJs] = await Promise.all(['arena.css', 'arena-client.js'].map(name => readFile(new URL('src/' + name, projectRoot), 'utf8')));
+  const [arenaCss, arenaClient, arenaVault] = await Promise.all(['arena.css', 'arena-client.js', 'arena-vault.mjs']
+    .map(name => readFile(new URL('src/' + name, projectRoot), 'utf8')));
+  const [arenaSpec, lockedData] = await Promise.all(['paper-arena', 'paper-arena.sealed']
+    .map(name => readFile(new URL('content/' + name + '.json', projectRoot), 'utf8')));
+  checkEnvelope(JSON.parse(lockedData), JSON.parse(arenaSpec));
+  const vaultName = `arena-vault.${hash(arenaVault)}.js`;
+  const arenaJs = arenaClient.replace("'./arena-vault.mjs'", `'./${vaultName}'`);
   const [homeCss, originalHomeJs] = await Promise.all(['home.css','home-client.js'].map(name => readFile(new URL('src/' + name, projectRoot), 'utf8')));
   const filterName = `filter.${hash(filter)}.js`;
   const visitorsName = `visitors.${hash(visitors)}.js`;
@@ -43,6 +50,7 @@ export async function buildSite({ basePath = process.env.BASE_PATH || '' } = {})
     homeCss: `home.${hash(homeCss)}.css`, homeJs: `home.${hash(homeJs)}.js`,
     illustrations: Object.fromEntries(Object.entries(researchArt).map(([id, svg]) => [id, `plate.${hash(svg)}.svg`])),
     arenaCss: `arena.${hash(arenaCss)}.css`, arenaJs: `arena.${hash(arenaJs)}.js`,
+    arenaData: `arena-locked.${hash(lockedData)}.json`,
     css: `site.${hash(css)}.css`,
     js: jsName,
     sharedImports: [experienceName, visitorsName],
@@ -94,6 +102,8 @@ export async function buildSite({ basePath = process.env.BASE_PATH || '' } = {})
     ...Object.entries(researchArt).map(([id, svg]) => writeFile(new URL(`assets/${assets.illustrations[id]}`, outputRoot), svg)),
     writeFile(new URL(`assets/${assets.arenaCss}`, outputRoot), arenaCss),
     writeFile(new URL(`assets/${assets.arenaJs}`, outputRoot), arenaJs),
+    writeFile(new URL(`assets/${vaultName}`, outputRoot), arenaVault),
+    writeFile(new URL(`assets/${assets.arenaData}`, outputRoot), lockedData),
     writeFile(new URL(`assets/${assets.css}`, outputRoot), css),
     writeFile(new URL(`assets/${assets.js}`, outputRoot), js),
     writeFile(new URL(`assets/${filterName}`, outputRoot), filter),

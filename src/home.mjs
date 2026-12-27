@@ -74,8 +74,8 @@ function researchJourney(profile, locale, basePath, arena) {
   const time = date => `<time datetime="${h(date)}">${h(dateFormat.format(new Date(date)))}</time>`;
   const index = researchIndexPath('paper-arena', locale, basePath);
   const stages = profile.researchPhases.map(stage => {
-    const count = arena?.rows.filter(row => row.phase?.id === stage.id).length ?? 0;
-    const board = count ? `<a class="text-link journey-arena" href="${h(index)}?scope=all&amp;phase=${h(stage.id)}#leaderboard">
+    const count = arena?.rows.filter(row => row.work && row.phase?.id === stage.id).length ?? 0;
+    const board = count ? `<a class="text-link journey-arena" href="${h(index)}?phase=${h(stage.id)}#leaderboard">
       ${h(arenaCopy[locale].phasePapers)} <span>${arenaCopy[locale].paperCount(count)}</span>${icon('arrow')}</a>` : '';
     const outcomes = stage.outcomes?.length ? `<details class="journey-outcomes">
       <summary>${h(copy.selectedOutcomes)}${icon('chevron')}</summary>
@@ -115,7 +115,7 @@ function newsPanel(profile, publications, t, locale, basePath) {
       const report = paper?.technicalReport && item.kind === 'update' && technicalReportPath(paper.reportId ?? paper.id, locale, basePath);
       const link = report ? `<a href="${h(report)}">${h(title)} ${icon('arrow')}</a>` : paper
         ? `<a href="#paper-${h(paper.id)}" data-paper-jump>${h(title)} ${icon('arrow')}</a>`
-        : item.destination === 'paper-arena' ? `<a href="${h(researchIndexPath('paper-arena', locale, basePath))}?scope=all#leaderboard">${h(title)} ${icon('arrow')}</a>`
+        : item.destination === 'paper-arena' ? `<a href="${h(researchIndexPath('paper-arena', locale, basePath))}#leaderboard">${h(title)} ${icon('arrow')}</a>`
         : item.phaseId ? `<a href="#${h(item.phaseId)}">${h(title)} ${icon('arrow')}</a>` : h(title);
       const basis = item.kind === 'acceptance' && paper?.acceptedDateBasis === 'same-conference' ? ` · ${h(t.sameConferenceDate)}` : '';
       return `<li class="news-item" data-news-item data-news-year="${h(item.date.slice(0, 4))}"><div class="news-date"><time datetime="${h(item.date)}">${h(item.date)}</time><span>${h(label)}${basis}</span></div><h3>${link}</h3>${item.text ? `<p class="news-detail">${h(item.text[locale])}</p>` : ''}</li>`;

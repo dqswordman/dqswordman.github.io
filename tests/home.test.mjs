@@ -26,9 +26,27 @@ test('stage names, timeline anchors, news and Arena links agree across languages
     for (const { id, name } of stages) {
       assert.ok(home.includes(`id="${id}" class="journey-phase`));
       assert.ok(board.includes(`<option value="${id}">${name}</option>`));
-      assert.ok(board.includes(`/${locale === 'zh' ? 'zh/' : ''}#${id}"`));
+      const visible = content.arena.rows.some(row => row.work && row.phase?.id === id);
+      assert.equal(board.includes(`/${locale === 'zh' ? 'zh/' : ''}#${id}"`), visible);
     }
     assert.doesNotMatch(home + board, /primarch|\bterra\b|phase ii?\b/i);
+  }
+});
+
+test('the introduction and Stage 2 describe open questions and News points to the public board', () => {
+  const current = profile.researchPhases[0];
+  const [update, stage] = profile.news;
+  assert.equal(update.destination, 'paper-arena');
+  assert.equal(stage.phaseId, current.id);
+  for (const locale of ['en','zh']) {
+    const { description, heroIntro, aboutLead } = profile.locales[locale];
+    assert.match(current.headline[locale], locale === 'en' ? /research gaps/i : /填补研究空白/);
+    assert.doesNotMatch([description, heroIntro, aboutLead, current.description[locale], stage.text[locale]].join(' '),
+      /数学|算法|algorithm|mathematical|theoretical guarantees/i);
+    assert.match(update.text[locale], locale === 'en' ? /preprints.+six-digit passcode/i : /预印本.+六位密码/);
+    const home = page(locale);
+    assert.ok(home.includes(escapeHtml(update.text[locale])));
+    assert.ok(home.includes(escapeHtml(current.headline[locale])));
   }
 });
 
@@ -70,7 +88,8 @@ test('the bilingual homepage takes readers from the current phase to released wo
         assert.ok(cards[i].includes(url));
       assert.ok(cards[i].includes(`/preview/assets/${assets.illustrations[id]}`));
     });
-    assert.match(html, /paper-arena\/\?scope=all#leaderboard"/);
+    assert.match(html, /paper-arena\/#leaderboard"/);
+    assert.doesNotMatch(html, /scope=all|#entry-tbd-/);
     assert.equal((html.match(/<details class="paper-shelf" open>/g) || []).length, 3);
   }
 });
@@ -177,9 +196,13 @@ test('Arena phase shortcuts count only rows belonging to the displayed phase', (
     for (const { id, name } of profile.researchPhases) {
       const count = content.arena.rows.filter(row => row.phase?.id === id).length;
       const label = locale === 'zh' ? `${count} 篇` : `${count} papers`;
-      assert.ok(board.includes(`href="?scope=all&amp;phase=${id}#leaderboard">${name} <b>${label}</b>`));
+      assert.ok(board.includes(`href="?phase=${id}#leaderboard"${count ? '' : ' hidden'}>${name} <b>${label}</b>`));
     }
-    assert.match(board, /data-show-anonymous="[^"]+" aria-controls="arena-body" hidden/);
-    assert.match(board, /name="scope" value="public" checked/);
+    assert.match(board, /data-scope-switch="public" aria-pressed="true"/);
+    assert.match(board, /data-scope-switch="unreleased" aria-pressed="false" aria-haspopup="dialog"/);
+    assert.match(board, /data-scope-switch="all" aria-pressed="false" hidden/);
+    assert.match(board, /<dialog class="arena-access"/);
+    assert.match(board, /<input id="arena-passcode" type="password" inputmode="numeric"/);
+    assert.match(board, /maxlength="6" minlength="6"/);
   }
 });
